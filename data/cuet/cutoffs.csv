@@ -1,0 +1,31 @@
+university_name,university_type,state,state_only,program,stream,category,year,closing_score
+# ----------------------------------------------------------------------------
+# CUET (UG) cutoff source-of-truth. Transcribe VERIFIED closing scores from
+# official sources only — do not estimate or guess:
+#   - University of Delhi: CSAS allocation / cutoff lists  https://admission.uod.ac.in
+#   - Other central/state universities: each university's own CUET admission lists
+# After editing, run:  node tools/exam-cutoffs.mjs cuet
+# That validates this file and writes data/cuet/manifest.json (which makes the
+# live predictor answer real queries and switches on the ₹199 unlock).
+#
+# Columns:
+#   university_name  exact name as the official list prints it
+#   university_type  one of: CENTRAL STATE DEEMED PRIVATE
+#   state            2-letter code (DL UP ...); leave blank if All-India
+#   state_only       yes if seats are domicile-restricted, else no
+#   program          e.g. B.A (Hons) Economics
+#   stream           Humanities | Commerce | Science
+#   category         UR EWS OBC-NCL SC ST
+#   year             e.g. 2025
+#   closing_score    REQUIRED — closing CUET score on THAT programme's own scale
+#
+# Note: CUET scores are only comparable within a programme (universities use
+# different subject totals). Record each programme's score on its own scale.
+#
+# Lines starting with "#" are ignored. Delete these examples and add real rows.
+# EXAMPLES (commented out — replace with verified data):
+# University of Delhi — SRCC,CENTRAL,DL,no,B.Com (Hons),Commerce,UR,2025,752
+# University of Delhi — Hindu College,CENTRAL,DL,no,B.A (Hons) History,Humanities,UR,2025,705
+# Banaras Hindu University,CENTRAL,UP,no,B.Sc (Hons) Chemistry,Science,UR,2025,620
+# Panjab University,STATE,CH,yes,B.Com (Hons),Commerce,UR,2025,540
+# ----------------------------------------------------------------------------
