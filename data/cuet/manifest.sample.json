@@ -1,0 +1,34 @@
+{
+  "_comment": "SAMPLE / ILLUSTRATIVE DATA ONLY — not official and not for student use. Loaded only when the predictor is opened with ?sample=1, for layout and logic testing. Replace with verified university closing scores, saved as manifest.json, before the tool answers real students. Schema: universities[] is indexed (n name, t type, st state, stateOnly true if seats are domicile-restricted); rows are compact arrays described by cols; close is the programme's closing CUET score on its own scale.",
+  "exam": "CUET-UG",
+  "sample": true,
+  "years": [2023, 2024, 2025],
+  "cols": ["uni", "program", "stream", "cat", "year", "close"],
+  "universities": [
+    { "n": "University of Delhi — Hindu College", "t": "CENTRAL", "st": "DL" },
+    { "n": "University of Delhi — SRCC", "t": "CENTRAL", "st": "DL" },
+    { "n": "Banaras Hindu University", "t": "CENTRAL", "st": "UP" },
+    { "n": "Jamia Millia Islamia", "t": "CENTRAL", "st": "DL" },
+    { "n": "University of Hyderabad", "t": "CENTRAL", "st": "TG" },
+    { "n": "Panjab University", "t": "STATE", "st": "CH", "stateOnly": true }
+  ],
+  "rows": [
+    [1, "B.Com (Hons)", "Commerce", "UR", 2023, 745],
+    [1, "B.Com (Hons)", "Commerce", "UR", 2024, 758],
+    [1, "B.Com (Hons)", "Commerce", "UR", 2025, 752],
+    [1, "B.A (Hons) Economics", "Humanities", "UR", 2025, 760],
+    [1, "B.A (Hons) Economics", "Humanities", "OBC-NCL", 2025, 720],
+    [0, "B.A (Hons) History", "Humanities", "UR", 2024, 690],
+    [0, "B.A (Hons) History", "Humanities", "UR", 2025, 705],
+    [0, "B.Sc (Hons) Physics", "Science", "UR", 2025, 715],
+    [2, "B.A (Hons) Political Science", "Humanities", "UR", 2025, 640],
+    [2, "B.Sc (Hons) Chemistry", "Science", "UR", 2025, 620],
+    [2, "B.Com (Hons)", "Commerce", "OBC-NCL", 2025, 600],
+    [3, "B.A (Hons) English", "Humanities", "UR", 2025, 610],
+    [3, "B.A (Hons) English", "Humanities", "SC", 2025, 520],
+    [4, "Integrated M.A Economics", "Humanities", "UR", 2025, 580],
+    [4, "B.Sc (Hons) Mathematics", "Science", "UR", 2025, 560],
+    [5, "B.Com (Hons)", "Commerce", "UR", 2025, 540],
+    [5, "B.A (Hons) Psychology", "Humanities", "UR", 2025, 575]
+  ]
+}
