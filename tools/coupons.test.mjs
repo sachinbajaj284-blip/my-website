@@ -52,12 +52,12 @@ function coupon(overrides){
 
 const wellness = getProduct("wellness-session");
 
-// FIRST50 is retired in the live catalogue (is_active:false): sessions are now
-// paid in full, with no first-session discount. The first-time / per-customer
-// ENGINE it used still needs coverage, so the engine tests below re-activate it
-// via Firestore — which layers over the default — to exercise that machinery
-// without shipping the offer. Production behaviour (FIRST50 inactive, not
-// advertised) is asserted separately.
+// FIRST50 is LIVE in the catalogue (is_active:true, promote:true): a new
+// client's first mental-health session is ₹499 → ₹249. It was retired for a
+// spell and is deliberately back on as an acquisition offer. Some engine tests
+// still seed it explicitly (harmless now the default is active) to keep the
+// first-time / per-customer machinery covered independently of the shipped
+// flag; the inactive code-path is covered by other switched-off codes.
 function activateFirst50(){ store.seed("coupons", "FIRST50", { code: "FIRST50", is_active: true }); }
 
 console.log("\ncode normalisation");
@@ -176,23 +176,22 @@ await test("no coupon means no discount", () => {
 
 console.log("\nend-to-end quotes (built-in catalogue, no Firestore)");
 
-await test("FIRST50 is retired — the wellness session stays ₹499", async () => {
-  // The ₹249 first-session offer was removed: a session is now ₹499, paid in
-  // full. The code still resolves (so an old campaign link does not 404) but
-  // it applies no discount.
+await test("FIRST50 is live — the first wellness session is ₹249", async () => {
+  // The acquisition offer is back on the built-in catalogue: a first-time
+  // client's first mental-health session is ₹499 → ₹249, paid before booking.
   const q = await quote({ code: "FIRST50", packId: "wellness-session" });
-  assert.equal(q.ok, false);
-  assert.equal(q.reason, "inactive");
+  assert.equal(q.ok, true);
+  assert.equal(q.reason, "applied");
   assert.equal(q.base_amount, 499);
-  assert.equal(q.discount_amount, 0);
-  assert.equal(q.final_amount, 499);
-  assert.equal(q.coupon, null);
+  assert.equal(q.discount_amount, 250);
+  assert.equal(q.final_amount, 249);
+  assert.equal(q.coupon.code, "FIRST50");
 });
 
-await test("the retired FIRST50 is inactive even typed sloppily", async () => {
+await test("FIRST50 applies even typed sloppily", async () => {
   const q = await quote({ code: " first50 ", packId: "wellness-session" });
-  assert.equal(q.reason, "inactive");
-  assert.equal(q.final_amount, 499);
+  assert.equal(q.reason, "applied");
+  assert.equal(q.final_amount, 249);
 });
 
 await test("the engine still gives 50% off a session when a code is active", async () => {
@@ -212,8 +211,9 @@ await test("the engine still gives 50% off a session when a code is active", asy
 await test("FIRST50 on the ₹999 report is refused, price unchanged", async () => {
   const q = await quote({ code: "FIRST50", packId: "student-full-report" });
   assert.equal(q.ok, false);
-  // Inactive is checked before pack-applicability, so a retired code reads as
-  // inactive here rather than not_applicable. Either way the price is untouched.
+  // FIRST50 only names wellness-session, so on any other pack it reads as
+  // not_applicable and the price is left untouched.
+  assert.equal(q.reason, "not_applicable");
   assert.equal(q.final_amount, 999);
   assert.equal(q.discount_amount, 0);
 });
@@ -226,8 +226,8 @@ await test("only the intended codes are live", () => {
   // by someone the referral ledger says a friend actually referred.
   // RESULTS300 is a seasonal advertised offer (retires on expiration_date);
   // SEATS100 is an advertised offer capped at 100 uses.
-  // FIRST50 is NOT here: the ₹249 first-session offer is retired (is_active:false).
-  assert.deepEqual(live, ["RESULTS300", "SEATS100", "FRIEND100"]);
+  // FIRST50 is the live, promoted first-session acquisition offer.
+  assert.deepEqual(live, ["FIRST50", "RESULTS300", "SEATS100", "FRIEND100"]);
 });
 
 await test("CLARITY100 cannot go live without the account it was issued to", () => {
@@ -428,15 +428,15 @@ await test("FRIEND100 is scoped off the base session", () => {
   assert.equal(friend.applicable_packs.includes("wellness-session"), false);
 });
 
-await test("no coupon is advertised on the site now", () => {
+await test("FIRST50 is the only advertised offer", () => {
   // `promote` is what puts a code on a badge / in /api/coupons/active.
-  // FIRST50 was the only promoted offer and it is retired, so nothing is
-  // advertised: RESULTS300 and SEATS100 are live but unadvertised, and the
-  // invitation codes (FAMILY101, LUME50, CLARITY100, LUMEDEMO) must never be
-  // advertised at all — a promoted 100%-off or private code would be claimed
-  // by the first stranger to read a badge.
+  // FIRST50 is the promoted first-session offer. RESULTS300 and SEATS100 are
+  // live but unadvertised (handed out directly), and the invitation codes
+  // (FAMILY101, LUME50, CLARITY100, LUMEDEMO) must never be advertised at all
+  // — a promoted 100%-off or private code would be claimed by the first
+  // stranger to read a badge.
   const promoted = DEFAULT_COUPONS.filter(c => c.promote).map(c => c.code);
-  assert.deepEqual(promoted, []);
+  assert.deepEqual(promoted, ["FIRST50"]);
 });
 
 await test("a switched-off code leaves every other SKU at full price", async () => {
@@ -1055,10 +1055,9 @@ await test("seeding reports which codes are live at checkout", async () => {
   const r = await coupons.seedCoupons({});
   // Live means usable at checkout, which is not the same as advertised:
   // CLARITY100 is a one-use invitation code and is never promoted, and
-  // FRIEND100 is gated on having been referred. RESULTS300 and SEATS100
-  // are the public offers. FIRST50 is retired (is_active:false), so it is
-  // not live.
-  assert.deepEqual(r.live, ["RESULTS300", "SEATS100", "FRIEND100"]);
+  // FRIEND100 is gated on having been referred. RESULTS300 and SEATS100 are
+  // handed out directly. FIRST50 is the live, promoted first-session offer.
+  assert.deepEqual(r.live, ["FIRST50", "RESULTS300", "SEATS100", "FRIEND100"]);
 });
 
 console.log("\nthe demo account");

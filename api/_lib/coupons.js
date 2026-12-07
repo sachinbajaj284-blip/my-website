@@ -81,19 +81,25 @@ const MIN_CHARGE = 1;
 const DEFAULT_COUPONS = [
   {
     /*
-      RETIRED. FIRST50 used to take the first counselling session from ₹499
-      to ₹249. It is switched off because sessions are now paid in full
-      before a slot is booked — there is no discounted "first session" any
-      more. The definition is kept (is_active:false, promote:false) so any
-      historical order that still carries the code resolves cleanly; no new
-      order can discount with it. Do not set is_active true again without
-      re-introducing a first-session offer deliberately.
+      LIVE acquisition offer. FIRST50 takes a first-time client's first
+      mental-health session from ₹499 to ₹249 (50% off wellness-session
+      only — career-session is full price). It is a deliberate, promoted
+      front door: bookings fell after this offer was retired, so it is
+      back on to lower the trust barrier for cold traffic. The client still
+      pays before booking — just ₹249 instead of ₹499 — so the no-ghosting
+      rule is unaffected. first_time_only + per_customer_limit keep it to a
+      genuine first session, once per person.
+
+      If the catalogue has been seeded into Firestore, the live on/off flag
+      lives there: this code default only takes effect where FIRST50 is
+      unseeded, so re-seed (tools/seed-coupons.mjs) or flip is_active in the
+      Firebase console to make the change live without a redeploy.
     */
     code: "FIRST50",
     discount_type: "percentage",
     discount_value: 50,
     applicable_packs: ["wellness-session"],
-    is_active: false,
+    is_active: true,
     expiration_date: null,
     usage_limit: null,
     times_used: 0,
@@ -103,11 +109,11 @@ const DEFAULT_COUPONS = [
     per_customer_limit: 1,
     first_time_only: true,
     first_time_skus: ["wellness-session", "intro-session"],
-    headline: "50% off your first counselling session",
+    headline: "50% off your first mental-health session",
     // No prices in here — the badge renders base/final from the catalogue
     // right beside the headline, so repeating them reads as a stutter.
     description: "A 45-minute 1:1 with a qualified counsellor (M.Sc Clinical Psychology). Tap the code, use it at checkout.",
-    promote: false
+    promote: true
   },
   {
     /*

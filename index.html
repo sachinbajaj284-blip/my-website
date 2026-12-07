@@ -1124,12 +1124,23 @@ body>section{overflow-x:clip}
         <h3 class="cl-title" style="font-size:clamp(1.4rem,3vw,1.9rem)">Mental-health sessions</h3>
         <p class="cl-lead" style="margin-bottom:0">Confidential 1:1 support with a counsellor qualified in clinical psychology.</p>
       </div>
+      <!-- First mental-health session offer. Declarative badge: it reconciles
+           with /api/coupons/active, so pausing FIRST50 in Firebase hides it
+           with no redeploy. lume-coupons.js (loaded on this page) upgrades it. -->
+      <div data-lume-coupon-badge="FIRST50"
+           data-lume-coupon-theme="light"
+           data-lume-coupon-eyebrow="New here? First session offer"
+           data-lume-coupon-headline="50% off your first mental-health session"
+           data-lume-coupon-base="499"
+           data-lume-coupon-final="249"
+           data-lume-coupon-description="Your first 1:1 mental-health session is ₹249 with code FIRST50 — then ₹499. A low-risk way to find out if it helps."
+           style="max-width:640px;margin:0 auto 18px"></div>
       <div class="cl-grid">
         <article class="cl-plan">
           <span class="cl-tag">Single</span>
           <h3 class="cl-name">1:1 Session</h3>
-          <div class="cl-price"><span class="cl-now">₹499</span></div>
-          <div><span class="cl-save">Paid before you book your slot</span></div>
+          <div class="cl-price"><span class="cl-was">₹499</span><span class="cl-now">₹249</span></div>
+          <div><span class="cl-save">First session with code FIRST50 · then ₹499</span></div>
           <p class="cl-perse">45 minutes · one confidential conversation at a time.</p>
           <ul>
             <li>Exam stress, anxiety, low mood, burnout, relationships</li>
@@ -2080,7 +2091,7 @@ body>section{overflow-x:clip}
     </div>
     <p style="text-align:center;color:rgba(255,255,255,.62);font-size:.82rem;line-height:1.6;max-width:640px;margin:26px auto 0;">In a crisis, don't wait for a questionnaire &mdash; call <b style="color:#F6C85A;">Tele-MANAS 14416</b>, free and 24&times;7. None of these tools store your answers or make a diagnosis.</p>
     <div style="text-align:center;margin-top:24px">
-      <a href="mental-health-counselling.html" style="display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,#E0A838,#F6C85A);color:#20205A;font-weight:800;font-size:.98rem;padding:15px 30px;border-radius:999px;text-decoration:none;box-shadow:0 10px 30px rgba(224,168,56,.3)">💬 Talk to someone — ₹499 session &rarr;</a>
+      <a href="mental-health-counselling.html" style="display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,#E0A838,#F6C85A);color:#20205A;font-weight:800;font-size:.98rem;padding:15px 30px;border-radius:999px;text-decoration:none;box-shadow:0 10px 30px rgba(224,168,56,.3)">💬 Talk to someone — ₹249 first session &rarr;</a>
     </div>
   </div>
 </section>
