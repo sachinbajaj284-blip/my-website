@@ -2,7 +2,7 @@
 <html lang="en-IN">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' www.googletagmanager.com connect.facebook.net; style-src 'self' 'unsafe-inline' fonts.googleapis.com; font-src fonts.gstatic.com; img-src 'self' data: www.google-analytics.com www.googletagmanager.com www.facebook.com; connect-src 'self' www.googletagmanager.com *.google-analytics.com *.analytics.google.com www.facebook.com connect.facebook.net; object-src 'none'; base-uri 'self';">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' sdk.cashfree.com *.cashfree.com www.gstatic.com cdn.jsdelivr.net www.googletagmanager.com apis.google.com connect.facebook.net; style-src 'self' 'unsafe-inline' fonts.googleapis.com; font-src fonts.gstatic.com data:; img-src 'self' data: blob: www.google-analytics.com www.googletagmanager.com *.cashfree.com www.facebook.com; connect-src 'self' *.cashfree.com *.googleapis.com *.firebaseio.com *.firebaseapp.com www.gstatic.com www.googletagmanager.com *.google-analytics.com *.analytics.google.com www.facebook.com connect.facebook.net; frame-src *.cashfree.com *.firebaseapp.com; object-src 'none'; base-uri 'self';">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>NEET College Predictor 2026 by Rank | Lume Live</title>
 <meta name="description" content="Free NEET college predictor built on official MCC and state closing ranks. Enter your NEET All India Rank, category and quota for safe, target and reach MBBS &amp; BDS options.">
@@ -104,6 +104,34 @@ a{color:var(--teal);text-decoration:none}
 .faq p{color:var(--muted);font-size:.9rem;margin-top:9px}
 .foot{text-align:center;color:var(--muted);font-size:.82rem;padding:32px 18px 40px;border-top:1px solid var(--line);margin-top:34px;line-height:1.9}
 .src{font-size:.78rem;color:var(--muted);text-align:center;margin-top:8px}
+/* Paywall: the full list is gated behind a one-time ₹199 unlock. The band
+   counts and a single taster row are free; the rest are shown as blurred
+   placeholders so nothing real leaks into the DOM before payment. */
+.locked{margin:22px 0}
+.ghost-list{list-style:none;position:relative;filter:blur(4px);opacity:.7;pointer-events:none;-webkit-user-select:none;user-select:none}
+.ghost{display:flex;justify-content:space-between;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:9px}
+.ghost .gline{height:12px;border-radius:6px;background:linear-gradient(90deg,#E9EEF2,#F5F8FA,#E9EEF2);background-size:200% 100%;animation:gsh 1.4s linear infinite}
+.ghost .g1{width:60%;margin-bottom:8px}.ghost .g2{width:38%}.ghost .gr{width:54px;height:20px;border-radius:6px;background:#EEF2F5}
+@keyframes gsh{0%{background-position:200% 0}100%{background-position:-200% 0}}
+.paywall{background:linear-gradient(135deg,var(--navy),#2B2B7A);color:#fff;border-radius:18px;padding:26px 24px;margin:18px 0;box-shadow:0 18px 50px rgba(13,27,64,.14)}
+.paywall .pw-tag{display:inline-block;background:var(--gold);color:var(--navy);font-size:.68rem;font-weight:900;text-transform:uppercase;letter-spacing:1px;border-radius:999px;padding:4px 12px;margin-bottom:12px}
+.paywall h3{font-family:Georgia,serif;font-size:1.3rem;margin-bottom:8px;color:#fff}
+.paywall .pw-sub{color:rgba(255,255,255,.82);font-size:.92rem;margin-bottom:16px}
+.paywall ul{list-style:none;margin:0 0 18px;padding:0}
+.paywall li{font-size:.9rem;color:rgba(255,255,255,.92);padding:3px 0 3px 24px;position:relative}
+.paywall li::before{content:"✓";position:absolute;left:0;color:var(--gold2);font-weight:900}
+.pw-fields{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+@media(max-width:560px){.pw-fields{grid-template-columns:1fr}}
+.pw-fields input{font-family:inherit;font-size:1rem;font-weight:600;color:var(--ink);background:#fff;border:1.5px solid transparent;border-radius:12px;padding:12px 14px;min-height:48px;width:100%;min-width:0}
+.pw-fields input:focus{outline:2px solid var(--gold);outline-offset:1px}
+.pw-fields .pw-full{grid-column:1/-1}
+.pw-price{display:flex;align-items:baseline;gap:8px;margin-bottom:14px}
+.pw-price b{font-size:2rem;font-weight:900;color:#fff;line-height:1}
+.pw-price s{color:rgba(255,255,255,.55);font-size:1rem;font-weight:700}
+.pw-price span{color:var(--gold2);font-size:.82rem;font-weight:800}
+.pw-err{color:#FFD7D2;font-size:.84rem;font-weight:700;margin-bottom:10px;min-height:0}
+.pw-reassure{color:rgba(255,255,255,.62);font-size:.78rem;margin-top:12px;text-align:center}
+.pw-alt{display:block;text-align:center;margin-top:12px;color:rgba(255,255,255,.85);font-size:.84rem;font-weight:700;text-decoration:underline;text-underline-offset:3px}
 </style>
 <script type="application/ld+json">
 {
@@ -250,6 +278,9 @@ a{color:var(--teal);text-decoration:none}
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-1CZ93P4P3V"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-1CZ93P4P3V');</script>
 <script src="lume-pixel.js" defer></script>
+<script src="lume-coupons.js" defer></script>
+<script src="lume-auth.js" defer></script>
+<script src="cashfree-payments.js" defer></script>
 <script src="neet-data.js"></script>
 <script src="neet-predictor.js"></script>
 <script src="lume-capture.js" defer></script>

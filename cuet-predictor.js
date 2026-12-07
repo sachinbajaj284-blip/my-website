@@ -8,7 +8,14 @@
 
   var C = window.CuetData;
   var WA = '917015671280';
+  var SKU = 'predictor-unlock';
+  var PRICE = 199;
   var SAMPLE = /[?&]sample=1\b/.test(location.search);
+  /* Dev-only preview bypass, honoured ONLY alongside ?sample=1 (non-official
+     data) so it can never unlock the real paid list on the live tool. */
+  var previewUnlock = SAMPLE && /[?&]unlock=1\b/.test(location.search);
+
+  var state = { lastResult: null, lastInput: null };
 
   var $ = function (id) { return document.getElementById(id); };
 
@@ -25,7 +32,106 @@
     }).join(' · ') + '</div>';
   }
 
-  function render(result, input) {
+  /* ------------------------------------------------------------- gating -- */
+
+  /* The full list is paid. We only reach the paywall once real programmes have
+     been computed — an empty result or a missing dataset is shown for free, so
+     the unlock can never charge for nothing. */
+  function gateAndRender(result, input) {
+    state.lastResult = result;
+    state.lastInput = input;
+    var shown = result.options.filter(function (o) { return o.band && o.band !== 'out'; });
+
+    if (!shown.length) { renderFull(result, input); return; }
+    if (previewUnlock) { renderFull(result, input); return; }
+
+    renderLocked(result, input, shown);
+
+    if (typeof window.lumeCashfreeVerifyAccess === 'function') {
+      window.lumeCashfreeVerifyAccess(SKU).then(function (ok) {
+        if (ok && state.lastResult === result) renderFull(result, input);
+      }).catch(function () {});
+    } else if (window.lumeCashfreeHasAccess && window.lumeCashfreeHasAccess(SKU)) {
+      renderFull(result, input);
+    }
+  }
+
+  function renderLocked(result, input, shown) {
+    var counts = ['safe', 'target', 'reach'].map(function (b) {
+      return shown.filter(function (i) { return i.band === b; }).length;
+    });
+    var total = shown.length;
+    $('summary').innerHTML = 'Based on <b>' + result.latestYear + '</b> closing scores, we found <b>' + total +
+      '</b> programmes for your score: <b>' + counts[0] + '</b> safe, <b>' + counts[1] + '</b> target, <b>' +
+      counts[2] + '</b> reach. Unlock the full list to see which ones.';
+
+    var ghostCount = Math.max(3, Math.min(5, total));
+    var ghosts = '';
+    for (var i = 0; i < ghostCount; i++) {
+      ghosts += '<li class="ghost"><div><div class="gline g1"></div><div class="gline g2"></div></div><div class="gr"></div></li>';
+    }
+
+    $('results').innerHTML =
+      '<div class="locked">' +
+        '<ul class="ghost-list" aria-hidden="true">' + ghosts + '</ul>' +
+        '<div class="paywall">' +
+          '<span class="pw-tag">Full list locked</span>' +
+          '<h3>Unlock your full programme list</h3>' +
+          '<p class="pw-sub">You matched <b>' + total + '</b> programmes. See exactly which ones, in the order that matters.</p>' +
+          '<ul>' +
+            '<li>All ' + total + ' programmes by name, grouped Safe / Target / Reach</li>' +
+            '<li>Exact closing scores and year-on-year trend for each</li>' +
+            '<li>Guidance on which to place first when you fill preferences</li>' +
+            '<li>One payment unlocks the NEET predictor too</li>' +
+          '</ul>' +
+          '<div class="pw-price"><b>₹' + PRICE + '</b><span>one-time · lifetime access</span></div>' +
+          '<div class="pw-fields">' +
+            '<input id="pwName" type="text" autocomplete="name" placeholder="Your name">' +
+            '<input id="pwPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="Mobile number">' +
+            '<input id="pwEmail" class="pw-full" type="email" autocomplete="email" placeholder="Email (for your receipt)">' +
+          '</div>' +
+          '<div class="pw-err" id="pwErr"></div>' +
+          '<button class="btn gold block" id="pwUnlock" type="button">Unlock full list — ₹' + PRICE + '</button>' +
+          '<div class="pw-reassure">Secure payment via Cashfree · UPI, cards, net-banking · instant unlock</div>' +
+          '<a class="pw-alt" id="pwWa" href="https://wa.me/' + WA + '">Prefer to talk first? Message us on WhatsApp</a>' +
+        '</div>' +
+      '</div>';
+
+    var waText = 'Hi, I used the Lume Live CUET college predictor. My score is ' + C.fmt(input.score) +
+      ' (' + input.category + '). I matched ' + total + ' programmes and want help choosing.';
+    $('pwWa').href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(waText);
+
+    $('pwUnlock').addEventListener('click', function () { startCheckout(input, total); });
+    $('resultsWrap').hidden = false;
+    if (window.gtag) gtag('event', 'cuet_predictor_locked', { matches: total });
+    $('resultsWrap').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function startCheckout(input, total) {
+    var phone = ($('pwPhone').value || '').replace(/[\s-]/g, '');
+    if (!/^\+?\d{10,13}$/.test(phone)) {
+      $('pwErr').textContent = 'Enter a valid mobile number so we can confirm your unlock.';
+      return;
+    }
+    $('pwErr').textContent = '';
+    if (typeof window.lumeCashfreePay !== 'function') {
+      $('pwErr').textContent = 'Checkout is still loading — please try again in a few seconds.';
+      return;
+    }
+    if (window.gtag) gtag('event', 'cuet_predictor_checkout', { matches: total });
+    window.lumeCashfreePay({
+      sku: SKU,
+      amount: PRICE,
+      label: 'NEET & CUET College Predictor — Full List Unlock',
+      customerName: $('pwName').value,
+      customerPhone: phone,
+      customerEmail: $('pwEmail').value
+    });
+  }
+
+  /* --------------------------------------------------------------- view -- */
+
+  function renderFull(result, input) {
     var host = $('results');
     var shown = result.options.filter(function (o) { return o.band && o.band !== 'out'; });
 
@@ -144,7 +250,7 @@
       .then(function () {
         setStatus('');
         var result = C.buildOptions(input, { types: input.types });
-        render(result, input);
+        gateAndRender(result, input);
       })
       .catch(function (e) {
         if (window.console && console.warn) console.warn('[cuet-predictor]', e && e.message);
@@ -178,6 +284,10 @@
   document.addEventListener('DOMContentLoaded', function () {
     populateStates();
     $('predictForm').addEventListener('submit', function (e) { e.preventDefault(); run(); });
+
+    window.addEventListener('lume:access-restored', function () {
+      if (state.lastResult) renderFull(state.lastResult, state.lastInput);
+    });
 
     if (SAMPLE) {
       var b = document.createElement('div');

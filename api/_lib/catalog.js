@@ -16,6 +16,14 @@ const SKU_PRICES = {
   "student-full-report": { amount: 999, label: "Lume Live Full Clarity Report", alias: "student999" },
   "lume-lens-working-profile": { amount: 1999, label: "Lume Lens Working Profile", alias: "lens1999" },
   "parents-handbook": { amount: 199, label: "Parents Career Handbook", alias: "parents199" },
+  /*
+    One-time ₹199 unlock for the NEET and CUET college predictors. A pure
+    on-site entitlement — no PDF or booking to deliver — so it needs no entry
+    in any SKU flow map; generic fulfilment records the entitlement, and the
+    predictor pages gate the full college list behind lumeCashfreeVerifyAccess.
+    Shared across both predictors on purpose: one payment unlocks both.
+  */
+  "predictor-unlock": { amount: 199, label: "NEET & CUET College Predictor — Full List Unlock", alias: "predictor199" },
   "career-intelligence-roadmap": { amount: 1499, label: "Career Intelligence Detailed Roadmap", alias: "roadmap1499" },
   "stream-clarity-session": { amount: 999, label: "Stream Clarity Counselling Session", alias: "stream999" },
   "career-direction-session": { amount: 1499, label: "Career Direction Counselling Session", alias: "careerdir1499" },
