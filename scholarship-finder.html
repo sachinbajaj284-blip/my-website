@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' www.googletagmanager.com connect.facebook.net; style-src 'self' 'unsafe-inline' fonts.googleapis.com; font-src fonts.gstatic.com; img-src 'self' data: www.google-analytics.com www.googletagmanager.com www.facebook.com; connect-src 'self' www.googletagmanager.com *.google-analytics.com *.analytics.google.com www.facebook.com connect.facebook.net; object-src 'none'; base-uri 'self';">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scholarship Finder for Students in India | Lume Live</title>
+<meta name="description" content="Free scholarship finder for Indian students. Filter central, state and private scholarships by class, stream, category, family income and state — with official application links.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://lumelive.co.in/scholarship-finder.html">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" href="favicon.ico" sizes="any">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Scholarship Finder for Students in India">
+<meta property="og:description" content="Filter central, state and private scholarships by class, stream, category, family income and state — with official application links.">
+<meta property="og:url" content="https://lumelive.co.in/scholarship-finder.html">
+<meta property="og:site_name" content="Lume Live">
+<meta property="og:locale" content="en_IN">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&amp;display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Lume Live Scholarship Finder","applicationCategory":"EducationalApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"description":"A free scholarship finder for Indian students, filterable by class, stream, category, family income and state, linking to official application portals.","url":"https://lumelive.co.in/scholarship-finder.html","publisher":{"@type":"Organization","name":"Lume Live","url":"https://lumelive.co.in/"}}</script>
+<style>
+:root{--navy:#20205A;--teal:#4B4FC4;--gold:#E0A838;--paper:#F7FAF9;--ink:#1A2C2C;--muted:#4A6060;--line:#DDE7E5}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Inter','Segoe UI',system-ui,Arial,sans-serif;color:var(--ink);background:var(--paper);line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--teal);text-decoration:none}
+.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{max-width:860px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 18px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;color:var(--navy)}
+.brand img{width:36px;height:36px;border-radius:50%;object-fit:cover;border:2px solid var(--gold)}
+.navlink{font-size:.85rem;font-weight:800;color:var(--muted)}
+.wrap{max-width:860px;margin:0 auto;padding:0 18px}
+.hero{text-align:center;padding:40px 18px 8px}
+.eyebrow{display:inline-block;color:var(--gold);font-size:.7rem;font-weight:800;text-transform:uppercase;letter-spacing:2px;margin-bottom:12px}
+.hero h1{font-family:Georgia,serif;color:var(--navy);font-size:clamp(1.7rem,4.6vw,2.4rem);line-height:1.15;margin-bottom:12px}
+.hero p{color:var(--muted);max-width:600px;margin:0 auto;font-size:1rem}
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px;margin:26px 0;box-shadow:0 18px 50px rgba(13,27,64,.06)}
+.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+@media(max-width:700px){.grid{grid-template-columns:1fr 1fr}}
+@media(max-width:460px){.grid{grid-template-columns:1fr}}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-size:.74rem;font-weight:800;color:var(--navy);text-transform:uppercase;letter-spacing:.6px}
+.field select{font-family:inherit;font-size:1rem;font-weight:600;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:11px 13px;min-height:46px;width:100%;min-width:0}
+.field select:focus{outline:2px solid var(--teal);border-color:var(--teal)}
+.count{font-size:1rem;color:var(--navy);font-weight:700;margin:6px 0 12px}
+.count b{color:var(--gold)}
+.list{list-style:none;display:flex;flex-direction:column;gap:12px}
+.sch{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.sch h3{font-size:1.02rem;color:var(--navy);font-weight:800;margin-bottom:2px}
+.sch .prov{font-size:.78rem;color:var(--muted);font-weight:700;margin-bottom:8px}
+.sch p{font-size:.9rem;color:var(--ink);margin-bottom:10px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.tag{font-size:.68rem;font-weight:800;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:3px 9px}
+.sch a.apply{display:inline-flex;align-items:center;gap:6px;font-weight:800;font-size:.86rem;color:var(--teal)}
+.empty{text-align:center;color:var(--muted);padding:20px}
+.empty b{color:var(--navy);display:block;margin-bottom:4px;font-family:Georgia,serif;font-size:1.1rem}
+.note{background:linear-gradient(135deg,#FFF8EC,#F4FAFA);border:1px solid rgba(224,168,56,.24);border-radius:14px;padding:14px 16px;margin:18px 0;font-size:.86rem;color:var(--ink)}
+.note b{color:var(--gold);display:block;font-size:.7rem;text-transform:uppercase;letter-spacing:.6px;margin-bottom:5px}
+.lead-box{background:var(--navy);color:#fff;border-radius:16px;padding:22px;margin:26px 0}
+.lead-box h3{font-family:Georgia,serif;font-size:1.15rem;margin-bottom:8px}
+.lead-box p{color:rgba(255,255,255,.8);font-size:.9rem;margin-bottom:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border-radius:999px;padding:12px 24px;font-weight:800;font-size:.92rem;border:0;cursor:pointer;font-family:inherit;text-decoration:none}
+.btn.wa{background:#1EAE5C;color:#fff}.btn.wa:hover{background:#178f4a}
+.foot{text-align:center;color:var(--muted);font-size:.82rem;padding:32px 18px 40px;border-top:1px solid var(--line);margin-top:34px;line-height:1.9}
+</style>
+</head>
+<body>
+
+<header class="top"><nav class="nav">
+  <a class="brand" href="index.html"><img src="logo.png" alt="Lume Live logo" decoding="async"><span>LUME LIVE</span></a>
+  <a class="navlink" href="scholarships-for-students-india.html">Scholarship guide →</a>
+</nav></header>
+
+<div class="hero">
+  <span class="eyebrow">Free Tool · Official Links</span>
+  <h1>Find scholarships you’re eligible for</h1>
+  <p>Filter central, state and private scholarships by your class, stream, category, family income and state. Every result links to the official application portal.</p>
+</div>
+
+<main class="wrap">
+  <form class="card" id="filters">
+    <div class="grid">
+      <div class="field">
+        <label for="level">Your stage</label>
+        <select id="level">
+          <option value="any">Any</option>
+          <option value="class9-10">Class 9–10</option>
+          <option value="class11-12">Class 11–12</option>
+          <option value="ug">Undergraduate</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="stream">Stream</label>
+        <select id="stream">
+          <option value="any">Any</option>
+          <option value="Science">Science</option>
+          <option value="Commerce">Commerce</option>
+          <option value="Humanities">Humanities</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="category">Category</label>
+        <select id="category">
+          <option value="any">Any</option>
+          <option value="UR">General</option>
+          <option value="EWS">EWS</option>
+          <option value="OBC">OBC</option>
+          <option value="SC">SC</option>
+          <option value="ST">ST</option>
+          <option value="Minority">Minority</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="income">Family income / year</label>
+        <select id="income">
+          <option value="any">Any</option>
+          <option value="1">Up to ₹1 lakh</option>
+          <option value="2.5">₹1–2.5 lakh</option>
+          <option value="4.5">₹2.5–4.5 lakh</option>
+          <option value="8">₹4.5–8 lakh</option>
+          <option value="100">Above ₹8 lakh</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="gender">Applicant</label>
+        <select id="gender">
+          <option value="any">Any</option>
+          <option value="female">Girl student</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="disability">Differently-abled</label>
+        <select id="disability">
+          <option value="any">Not filtering</option>
+          <option value="yes">Show disability scholarships</option>
+        </select>
+      </div>
+    </div>
+  </form>
+
+  <div class="count" id="count"></div>
+  <ul class="list" id="list"></ul>
+
+  <div class="note">
+    <b>Before you apply</b>
+    Scholarship eligibility, award amounts and deadlines change every year. Treat this as a shortlist to explore — always confirm the current rules and dates on the official link before applying. Beware of any “scholarship” that asks for a fee to apply.
+  </div>
+
+  <div class="lead-box">
+    <h3>Not sure which to prioritise?</h3>
+    <p>Some of these stack, some don’t, and the paperwork differs. If money is a deciding factor in your college choice, that’s worth talking through.</p>
+    <a class="btn wa" id="waCta" href="https://wa.me/917015671280?text=Hi%2C%20I%20used%20the%20scholarship%20finder%20and%20would%20like%20help%20choosing%20which%20to%20apply%20for.">Ask about scholarships on WhatsApp</a>
+  </div>
+</main>
+
+<footer class="foot">
+  Lume Live &middot; Online career counselling &amp; mental-health support across India &middot; WhatsApp +91 70156 71280<br>
+  <a href="index.html">Home</a> &middot; <a href="scholarships-for-students-india.html">Scholarship guide</a> &middot; <a href="which-entrance-exam.html">Which exam?</a> &middot; <a href="career-counselling-after-12th.html">Counselling after 12th</a> &middot; <a href="career-explorer.html">Careers</a>
+</footer>
+
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-1CZ93P4P3V"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-1CZ93P4P3V');</script>
+<script src="lume-pixel.js" defer></script>
+<script src="scholarship-finder.js"></script>
+<script src="lume-capture.js" defer></script>
+</body>
+</html>

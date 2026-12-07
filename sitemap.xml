@@ -848,6 +848,12 @@
     <priority>0.3</priority>
   </url>
   <url>
+    <loc>https://lumelive.co.in/scholarship-finder.html</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.65</priority>
+  </url>
+  <url>
     <loc>https://lumelive.co.in/scholarships-for-students-india.html</loc>
     <lastmod>2026-10-08</lastmod>
     <changefreq>monthly</changefreq>
@@ -1125,6 +1131,12 @@
   </url>
   <url>
     <loc>https://lumelive.co.in/what-to-do-after-neet.html</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.65</priority>
+  </url>
+  <url>
+    <loc>https://lumelive.co.in/which-entrance-exam.html</loc>
     <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
