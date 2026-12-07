@@ -177,11 +177,45 @@
       (input.domicile ? ', domicile ' + input.domicile : '') + '). I would like help choosing colleges.';
     $('waCta').href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(waText);
 
+    offerReport(result, input, shown);
     $('resultsWrap').hidden = false;
     if (window.gtag) {
       gtag('event', 'neet_predictor_result', { safe: counts[0], target: counts[1], reach: counts[2] });
     }
     $('resultsWrap').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  /* Hand the unlocked list to the printable report page via localStorage, and add a
+     download button above the results. Preview flags are passed through so a sample
+     preview opens a sample report. */
+  function reportPayload(result, input, shown) {
+    function slim(band) {
+      return shown.filter(function (i) { return i.band === band; }).map(function (i) {
+        return {
+          name: i.college.n, sub: i.course,
+          tags: N.typeLabel(i.college.t) + ' · ' + N.quotaLabel(i.quota) + (i.college.st ? ' · ' + i.college.st : ''),
+          close: i.close, trend: i.trend
+        };
+      });
+    }
+    return {
+      exam: 'NEET', generatedAt: new Date().toISOString().slice(0, 10), latestYear: result.latestYear,
+      input: { rank: input.rank, category: input.category, quota: input.quota, domicile: input.domicile, course: input.course },
+      bands: { safe: slim('safe'), target: slim('target'), reach: slim('reach') }
+    };
+  }
+
+  function offerReport(result, input, shown) {
+    var bar = document.createElement('div');
+    bar.className = 'report-cta';
+    bar.innerHTML = '<button class="btn gold block" id="dlReport" type="button">⬇ Download your shortlist report (PDF)</button>';
+    $('results').insertBefore(bar, $('results').firstChild);
+    $('dlReport').addEventListener('click', function () {
+      try { localStorage.setItem('lume.predictor.report', JSON.stringify(reportPayload(result, input, shown))); } catch (e) {}
+      if (window.gtag) gtag('event', 'neet_report_open');
+      var q = SAMPLE ? ('?sample=1' + (previewUnlock ? '&unlock=1' : '')) : '';
+      window.open('predictor-report.html' + q, '_blank');
+    });
   }
 
   function setStatus(msg, kind) {

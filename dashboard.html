@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' sdk.cashfree.com *.cashfree.com www.gstatic.com cdn.jsdelivr.net www.googletagmanager.com apis.google.com connect.facebook.net; style-src 'self' 'unsafe-inline' fonts.googleapis.com; font-src fonts.gstatic.com data:; img-src 'self' data: blob: www.google-analytics.com www.googletagmanager.com *.cashfree.com www.facebook.com; connect-src 'self' *.cashfree.com *.googleapis.com *.firebaseio.com *.firebaseapp.com www.gstatic.com www.googletagmanager.com *.google-analytics.com *.analytics.google.com www.facebook.com connect.facebook.net; frame-src *.cashfree.com *.firebaseapp.com; object-src 'none'; base-uri 'self';">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your Dashboard | Lume Live</title>
+<meta name="description" content="Your Lume Live dashboard — your purchases, saved college predictions, counselling sessions and tools, all in one place.">
+<meta name="robots" content="noindex, follow">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&amp;display=swap" rel="stylesheet">
+<style>
+:root{--navy:#20205A;--teal:#4B4FC4;--gold:#E0A838;--paper:#F7FAF9;--ink:#1A2C2C;--muted:#4A6060;--line:#DDE7E5}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Inter','Segoe UI',system-ui,Arial,sans-serif;color:var(--ink);background:var(--paper);line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--teal);text-decoration:none}
+.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{max-width:920px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 18px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;color:var(--navy)}
+.brand img{width:36px;height:36px;border-radius:50%;object-fit:cover;border:2px solid var(--gold)}
+.navlink{font-size:.85rem;font-weight:800;color:var(--muted);cursor:pointer;background:none;border:0;font-family:inherit}
+.wrap{max-width:920px;margin:0 auto;padding:0 18px}
+.hero{padding:34px 18px 6px;max-width:920px;margin:0 auto}
+.eyebrow{display:inline-block;color:var(--gold);font-size:.7rem;font-weight:800;text-transform:uppercase;letter-spacing:2px;margin-bottom:10px}
+.hero h1{font-family:Georgia,serif;color:var(--navy);font-size:clamp(1.6rem,4.4vw,2.3rem);line-height:1.15;margin-bottom:6px}
+.hero .sub{color:var(--muted);font-size:1rem}
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px;margin:20px 0;box-shadow:0 18px 50px rgba(13,27,64,.06)}
+.sec-h{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.sec-h h2{font-size:1.05rem;color:var(--navy);font-weight:900}
+.sec-h a{font-size:.82rem;font-weight:800}
+.muted{color:var(--muted)}
+.loading{color:var(--muted);font-size:.9rem;padding:4px 0}
+/* sign-in prompt */
+.signin{background:var(--navy);color:#fff;border-radius:20px;padding:26px 24px;margin:20px 0;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.signin h2{font-family:Georgia,serif;font-size:1.25rem;margin-bottom:6px}
+.signin p{color:rgba(255,255,255,.82);font-size:.92rem;max-width:460px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border-radius:999px;padding:12px 24px;font-weight:800;font-size:.92rem;border:0;cursor:pointer;font-family:inherit;text-decoration:none;white-space:nowrap}
+.btn.gold{background:var(--gold);color:#201600}.btn.gold:hover{filter:brightness(1.05)}
+.btn.teal{background:var(--teal);color:#fff}.btn.teal:hover{filter:brightness(1.05)}
+.btn.ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.4)}
+.btn.sm{min-height:40px;padding:8px 16px;font-size:.84rem}
+.whoami{display:flex;align-items:center;gap:12px}
+.avatar{width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,var(--teal),var(--navy));color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:1.1rem;flex-shrink:0}
+.whoami .n{font-weight:800;color:var(--navy)}
+.whoami .e{font-size:.82rem;color:var(--muted)}
+/* purchases */
+.plist{list-style:none;display:flex;flex-direction:column;gap:10px}
+.prow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 15px;border:1px solid var(--line);border-radius:13px;background:#fff}
+.prow .pl{min-width:0}
+.prow .pl b{display:block;color:var(--navy);font-weight:800;font-size:.95rem}
+.prow .pl span{font-size:.78rem;color:var(--muted)}
+.pill{font-size:.66rem;font-weight:900;text-transform:uppercase;letter-spacing:.5px;color:#0a5c32;background:#E4F7EC;border:1px solid #BFE9CF;border-radius:999px;padding:4px 10px;white-space:nowrap}
+.empty{text-align:center;color:var(--muted);padding:14px 6px}
+.empty b{color:var(--navy);display:block;margin-bottom:4px;font-family:Georgia,serif;font-size:1.05rem}
+/* prediction */
+.pred{display:flex;flex-direction:column;gap:12px}
+.pred .meta{font-size:.82rem;color:var(--muted)}
+.bands{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media(max-width:520px){.bands{grid-template-columns:1fr 1fr 1fr}}
+.band{text-align:center;border:1px solid var(--line);border-radius:12px;padding:12px 8px}
+.band .num{font-size:1.5rem;font-weight:900;line-height:1}
+.band .lab{font-size:.68rem;font-weight:800;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);margin-top:4px}
+.band.safe .num{color:#0a5c32}.band.target .num{color:var(--teal)}.band.reach .num{color:var(--gold)}
+.pred .actions{display:flex;gap:10px;flex-wrap:wrap}
+/* quick links */
+.tiles{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+@media(max-width:700px){.tiles{grid-template-columns:1fr 1fr}}
+@media(max-width:460px){.tiles{grid-template-columns:1fr}}
+.tile{display:block;border:1px solid var(--line);border-radius:14px;padding:16px;background:#fff;transition:transform .12s,box-shadow .12s}
+.tile:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(13,27,64,.08)}
+.tile .ic{font-size:1.4rem;margin-bottom:6px}
+.tile b{display:block;color:var(--navy);font-weight:800;font-size:.95rem;margin-bottom:2px}
+.tile span{font-size:.8rem;color:var(--muted)}
+.foot{text-align:center;color:var(--muted);font-size:.82rem;padding:32px 18px 40px;border-top:1px solid var(--line);margin-top:30px;line-height:1.9}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+
+<header class="top"><nav class="nav">
+  <a class="brand" href="index.html"><img src="logo.png" alt="Lume Live logo" decoding="async"><span>LUME LIVE</span></a>
+  <button class="navlink" id="signOutBtn" type="button" hidden>Sign out</button>
+</nav></header>
+
+<div class="hero">
+  <span class="eyebrow">Your account</span>
+  <h1>Your Lume dashboard</h1>
+  <p class="sub" id="heroSub">Your purchases, saved results and sessions — in one place.</p>
+</div>
+
+<main class="wrap">
+
+  <!-- Signed-out prompt -->
+  <section class="signin hidden" id="signinCard">
+    <div>
+      <h2>Sign in to see your dashboard</h2>
+      <p>Your purchases follow your account, so you can open your full college list, report and sessions on any device. Use the same number or email you paid with.</p>
+    </div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <button class="btn gold" id="signinBtn" type="button">Sign in</button>
+    </div>
+  </section>
+
+  <!-- Signed-in identity -->
+  <section class="card hidden" id="whoCard">
+    <div class="sec-h"><h2>Signed in</h2></div>
+    <div class="whoami">
+      <div class="avatar" id="avatar">L</div>
+      <div>
+        <div class="n" id="whoName">—</div>
+        <div class="e" id="whoId"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Purchases / unlocks -->
+  <section class="card" id="purchCard">
+    <div class="sec-h">
+      <h2>Your purchases &amp; unlocks</h2>
+      <a href="#" id="restoreLink" class="hidden">Paid on another device?</a>
+    </div>
+    <div id="purchBody"><div class="loading">Checking your account…</div></div>
+  </section>
+
+  <!-- Latest prediction -->
+  <section class="card hidden" id="predCard">
+    <div class="sec-h">
+      <h2>Your latest college prediction</h2>
+      <a href="#" id="predReopen">Open report →</a>
+    </div>
+    <div class="pred" id="predBody"></div>
+  </section>
+
+  <!-- Saved JoSAA choices -->
+  <section class="card hidden" id="josaaCard">
+    <div class="sec-h">
+      <h2>Your saved JoSAA choice list</h2>
+      <a href="choice-list.html" id="josaaOpen">Open →</a>
+    </div>
+    <div id="josaaBody" class="muted"></div>
+  </section>
+
+  <!-- Quick links -->
+  <section class="card">
+    <div class="sec-h"><h2>Jump back into your tools</h2></div>
+    <div class="tiles">
+      <a class="tile" href="neet-college-predictor.html"><div class="ic">🩺</div><b>NEET predictor</b><span>Colleges by your rank</span></a>
+      <a class="tile" href="cuet-college-predictor.html"><div class="ic">🎓</div><b>CUET predictor</b><span>Central universities</span></a>
+      <a class="tile" href="which-entrance-exam.html"><div class="ic">🧭</div><b>Which exam?</b><span>2-minute quiz</span></a>
+      <a class="tile" href="scholarship-finder.html"><div class="ic">💰</div><b>Scholarships</b><span>Find what you qualify for</span></a>
+      <a class="tile" href="career-explorer.html"><div class="ic">🚀</div><b>Career explorer</b><span>Paths after 10th/12th</span></a>
+      <a class="tile" href="book-session.html"><div class="ic">🗓️</div><b>Book a session</b><span>Talk to a counsellor</span></a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  Lume Live &middot; Online career counselling &amp; mental-health support across India &middot; WhatsApp +91 70156 71280<br>
+  <a href="index.html">Home</a> &middot; <a href="career-explorer.html">Careers</a> &middot; <a href="scholarship-finder.html">Scholarships</a> &middot; <a href="which-entrance-exam.html">Which exam?</a>
+</footer>
+
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-1CZ93P4P3V"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-1CZ93P4P3V');</script>
+<script src="lume-pixel.js" defer></script>
+<script src="lume-auth.js" defer></script>
+<script src="cashfree-payments.js" defer></script>
+<script src="dashboard.js" defer></script>
+<script src="lume-capture.js" defer></script>
+</body>
+</html>
