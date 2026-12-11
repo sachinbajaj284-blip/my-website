@@ -1064,85 +1064,6 @@ function playResult(){
 }
 
 /* ------------------------------------------------------------------ */
-/* Lead capture                                                        */
-/* ------------------------------------------------------------------ */
-function classLabel(){
-  var sel = $("leadClass");
-  return sel.options[sel.selectedIndex] ? sel.options[sel.selectedIndex].text : "";
-}
-
-function waMessage(fields){
-  var top = COMBOS[result.ranked[0].key].name[LANG];
-  var alt = COMBOS[result.ranked[1].key].name[LANG];
-  return t("waMsg")
-    .replace("{name}", fields.name)
-    .replace("{class}", fields.klass)
-    .replace("{res}", top)
-    .replace("{alt}", alt)
-    .replace("{email}", fields.email || t("notGiven"));
-}
-
-function submitLead(){
-  var name = ($("leadName").value || "").trim();
-  var klass = ($("leadClass").value || "").trim();
-  var phone = ($("leadPhone").value || "").replace(/\D/g, "");
-  var email = ($("leadEmail").value || "").trim();
-  var err = $("leadErr");
-
-  if(phone.length === 12 && phone.indexOf("91") === 0) phone = phone.slice(2);
-
-  function fail(msg, focusId){
-    err.textContent = msg;
-    err.classList.remove("hide");
-    $(focusId).focus();
-  }
-  if(name.length < 2) return fail(t("errName"), "leadName");
-  if(!klass) return fail(t("errClass"), "leadClass");
-  if(!/^[6-9]\d{9}$/.test(phone)) return fail(t("errPhone"), "leadPhone");
-  if(email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return fail(t("errEmail"), "leadEmail");
-  err.classList.add("hide");
-
-  var fields = { name:name, klass:classLabel(), email:email };
-  var top = result.ranked[0], second = result.ranked[1];
-
-  /* Send the record before handing off to WhatsApp. The old page only
-     captured a lead when the WhatsApp button was tapped and WhatsApp
-     actually opened — everyone on a shared or desktop browser was lost. */
-  try{
-    if(window.lumeCapture) window.lumeCapture({
-      type: "stream-selector",
-      name: name,
-      phone: "+91" + phone,
-      email: email,
-      summary: "Stream Selector: " + COMBOS[top.key].name.en + " (runner-up " + COMBOS[second.key].name.en + ")",
-      details: {
-        language: LANG,
-        klass: classLabel(),
-        best: top.key,
-        runnerUp: second.key,
-        confidence: badgeFor(top.key, result),
-        axes: result.axes,
-        mathsBand: result.reality.maths || null,
-        scienceBand: result.reality.science || null,
-        effort: result.reality.effort || null,
-        outsidePressure: result.pressure,
-        resultLink: resultUrl()
-      }
-    });
-  }catch(e){}
-
-  track("stream_quiz_lead", {
-    event_category:"lead_tools",
-    event_label: top.key,
-    value: 1
-  });
-
-  $("leadForm").classList.add("hide");
-  $("leadOk").classList.remove("hide");
-  window.open("https://wa.me/" + WA + "?text=" + encodeURIComponent(waMessage(fields)), "_blank", "noopener");
-}
-
-/* ------------------------------------------------------------------ */
 /* Sharing                                                             */
 /* ------------------------------------------------------------------ */
 function resultUrl(){
@@ -1228,8 +1149,6 @@ function restart(){
   $("result").classList.remove("reveal");
   $("result").classList.add("hide");
   $("quiz").classList.remove("hide");
-  $("leadForm").classList.remove("hide");
-  $("leadOk").classList.add("hide");
   renderQ(1);
   window.scrollTo({ top:0, behavior:"smooth" });
 }
@@ -1247,7 +1166,6 @@ function boot(){
 
   $("backBtn").addEventListener("click", goBack);
   $("skipBtn").addEventListener("click", skipQ);
-  $("leadBtn").addEventListener("click", submitLead);
   $("copyBtn").addEventListener("click", copyLink);
   var storyBtn = $("storyBtn");
   if(storyBtn) storyBtn.addEventListener("click", openStory);
