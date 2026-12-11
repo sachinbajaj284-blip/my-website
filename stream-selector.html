@@ -2,7 +2,7 @@
 <html lang="en-IN">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' www.googletagmanager.com www.gstatic.com www.google.com apis.google.com connect.facebook.net; style-src 'self' 'unsafe-inline' fonts.googleapis.com; font-src fonts.gstatic.com; img-src 'self' data: www.google-analytics.com www.googletagmanager.com www.facebook.com; connect-src 'self' www.googletagmanager.com *.google-analytics.com *.analytics.google.com *.googleapis.com *.firebaseio.com *.firebaseapp.com www.gstatic.com www.facebook.com connect.facebook.net; object-src 'none'; base-uri 'self'; frame-src www.google.com *.firebaseapp.com;">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' sdk.cashfree.com *.cashfree.com cdn.jsdelivr.net www.googletagmanager.com www.gstatic.com www.google.com apis.google.com connect.facebook.net; style-src 'self' 'unsafe-inline' fonts.googleapis.com; font-src fonts.gstatic.com data:; img-src 'self' data: blob: www.google-analytics.com www.googletagmanager.com *.cashfree.com www.facebook.com; connect-src 'self' *.cashfree.com www.googletagmanager.com *.google-analytics.com *.analytics.google.com *.googleapis.com *.firebaseio.com *.firebaseapp.com www.gstatic.com www.facebook.com connect.facebook.net; object-src 'none'; base-uri 'self'; frame-src *.cashfree.com www.google.com *.firebaseapp.com;">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Free Stream Selector Quiz: PCM, PCB or Commerce After 10th</title>
 <meta name="description" content="Confused about which stream to pick after Class 10? A free 14-question quiz that names your best subject combination — PCM, PCB, Commerce or Humanities.">
@@ -31,10 +31,10 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="stream-selector.css">
 <link rel="stylesheet" href="site-anim.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Lume Live Stream Selector Quiz","applicationCategory":"EducationalApplication","operatingSystem":"Web","inLanguage":["en-IN","hi-IN"],"offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"description":"A free quiz that helps Class 10 students in India find the subject combination that fits them — PCM, PCB, PCM with Biology, Commerce with or without Maths, or Humanities.","url":"https://lumelive.co.in/stream-selector.html","publisher":{"@type":"Organization","name":"Lume Live","url":"https://lumelive.co.in/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Lume Live Stream Selector Quiz","applicationCategory":"EducationalApplication","operatingSystem":"Web","inLanguage":["en-IN","hi-IN"],"offers":{"@type":"Offer","price":"49","priceCurrency":"INR","description":"The quiz is free to take; the full scored result unlocks for a one-time ₹49."},"description":"A quiz that helps Class 10 students in India find the subject combination that fits them — PCM, PCB, PCM with Biology, Commerce with or without Maths, or Humanities. Free to take; the full result unlocks for a one-time ₹49.","url":"https://lumelive.co.in/stream-selector.html","publisher":{"@type":"Organization","name":"Lume Live","url":"https://lumelive.co.in/"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","@id":"https://lumelive.co.in/stream-selector.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://lumelive.co.in/"},{"@type":"ListItem","position":2,"name":"Stream Selector Quiz","item":"https://lumelive.co.in/stream-selector.html"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
-{"@type":"Question","name":"Is the stream selector quiz really free?","acceptedAnswer":{"@type":"Answer","text":"Yes. The quiz, the result, the subject-combination breakdown and the reality check are all free and need no signup. You only share your details if you want a counsellor to go through the result with you."}},
+{"@type":"Question","name":"Is the stream selector quiz free?","acceptedAnswer":{"@type":"Answer","text":"The quiz and your strongest-fit result are free and need no signup. Your full result — all seven combinations scored, the honest reality check against your marks and the two-year outlook — unlocks with a one-time ₹49 payment. You only share contact details if you choose to unlock, or if you want a counsellor to go through the result with you."}},
 {"@type":"Question","name":"Which stream is best after Class 10?","acceptedAnswer":{"@type":"Answer","text":"There is no single best stream. The useful question is which subject combination fits your interests and your current marks: PCM, PCB, PCM with Biology, Commerce with Maths, Commerce without Maths, or Humanities. This quiz scores all seven against your answers instead of pushing everyone toward Science."}},
 {"@type":"Question","name":"Can I change my stream after Class 11?","acceptedAnswer":{"@type":"Answer","text":"Most boards allow a change early in Class 11, and many allow adding or dropping a subject before the Class 11 finals. The rules differ by board and by school, which is why the result page tells you exactly what to ask your school this week."}},
 {"@type":"Question","name":"Do my marks decide my stream?","acceptedAnswer":{"@type":"Answer","text":"No. Marks change how much of a plan you need, not what you enjoy. The quiz keeps interest and marks separate: your interests decide the direction, and your Maths and Science marks decide whether that direction is a strong fit right now or one that needs three months of groundwork first."}},
@@ -50,7 +50,7 @@
 </nav></header>
 
 <div class="hero">
-  <span class="eyebrow">Free Tool · No Signup</span>
+  <span class="eyebrow">Free Quiz · Full Result ₹49</span>
   <h1>Which <span class="hl">stream</span> fits you after Class 10?</h1>
   <p>Fourteen honest questions — ten about what you actually enjoy, three about your marks and your appetite for coaching, one about who is really making this decision. You get the subject combination that fits, not a vague stream label.</p>
 </div>
@@ -108,6 +108,12 @@
     <h2 class="res-title" id="resTitle"></h2>
     <p class="res-blurb" id="resBlurb"></p>
 
+    <!-- The full result is gated behind a one-time ₹49 unlock. Until unlocked,
+         the paywall (blurred ghost + checkout) renders here and #gatedResult is
+         hidden; stream-selector.js swaps them in place on payment success. -->
+    <div id="streamPaywall" class="hide"></div>
+
+    <div id="gatedResult">
     <div class="note hide" id="realityNote"></div>
 
     <div class="fitlist">
@@ -159,6 +165,7 @@
       <button class="btn ghost" id="printBtn" type="button">Save or print this result</button>
       <button class="btn ghost" id="copyBtn" type="button">Copy result link</button>
     </div>
+    </div><!-- /#gatedResult -->
 
     <div class="lead-box">
       <h3>Want this turned into a real plan?</h3>
@@ -212,7 +219,7 @@
 
     <h2>Questions parents ask us</h2>
     <h3>Is the quiz free?</h3>
-    <p>Yes — the quiz, the result and the full subject-combination breakdown are free and need no signup. You only share your details if you want a counsellor to go through it with you.</p>
+    <p>The quiz and your strongest-fit result are free and need no signup. The full result — all seven combinations scored, the reality check against your marks and the two-year outlook — unlocks with a one-time ₹49 payment. You only share details if you choose to unlock, or if you want a counsellor to go through it with you.</p>
     <h3>Is Science really the safest choice?</h3>
     <p>It is the most common choice, which is not the same thing. The students who switch streams or struggle in Class 11 are usually the ones who chose to satisfy someone else. If the result surprises you, that is worth a conversation rather than a correction.</p>
     <h3>Can the stream be changed later?</h3>
@@ -240,7 +247,9 @@
 <script>window.LUME_STREAM_LANG='en';</script>
 <script src="lume-leaderboard.js" defer></script>
 <script src="lume-qr.js" defer></script>
+<script src="lume-coupons.js" defer></script>
 <script src="lume-auth.js" defer></script>
+<script src="cashfree-payments.js" defer></script>
 <script src="lume-referral.js" defer></script>
 <script src="lume-story-share.js" defer></script>
 <script src="stream-selector.js"></script>

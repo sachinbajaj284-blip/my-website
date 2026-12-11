@@ -34,6 +34,24 @@ var STORE = "lume.streamselector.v2";
 var STORE_TTL = 6 * 60 * 60 * 1000;
 
 /* ------------------------------------------------------------------ */
+/* Paywall                                                             */
+/* ------------------------------------------------------------------ */
+/* The quiz is free to take, but the full scored result — all seven
+   combinations ranked, the reality check, the two-year outlook and the
+   questions to ask school — is gated behind a one-time ₹49 unlock, using
+   the shared Cashfree stack. Until it is unlocked we show the best-fit
+   name (a free teaser) plus blurred placeholders, and never put the real
+   detail into the DOM. Declared above T so the price can be interpolated
+   into the paywall copy. */
+var SKU = "stream-unlock";
+var PRICE = 49;
+var SAMPLE = /[?&]sample=1\b/.test(location.search);
+/* Dev-only preview of the unlocked result. Honoured ONLY alongside
+   ?sample=1, so it can never unlock the real paid result on the live tool. */
+var previewUnlock = SAMPLE && /[?&]unlock=1\b/.test(location.search);
+var unlocked = false;
+
+/* ------------------------------------------------------------------ */
 /* Interface copy                                                      */
 /* ------------------------------------------------------------------ */
 var T = {
@@ -68,7 +86,22 @@ en:{
   printCta:"Save or print this result", copyCta:"Copy result link", copied:"Link copied",
   snapCta:"Take the deeper 60-second Career Snapshot", readCta:"Read: PCM vs PCB vs Commerce", retakeCta:"Retake quiz",
   waMsg:"Hello Lume Live! I took the Stream Selector quiz.\nName: {name}\nClass: {class}\nResult: {res}\nRunner-up: {alt}\nEmail: {email}\nI would like a personalised discussion about my stream choice.",
-  notGiven:"(not given)"
+  notGiven:"(not given)",
+  pwTag:"Full result locked",
+  pwTitle:"Unlock your full result",
+  pwSub:"Your strongest fit is {res}. Unlock to see how all seven combinations scored, your honest reality check and exactly what to do next.",
+  pwB1:"All seven subject combinations scored and ranked for you",
+  pwB2:"Your honest reality check against your Maths & Science marks",
+  pwB3:"What the next two years look like — and the early signs it is not working",
+  pwB4:"The exact questions to ask your school this week",
+  pwPriceNote:"one-time · instant unlock",
+  pwName:"Your name", pwPhone:"Mobile number", pwEmail:"Email (for your receipt)",
+  pwBtn:"Unlock full result — ₹"+PRICE,
+  pwReassure:"Secure payment via Cashfree · UPI, cards, net-banking · instant unlock",
+  pwAlt:"Prefer to talk first? Message us on WhatsApp",
+  pwErrPhone:"Enter a valid mobile number so we can confirm your unlock.",
+  pwErrLoad:"Checkout is still loading — please try again in a few seconds.",
+  pwWaMsg:"Hi, I took the Lume Live Stream Selector quiz. My strongest fit is {res}, and I want help with my stream choice."
 },
 hi:{
   question:"सवाल", of:"/",
@@ -101,7 +134,22 @@ hi:{
   printCta:"यह result save / print करें", copyCta:"Result लिंक copy करें", copied:"लिंक copy हो गया",
   snapCta:"गहरा 60-सेकंड Career Snapshot लें", readCta:"पढ़ें: PCM vs PCB vs Commerce", retakeCta:"क्विज़ दोबारा लें",
   waMsg:"Hello Lume Live! मैंने Stream Selector क्विज़ ली।\nनाम: {name}\nClass: {class}\nResult: {res}\nदूसरा option: {alt}\nEmail: {email}\nमैं अपने stream choice पर personalised बातचीत चाहता/चाहती हूँ।",
-  notGiven:"(नहीं दिया)"
+  notGiven:"(नहीं दिया)",
+  pwTag:"पूरा result लॉक है",
+  pwTitle:"अपना पूरा result अनलॉक करें",
+  pwSub:"आपके लिए सबसे सही है {res}। अनलॉक करें और देखें कि सातों combinations कितने सही बैठे, आपका ईमानदार reality check और आगे क्या करना है।",
+  pwB1:"सातों subject combinations आपके लिए scored और ranked",
+  pwB2:"आपके Maths और Science मार्क्स के आधार पर ईमानदार reality check",
+  pwB3:"अगले दो साल कैसे होंगे — और शुरुआती संकेत कि यह चल नहीं रहा",
+  pwB4:"इस हफ़्ते अपने स्कूल से पूछने के सटीक सवाल",
+  pwPriceNote:"एक बार · तुरंत अनलॉक",
+  pwName:"आपका नाम", pwPhone:"मोबाइल नंबर", pwEmail:"Email (रसीद के लिए)",
+  pwBtn:"पूरा result अनलॉक करें — ₹"+PRICE,
+  pwReassure:"Cashfree से सुरक्षित भुगतान · UPI, cards, net-banking · तुरंत अनलॉक",
+  pwAlt:"पहले बात करना चाहते हैं? हमें WhatsApp पर मैसेज करें",
+  pwErrPhone:"कृपया सही मोबाइल नंबर लिखें ताकि हम आपका अनलॉक confirm कर सकें।",
+  pwErrLoad:"Checkout अभी लोड हो रहा है — कुछ सेकंड बाद फिर कोशिश करें।",
+  pwWaMsg:"नमस्ते, मैंने Lume Live Stream Selector क्विज़ ली। मेरे लिए सबसे सही {res} है, और मुझे अपने stream choice में मदद चाहिए।"
 }};
 function t(k){ return T[LANG][k]; }
 
@@ -783,8 +831,108 @@ function finish(){
 function renderResult(){
   var r = result, top = r.ranked[0], combo = COMBOS[top.key];
 
+  /* Free teaser: the strongest-fit name and its blurb are always shown.
+     Everything below is the paid result. */
   $("resTitle").textContent = (r.twoWay ? t("twoWay") : t("bestFit")) + ": " + combo.name[LANG];
   $("resBlurb").textContent = combo.blurb[LANG];
+
+  if(previewUnlock || unlocked){ showFullResult(r); return; }
+
+  renderLocked(r);
+
+  /* Already paid — this browser, or a past visit? Verify against Cashfree
+     (the source of truth) and swap in the full result if it checks out. */
+  if(typeof window.lumeCashfreeVerifyAccess === "function"){
+    window.lumeCashfreeVerifyAccess(SKU).then(function(ok){
+      if(ok && !unlocked && result === r) showFullResult(r);
+    }).catch(function(){});
+  }else if(window.lumeCashfreeHasAccess && window.lumeCashfreeHasAccess(SKU)){
+    showFullResult(r);
+  }
+}
+
+/* The locked view: a blurred ghost of the result plus the ₹49 paywall. No
+   real combination names, scores or reality-check copy are written into the
+   DOM here — those are only ever added by renderFullDetail(), after unlock. */
+function renderLocked(r){
+  var combo = COMBOS[r.ranked[0].key], resName = combo.name[LANG];
+
+  $("gatedResult").classList.add("hide");
+
+  var ghosts = "";
+  for(var i = 0; i < 4; i++){
+    ghosts += '<li class="ghost"><div class="gcol"><div class="gline g1"></div><div class="gline g2"></div></div><div class="gr"></div></li>';
+  }
+
+  var pw = $("streamPaywall");
+  pw.innerHTML =
+    '<ul class="ghost-list" aria-hidden="true">' + ghosts + '</ul>' +
+    '<div class="paywall">' +
+      '<span class="pw-tag">' + esc(t("pwTag")) + '</span>' +
+      '<h3>' + esc(t("pwTitle")) + '</h3>' +
+      '<p class="pw-sub">' + esc(t("pwSub")).replace("{res}", "<b>" + esc(resName) + "</b>") + '</p>' +
+      '<ul>' +
+        '<li>' + esc(t("pwB1")) + '</li>' +
+        '<li>' + esc(t("pwB2")) + '</li>' +
+        '<li>' + esc(t("pwB3")) + '</li>' +
+        '<li>' + esc(t("pwB4")) + '</li>' +
+      '</ul>' +
+      '<div class="pw-price"><b>₹' + PRICE + '</b><span>' + esc(t("pwPriceNote")) + '</span></div>' +
+      '<div class="pw-fields">' +
+        '<input id="pwName" type="text" autocomplete="name" placeholder="' + esc(t("pwName")) + '">' +
+        '<input id="pwPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="' + esc(t("pwPhone")) + '">' +
+        '<input id="pwEmail" class="pw-full" type="email" autocomplete="email" placeholder="' + esc(t("pwEmail")) + '">' +
+      '</div>' +
+      '<div class="pw-err" id="pwErr"></div>' +
+      '<button class="btn gold block" id="pwUnlock" type="button">' + esc(t("pwBtn")) + '</button>' +
+      '<div class="pw-reassure">' + esc(t("pwReassure")) + '</div>' +
+      '<a class="pw-alt" id="pwWa" href="https://wa.me/' + WA + '">' + esc(t("pwAlt")) + '</a>' +
+    '</div>';
+  pw.classList.remove("hide");
+
+  var waText = t("pwWaMsg").replace("{res}", resName);
+  $("pwWa").href = "https://wa.me/" + WA + "?text=" + encodeURIComponent(waText);
+  $("pwUnlock").addEventListener("click", function(){ startCheckout(resName); });
+
+  track("stream_quiz_locked", { event_category:"lead_tools", event_label: r.ranked[0].key });
+  playResult();
+}
+
+function startCheckout(resName){
+  var phone = ($("pwPhone").value || "").replace(/[\s-]/g, "");
+  if(!/^\+?\d{10,13}$/.test(phone)){
+    $("pwErr").textContent = t("pwErrPhone");
+    return;
+  }
+  $("pwErr").textContent = "";
+  if(typeof window.lumeCashfreePay !== "function"){
+    $("pwErr").textContent = t("pwErrLoad");
+    return;
+  }
+  track("stream_quiz_checkout", { event_category:"lead_tools", event_label: result ? result.ranked[0].key : "" });
+  window.lumeCashfreePay({
+    sku: SKU,
+    amount: PRICE,
+    label: "Stream Selector — Full Result Unlock",
+    customerName: $("pwName").value,
+    customerPhone: phone,
+    customerEmail: $("pwEmail").value
+  });
+}
+
+/* Swap the locked view for the full result in place — no reload. */
+function showFullResult(r){
+  unlocked = true;
+  var pw = $("streamPaywall");
+  if(pw){ pw.classList.add("hide"); pw.innerHTML = ""; }
+  $("gatedResult").classList.remove("hide");
+  renderFullDetail(r);
+  showLeaderboard();
+  playResult();
+}
+
+function renderFullDetail(r){
+  var combo = COMBOS[r.ranked[0].key];
 
   /* Every combination, ranked, with an honest confidence badge. Showing
      the runner-up matters: for most students the second choice is the
@@ -839,9 +987,6 @@ function renderResult(){
     pn.classList.remove("hide");
     pn.innerHTML = "<b>" + esc(t("pressureLabel")) + "</b>" + esc(t("pressure"));
   }else pn.classList.add("hide");
-
-  showLeaderboard();
-  playResult();
 }
 
 /* ------------------------------------------------------------------ */
@@ -1111,6 +1256,15 @@ function boot(){
     window.print();
   });
   $("retakeBtn").addEventListener("click", restart);
+
+  /* Payment completed in the on-page Cashfree modal — reveal the full
+     result the student was looking at, in place, with no reload. */
+  window.addEventListener("lume:access-restored", function(){
+    if(result && !unlocked && !$("result").classList.contains("hide")){
+      track("stream_quiz_unlocked", { event_category:"lead_tools", event_label: result.ranked[0].key });
+      showFullResult(result);
+    }
+  });
 
   var restored = null;
   if(/[?&]r=/.test(location.search)){

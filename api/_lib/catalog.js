@@ -24,6 +24,14 @@ const SKU_PRICES = {
     Shared across both predictors on purpose: one payment unlocks both.
   */
   "predictor-unlock": { amount: 199, label: "NEET & CUET College Predictor — Full List Unlock", alias: "predictor199" },
+  /*
+    One-time ₹49 unlock for the Stream Selector quiz. Like predictor-unlock,
+    this is a pure on-site entitlement — no PDF or booking to deliver — so it
+    needs no SKU-flow entry; generic fulfilment records the entitlement and
+    the quiz page gates the full result behind lumeCashfreeVerifyAccess. The
+    quiz itself stays free to take; only the full scored result is paid.
+  */
+  "stream-unlock": { amount: 49, label: "Stream Selector — Full Result Unlock", alias: "stream49" },
   "career-intelligence-roadmap": { amount: 1499, label: "Career Intelligence Detailed Roadmap", alias: "roadmap1499" },
   "stream-clarity-session": { amount: 999, label: "Stream Clarity Counselling Session", alias: "stream999" },
   "career-direction-session": { amount: 1499, label: "Career Direction Counselling Session", alias: "careerdir1499" },
