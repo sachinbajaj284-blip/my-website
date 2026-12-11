@@ -1,0 +1,39 @@
+{
+  "_comment": "SAMPLE / ILLUSTRATIVE DATA ONLY — not official and not for student use. Loaded only when the predictor is opened with ?sample=1, for layout and logic testing. Replace with verified MCC and state closing ranks, saved as manifest.json, before the tool answers real students. Schema: colleges[] is indexed; rows are compact arrays described by cols; close/open are All India Ranks.",
+  "exam": "NEET",
+  "sample": true,
+  "years": [2023, 2024, 2025],
+  "cols": ["college", "course", "quota", "cat", "year", "open", "close"],
+  "colleges": [
+    { "n": "AIIMS New Delhi", "t": "AIIMS", "st": "DL" },
+    { "n": "Maulana Azad Medical College, Delhi", "t": "GOVT", "st": "DL" },
+    { "n": "Government Medical College, Chandigarh", "t": "GOVT", "st": "CH" },
+    { "n": "King George's Medical University, Lucknow", "t": "GOVT", "st": "UP" },
+    { "n": "Pt. B. D. Sharma PGIMS, Rohtak", "t": "GOVT", "st": "HR" },
+    { "n": "Grant Medical College, Mumbai", "t": "GOVT", "st": "MH" },
+    { "n": "Kasturba Medical College, Manipal", "t": "DEEMED", "st": "KA" },
+    { "n": "SRM Medical College, Chennai", "t": "DEEMED", "st": "TN" }
+  ],
+  "rows": [
+    [0, "MBBS", "AIQ", "UR", 2023, 1, 55],
+    [0, "MBBS", "AIQ", "UR", 2024, 1, 60],
+    [0, "MBBS", "AIQ", "UR", 2025, 1, 57],
+    [0, "MBBS", "AIQ", "OBC-NCL", 2025, 60, 130],
+    [0, "MBBS", "AIQ", "SC", 2025, 400, 980],
+    [1, "MBBS", "AIQ", "UR", 2024, 180, 310],
+    [1, "MBBS", "AIQ", "UR", 2025, 175, 295],
+    [1, "MBBS", "AIQ", "OBC-NCL", 2025, 300, 640],
+    [2, "MBBS", "AIQ", "UR", 2025, 900, 2100],
+    [3, "MBBS", "STATE", "UR", 2024, 1200, 6800],
+    [3, "MBBS", "STATE", "UR", 2025, 1100, 6400],
+    [3, "MBBS", "STATE", "OBC-NCL", 2025, 6400, 14500],
+    [4, "MBBS", "STATE", "UR", 2025, 3200, 12800],
+    [4, "MBBS", "STATE", "SC", 2025, 40000, 98000],
+    [4, "BDS", "STATE", "UR", 2025, 60000, 180000],
+    [5, "MBBS", "STATE", "UR", 2025, 800, 5600],
+    [6, "MBBS", "DEEMED", "UR", 2025, 15000, 95000],
+    [6, "BDS", "DEEMED", "UR", 2025, 120000, 420000],
+    [7, "MBBS", "DEEMED", "UR", 2025, 45000, 230000],
+    [7, "BDS", "DEEMED", "UR", 2025, 250000, 620000]
+  ]
+}

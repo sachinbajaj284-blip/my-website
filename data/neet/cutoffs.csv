@@ -1,0 +1,29 @@
+college_name,college_type,state,course,quota,category,year,opening_rank,closing_rank
+# ----------------------------------------------------------------------------
+# NEET cutoff source-of-truth. Transcribe VERIFIED closing ranks from official
+# sources only — do not estimate or guess:
+#   - MCC (All India Quota 15%, deemed, central): closing-rank PDFs per round
+#     https://mcc.nic.in  ->  UG Medical Counselling  ->  Result/Allotment
+#   - State quota (85%): each state's own counselling authority result lists
+# After editing, run:  node tools/exam-cutoffs.mjs neet
+# That validates this file and writes data/neet/manifest.json (which makes the
+# live predictor answer real queries and switches on the ₹199 unlock).
+#
+# Columns:
+#   college_name  exact name as the official list prints it
+#   college_type  one of: AIIMS JIPMER GOVT CENTRAL DEEMED PRIVATE
+#   state         2-letter code (HR DL UP MH ...); required for STATE quota
+#   course        MBBS or BDS
+#   quota         AIQ (15% All India) | STATE (85% domicile) | DEEMED (deemed/central, All-India)
+#   category      UR EWS OBC-NCL SC ST
+#   year          e.g. 2025
+#   opening_rank  optional (leave blank if unknown)
+#   closing_rank  REQUIRED — the All India Rank of the last admitted candidate
+#
+# Lines starting with "#" are ignored. Delete these examples and add real rows.
+# EXAMPLES (commented out — replace with verified data):
+# AIIMS New Delhi,AIIMS,DL,MBBS,AIQ,UR,2025,1,57
+# Maulana Azad Medical College,GOVT,DL,MBBS,AIQ,UR,2025,175,295
+# "Pt. B. D. Sharma PGIMS, Rohtak",GOVT,HR,MBBS,STATE,UR,2025,1100,6400
+# Kasturba Medical College Manipal,DEEMED,KA,MBBS,DEEMED,UR,2025,15000,95000
+# ----------------------------------------------------------------------------

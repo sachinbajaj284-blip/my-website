@@ -351,7 +351,7 @@
   </url>
   <url>
     <loc>https://lumelive.co.in/college-predictor.html</loc>
-    <lastmod>2026-11-24</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -369,7 +369,13 @@
   </url>
   <url>
     <loc>https://lumelive.co.in/cuet-admission-process.html</loc>
-    <lastmod>2026-10-08</lastmod>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.65</priority>
+  </url>
+  <url>
+    <loc>https://lumelive.co.in/cuet-college-predictor.html</loc>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
@@ -417,7 +423,7 @@
   </url>
   <url>
     <loc>https://lumelive.co.in/for-working-professionals.html</loc>
-    <lastmod>2026-11-24</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -468,7 +474,7 @@
   </url>
   <url>
     <loc>https://lumelive.co.in/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="en-in" href="https://lumelive.co.in/"/>
@@ -644,8 +650,14 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://lumelive.co.in/neet-college-predictor.html</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.65</priority>
+  </url>
+  <url>
     <loc>https://lumelive.co.in/neet-counselling-process.html</loc>
-    <lastmod>2026-10-08</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
@@ -834,6 +846,12 @@
     <lastmod>2026-11-24</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://lumelive.co.in/scholarship-finder.html</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.65</priority>
   </url>
   <url>
     <loc>https://lumelive.co.in/scholarships-for-students-india.html</loc>
@@ -1095,7 +1113,7 @@
   </url>
   <url>
     <loc>https://lumelive.co.in/what-is-cuet.html</loc>
-    <lastmod>2026-10-08</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
@@ -1113,7 +1131,13 @@
   </url>
   <url>
     <loc>https://lumelive.co.in/what-to-do-after-neet.html</loc>
-    <lastmod>2026-10-08</lastmod>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.65</priority>
+  </url>
+  <url>
+    <loc>https://lumelive.co.in/which-entrance-exam.html</loc>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
