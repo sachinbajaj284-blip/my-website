@@ -185,4 +185,39 @@ a{color:var(--teal);text-decoration:none}
   .hero::before,.hero::after{display:none}
   .progress i::after{display:none}
 }
-@media print{.top,.lead-box,.sharerow,.storybox,.foot,.btn,.skip{display:none!important}.card{box-shadow:none;border-color:#ccc}}
+@media print{.top,.lead-box,.sharerow,.storybox,.foot,.btn,.skip,#streamPaywall{display:none!important}.card{box-shadow:none;border-color:#ccc}}
+
+/* ------------------------------------------------------------------ */
+/* Paywall — the full result is gated behind a one-time ₹49 unlock.    */
+/* The strongest-fit name and blurb above stay free; this blurred      */
+/* ghost + card stand in for the detail until it is unlocked.          */
+/* ------------------------------------------------------------------ */
+#streamPaywall{margin:4px 0 2px}
+.ghost-list{list-style:none;position:relative;filter:blur(4px);opacity:.7;pointer-events:none;-webkit-user-select:none;user-select:none;margin:0 0 4px;padding:0}
+.ghost{display:flex;justify-content:space-between;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:9px}
+.ghost .gcol{flex:1;min-width:0}
+.ghost .gline{height:12px;border-radius:6px;background:linear-gradient(90deg,#E9EEF2,#F5F8FA,#E9EEF2);background-size:200% 100%;animation:gsh 1.4s linear infinite}
+.ghost .g1{width:60%;margin-bottom:8px}.ghost .g2{width:38%}
+.ghost .gr{flex:0 0 auto;width:54px;height:20px;border-radius:6px;background:#EEF2F5;margin-left:14px}
+@keyframes gsh{0%{background-position:200% 0}100%{background-position:-200% 0}}
+.paywall{background:linear-gradient(135deg,var(--navy),#2E3192);color:#fff;border-radius:18px;padding:26px 24px;margin:14px 0 2px;box-shadow:0 18px 50px rgba(13,27,64,.18)}
+.paywall .pw-tag{display:inline-block;background:var(--gold2);color:var(--navy);font-size:.68rem;font-weight:900;text-transform:uppercase;letter-spacing:1px;border-radius:999px;padding:4px 12px;margin-bottom:12px}
+.paywall h3{font-family:Georgia,serif;font-size:1.3rem;margin-bottom:8px;color:#fff}
+.paywall .pw-sub{color:rgba(255,255,255,.82);font-size:.92rem;margin-bottom:16px;line-height:1.5}
+.paywall .pw-sub b{color:#fff;font-weight:800}
+.paywall ul{list-style:none;margin:0 0 18px;padding:0}
+.paywall li{font-size:.9rem;color:rgba(255,255,255,.92);padding:3px 0 3px 24px;position:relative;line-height:1.45}
+.paywall li::before{content:"✓";position:absolute;left:0;color:var(--gold2);font-weight:900}
+.pw-price{display:flex;align-items:baseline;gap:8px;margin-bottom:14px}
+.pw-price b{font-size:2rem;font-weight:900;color:#fff;line-height:1}
+.pw-price span{color:var(--gold2);font-size:.82rem;font-weight:800}
+.pw-fields{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+@media(max-width:560px){.pw-fields{grid-template-columns:1fr}}
+.pw-fields input{font-family:inherit;font-size:1rem;font-weight:600;color:var(--ink);background:#fff;border:1.5px solid transparent;border-radius:12px;padding:12px 14px;min-height:48px;width:100%;min-width:0}
+.pw-fields input:focus{outline:2px solid var(--gold2);outline-offset:1px}
+.pw-fields .pw-full{grid-column:1/-1}
+.pw-err{color:#FFD7D2;font-size:.84rem;font-weight:700;margin-bottom:10px;min-height:0}
+.pw-err:empty{margin-bottom:0}
+.pw-reassure{color:rgba(255,255,255,.62);font-size:.78rem;margin-top:12px;text-align:center}
+.pw-alt{display:block;text-align:center;margin-top:12px;color:rgba(255,255,255,.9);font-size:.84rem;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.pw-alt:hover{color:#fff}
