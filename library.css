@@ -142,3 +142,16 @@ article h2 .sec-ic{display:inline-block;margin-right:9px;font-size:1.02em;vertic
 .ill-card b{display:block;color:var(--navy);font-size:.98rem;margin-bottom:4px;font-family:Georgia,serif}
 .ill-card span{font-size:.82rem;color:var(--muted);line-height:1.5}
 @media(max-width:600px){.ill-row{grid-template-columns:1fr;gap:12px}.ill-card{display:flex;align-items:center;text-align:left;gap:14px;padding:14px}.ill-card svg{margin:0;width:56px;height:56px;flex:none}}
+
+/* ═══ Rich full-bleed scene banners — flat editorial illustrations ══════════════
+   Mindler-style top-down scenes (river deltas, road forks, landscapes), delivered
+   as inline SVG so they stay sharp and need no image files. Full width, cropped to
+   a letterbox band and placed above the hero as a "featured image". */
+.scene-banner{display:block;width:100%;height:clamp(190px,32vw,340px);overflow:hidden;background:#EAF7FB;line-height:0}
+.scene-banner svg{display:block;width:100%;height:100%}
+.scene-banner .lbl{font-family:'Inter',Arial,sans-serif;font-weight:900;letter-spacing:2px;fill:#20205A}
+/* a slim in-body scene for mid-article breathers */
+.ar-scene{margin:30px -18px;width:calc(100% + 36px)}
+.ar-scene svg{display:block;width:100%;height:auto;border-radius:18px;overflow:hidden;box-shadow:0 12px 30px rgba(13,27,64,.1)}
+.ar-scene figcaption{font-size:.78rem;color:var(--muted);margin-top:10px;font-style:italic;text-align:center}
+@media(max-width:760px){.ar-scene{margin:26px 0;width:100%}}
