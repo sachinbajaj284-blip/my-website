@@ -1241,10 +1241,16 @@ console.log("\ncatalogue guards");
 store.clear();
 
 await test("no pack in the catalogue is priced below ₹199", () => {
-  // Guards against the ₹49 tier creeping back in as a second cheap SKU:
-  // the first-session offer is FIRST50 now, not a separate product.
+  // Guards against a cheap SKU creeping back in by accident: the old ₹49
+  // "intro-session" is gone and the first-session offer is FIRST50 now, not
+  // a separate product. The ONE deliberate sub-₹199 SKU is stream-unlock —
+  // the on-site Stream Selector full-result unlock — which is allow-listed
+  // here with its own floor so an accidental cheap SKU is still caught.
+  const BELOW_199_FLOOR = { "stream-unlock": 49 };
   Object.entries(SKU_PRICES).forEach(function([sku, product]){
-    assert.ok(product.amount >= 199, sku + " is priced at ₹" + product.amount);
+    const floor = Object.prototype.hasOwnProperty.call(BELOW_199_FLOOR, sku)
+      ? BELOW_199_FLOOR[sku] : 199;
+    assert.ok(product.amount >= floor, sku + " is priced at ₹" + product.amount);
   });
 });
 
