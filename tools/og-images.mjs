@@ -42,6 +42,8 @@ const PAGES = {
   'mental-health-counselling-chennai':                { eyebrow: 'Mental Health · Chennai', title: "Confidential Counselling In Chennai" },
   'mental-health-counselling-kolkata':                { eyebrow: 'Mental Health · Kolkata', title: "Confidential Counselling In Kolkata" },
   'mental-health-counselling-ahmedabad':              { eyebrow: 'Mental Health · Ahmedabad', title: "Confidential Counselling In Ahmedabad" },
+  'results-next-step':              { eyebrow: 'After Your Results',  title: "Got Your Result? Find Your Next Step" },
+  'which-career-are-you':           { eyebrow: 'Free 2-Min Quiz',     title: "Which Career Are You?" },
   'mental-health-counselling-rohtak':                 { eyebrow: 'Mental Health · Rohtak', title: "Confidential Counselling In Rohtak" },
   'mental-health-counselling-faridabad':              { eyebrow: 'Mental Health · Faridabad', title: "Confidential Counselling In Faridabad" },
   'mental-health-counselling-sonipat':                { eyebrow: 'Mental Health · Sonipat', title: "Confidential Counselling In Sonipat" },
