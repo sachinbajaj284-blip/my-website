@@ -52,6 +52,13 @@ export const NO_PIXEL = [
   /^how-to-deal-with-exam-anxiety\.html$/,
   /^board-exam-stress-guide\.html$/,
   /^story-exam-burnout\.html$/,
+  /^how-to-deal-with-failure\.html$/,
+  /^dealing-with-peer-pressure\.html$/,
+  /^social-media-and-student-mental-health\.html$/,
+  /^how-to-build-self-confidence\.html$/,
+  /^how-parents-can-support-students-mental-health\.html$/,
+  /^importance-of-sleep-for-students\.html$/,
+  /^coping-with-exam-results-stress\.html$/,
   /^report-template\.html$/
 ];
 
