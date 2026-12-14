@@ -4,12 +4,12 @@
   Automatic delivery for the paid Stream & Career Clarity Workbook.
 
   The workbook PDF is NOT stored in this repository (it is public) and is
-  NOT a static file on the site. It lives in a private location the owner
-  controls, named by the WORKBOOK_PDF_URL environment variable (e.g. a
-  Firebase Storage download URL, an R2/S3 object, or any direct PDF link
-  that is unguessable). This function fetches those bytes server-side and
-  streams them to the buyer, so the private URL is never exposed to the
-  browser.
+  NOT a static file on the site. It lives in the project's private Firebase
+  Storage bucket, at the object path named by WORKBOOK_STORAGE_PATH
+  (default "products/Stream-Career-Clarity-Workbook.pdf"). This function
+  reads those bytes server-side via the Admin SDK and streams them to the
+  buyer, so the file is never exposed to the browser and the bucket stays
+  private.
 
   It hands the file over only after proving the order was paid for this
   exact product:
@@ -24,19 +24,20 @@
   site's unlocks use. A light rate limit keeps the endpoint from being
   used to brute-force order ids.
 
-  If WORKBOOK_PDF_URL is not configured yet (or the fetch fails), the
-  endpoint answers 503 with { fallback:"whatsapp" } and the client offers
-  the buyer the WhatsApp hand-off instead — so a sale is never stranded.
+  If the file isn't in the bucket yet (or the read fails), the endpoint
+  answers 503 with { fallback:"whatsapp" } and the client offers the buyer
+  the WhatsApp hand-off instead — so a sale is never stranded.
 */
 const { json, setCors } = require("../../http");
 const { fetchCashfreeOrder, hasCredentials } = require("../../cashfree");
 const { readOrder } = require("../../fulfillment");
 const { isManualOrderId, findManualEntitlement } = require("../../entitlements");
 const { checkRateLimit, clientKey } = require("../../rateLimit");
+const { storageBucket } = require("../../firebaseAdmin");
 
 const WORKBOOK_SKU = "stream-career-workbook";
 const FILENAME = "Lume-Live-Stream-Career-Clarity-Workbook.pdf";
-const SOURCE_FETCH_TIMEOUT_MS = 12000;
+const DEFAULT_STORAGE_PATH = "products/Stream-Career-Clarity-Workbook.pdf";
 const MAX_PDF_BYTES = 25 * 1024 * 1024; // generous ceiling; the workbook is ~250 KB
 
 function getOrderId(req){
@@ -48,37 +49,32 @@ function getOrderId(req){
   }
 }
 
-// Pulls the workbook bytes from the private source named by WORKBOOK_PDF_URL.
-// Returns a Buffer, or null if the source is unset / unreachable / not a PDF.
+// Reads the workbook bytes from Firebase Storage (private bucket).
+// Returns a Buffer, or null if the object is missing / unreadable / not a PDF.
 async function loadWorkbookBytes(){
-  const src = String(process.env.WORKBOOK_PDF_URL || "").trim();
-  if(!/^https:\/\//i.test(src)){ return null; }
-
-  const controller = new AbortController();
-  const timer = setTimeout(function(){ controller.abort(); }, SOURCE_FETCH_TIMEOUT_MS);
+  const objectPath = String(process.env.WORKBOOK_STORAGE_PATH || DEFAULT_STORAGE_PATH).trim();
   try{
-    const resp = await fetch(src, { signal: controller.signal, redirect: "follow" });
-    if(!resp.ok){
-      console.error("[lume workbook] source fetch returned " + resp.status);
+    const file = storageBucket().file(objectPath);
+    const [exists] = await file.exists();
+    if(!exists){
+      console.error("[lume workbook] storage object not found: " + objectPath);
       return null;
     }
-    const buf = Buffer.from(await resp.arrayBuffer());
-    if(!buf.length || buf.length > MAX_PDF_BYTES){
-      console.error("[lume workbook] source returned an unexpected size: " + buf.length);
+    const [buf] = await file.download();
+    if(!buf || !buf.length || buf.length > MAX_PDF_BYTES){
+      console.error("[lume workbook] storage object has an unexpected size: " + (buf ? buf.length : 0));
       return null;
     }
-    // Sanity-check it really is a PDF, so a misconfigured URL (an HTML error
-    // page, say) is never streamed to a buyer as their product.
+    // Sanity-check it really is a PDF, so a wrong object (an image, say) is
+    // never streamed to a buyer as their product.
     if(buf.slice(0, 5).toString("latin1") !== "%PDF-"){
-      console.error("[lume workbook] source did not return a PDF");
+      console.error("[lume workbook] storage object is not a PDF");
       return null;
     }
     return buf;
   }catch(err){
-    console.error("[lume workbook] source fetch failed:", String(err && err.message || err));
+    console.error("[lume workbook] storage read failed:", String(err && err.message || err));
     return null;
-  }finally{
-    clearTimeout(timer);
   }
 }
 

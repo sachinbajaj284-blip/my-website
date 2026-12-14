@@ -23,10 +23,10 @@ const SKU_PRICES = {
     generic fulfilment records the entitlement and notifies the owner.
     Delivery is automatic: the success screen and payment-return page offer
     a download that goes through routes/cashfree/workbook.js, which
-    re-verifies the paid order, then fetches the PDF from the private source
-    named by the WORKBOOK_PDF_URL env var and streams it. The file is NOT in
-    this (public) repo and is never exposed to the browser, so it is never
-    downloadable for free.
+    re-verifies the paid order, then reads the PDF from the project's
+    private Firebase Storage bucket (object path WORKBOOK_STORAGE_PATH) and
+    streams it. The file is NOT in this (public) repo and is never exposed
+    to the browser, so it is never downloadable for free.
   */
   "stream-career-workbook": { amount: 249, label: "Stream & Career Clarity Workbook", alias: "workbook249" },
   /*

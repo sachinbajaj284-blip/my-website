@@ -43,4 +43,20 @@ function auth(){
   return getAdmin().auth();
 }
 
-module.exports = { getAdmin, db, auth };
+// A Cloud Storage bucket handle, for serving private product files (see
+// routes/cashfree/workbook.js). The bucket name comes from
+// FIREBASE_STORAGE_BUCKET, falling back to the project's default bucket
+// (<project-id>.appspot.com). Newer Firebase projects use a
+// <project-id>.firebasestorage.app bucket instead — set the env var in
+// that case. The init above sets no default bucket, so we always pass the
+// name explicitly.
+function storageBucket(){
+  const name = String(process.env.FIREBASE_STORAGE_BUCKET || "").trim()
+    || (process.env.FIREBASE_PROJECT_ID ? String(process.env.FIREBASE_PROJECT_ID).trim() + ".appspot.com" : "");
+  if(!name){
+    throw new Error("Firebase Storage bucket is not configured (set FIREBASE_STORAGE_BUCKET or FIREBASE_PROJECT_ID).");
+  }
+  return getAdmin().storage().bucket(name);
+}
+
+module.exports = { getAdmin, db, auth, storageBucket };
