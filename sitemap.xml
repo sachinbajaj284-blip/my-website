@@ -45,13 +45,13 @@
   </url>
   <url>
     <loc>https://lumelive.co.in/board-exam-stress-guide.html</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
     <loc>https://lumelive.co.in/board-results-help.html</loc>
-    <lastmod>2026-11-24</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
@@ -357,7 +357,7 @@
   </url>
   <url>
     <loc>https://lumelive.co.in/career-counselling-after-12th.html</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
@@ -375,7 +375,7 @@
   </url>
   <url>
     <loc>https://lumelive.co.in/career-counselling-for-neet-jee-droppers.html</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
@@ -572,8 +572,14 @@
     <priority>0.65</priority>
   </url>
   <url>
+    <loc>https://lumelive.co.in/corporate-wellbeing.html</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.65</priority>
+  </url>
+  <url>
     <loc>https://lumelive.co.in/cuet-admission-process.html</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
@@ -618,6 +624,12 @@
     <lastmod>2026-10-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://lumelive.co.in/digital-products.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.65</priority>
   </url>
   <url>
     <loc>https://lumelive.co.in/diploma-vs-degree-after-12th.html</loc>
@@ -816,7 +828,7 @@
   </url>
   <url>
     <loc>https://lumelive.co.in/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="en-in" href="https://lumelive.co.in/"/>
@@ -879,7 +891,7 @@
   </url>
   <url>
     <loc>https://lumelive.co.in/josaa-counselling-process.html</loc>
-    <lastmod>2026-10-08</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
@@ -1023,7 +1035,7 @@
   </url>
   <url>
     <loc>https://lumelive.co.in/neet-counselling-process.html</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
@@ -1161,7 +1173,7 @@
   </url>
   <url>
     <loc>https://lumelive.co.in/parents-stream-checklist.html</loc>
-    <lastmod>2026-10-02</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
@@ -1173,7 +1185,7 @@
   </url>
   <url>
     <loc>https://lumelive.co.in/pcm-vs-pcb-vs-commerce.html</loc>
-    <lastmod>2026-10-08</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -1245,19 +1257,13 @@
   </url>
   <url>
     <loc>https://lumelive.co.in/school-partnerships.html</loc>
-    <lastmod>2026-11-24</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://lumelive.co.in/science-vs-commerce-vs-arts.html</loc>
     <lastmod>2026-12-14</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://lumelive.co.in/corporate-wellbeing.html</loc>
-    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -1275,12 +1281,6 @@
   </url>
   <url>
     <loc>https://lumelive.co.in/services-pricing.html</loc>
-    <lastmod>2026-12-11</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://lumelive.co.in/digital-products.html</loc>
     <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -1317,7 +1317,7 @@
   </url>
   <url>
     <loc>https://lumelive.co.in/stream-selection-after-10th.html</loc>
-    <lastmod>2026-10-08</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
@@ -1539,31 +1539,31 @@
   </url>
   <url>
     <loc>https://lumelive.co.in/what-is-cuet.html</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
     <loc>https://lumelive.co.in/what-to-do-after-board-results.html</loc>
-    <lastmod>2026-11-24</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
     <loc>https://lumelive.co.in/what-to-do-after-jee.html</loc>
-    <lastmod>2026-10-08</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
     <loc>https://lumelive.co.in/what-to-do-after-neet.html</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
     <loc>https://lumelive.co.in/which-entrance-exam.html</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
