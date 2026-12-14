@@ -21,10 +21,12 @@ const SKU_PRICES = {
     Clarity Workbook sold from digital-products.html. A pure deliverable,
     not a booking or an on-site entitlement, so it needs no SKU_FLOW entry:
     generic fulfilment records the entitlement and notifies the owner.
-    Delivery is automatic: the payment-return page offers a download that
-    goes through routes/cashfree/workbook.js, which re-verifies the paid
-    order before serving the bytes. The PDF lives under api/_assets (never
-    web-served), so it is never downloadable for free at a guessable path.
+    Delivery is automatic: the success screen and payment-return page offer
+    a download that goes through routes/cashfree/workbook.js, which
+    re-verifies the paid order, then fetches the PDF from the private source
+    named by the WORKBOOK_PDF_URL env var and streams it. The file is NOT in
+    this (public) repo and is never exposed to the browser, so it is never
+    downloadable for free.
   */
   "stream-career-workbook": { amount: 249, label: "Stream & Career Clarity Workbook", alias: "workbook249" },
   /*
