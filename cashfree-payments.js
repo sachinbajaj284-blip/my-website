@@ -126,6 +126,7 @@
     // download:true => renderSuccess turns the CTA into a secure download from
     // /api/cashfree/workbook, which re-verifies the paid order before serving.
     "stream-career-workbook":     { cta:"⬇ Download Your Workbook (PDF)", download:true, href:"digital-products.html", steps:["Payment received — your Stream & Career Clarity Workbook is ready.","Tap the button below to download your 13-page PDF now.","Keep the file — you can re-download it from the payment page using your order link."] },
+    "career-discovery-worksheets":{ cta:"⬇ Download Your Worksheets (PDF)", download:true, href:"career-worksheets.html", filename:"Lume-Live-Career-Discovery-Worksheets.pdf", steps:["Payment received — your Career Discovery Worksheets are ready.","Tap the button below to download your 19-page PDF now, then print it.","Keep the file — you can re-download it from the payment page using your order link."] },
     // Retired SKU, kept so a client returning to an older order still gets
     // the right next step rather than the generic fallback.
     "intro-session":              { cta:"Pick Your Slot",             href:"", book:true,                   steps:["Payment received for your first session.","Pick a day and time from Lume Live's calendar below — takes 20 seconds.","Google sends you the confirmation and video-call link straight away."] },
@@ -303,7 +304,11 @@
   window.lumeDownloadWorkbook = function(orderId, opts){
     opts = opts || {};
     if(!orderId){ if(opts.onError){ opts.onError("Missing order reference."); } return; }
-    if(window.gtag) gtag('event','workbook_download_click',{event_category:'ecommerce',event_label:'stream-career-workbook'});
+    // opts.sku picks the saved filename; the server decides the file itself
+    // from the order, so this is cosmetic only.
+    var dlSku = opts.sku || "stream-career-workbook";
+    var dlName = (SKU_FLOW[dlSku] && SKU_FLOW[dlSku].filename) || "Lume-Live-Stream-Career-Clarity-Workbook.pdf";
+    if(window.gtag) gtag('event','workbook_download_click',{event_category:'ecommerce',event_label:dlSku});
     var endpoint = "/api/cashfree/workbook?order_id=" + encodeURIComponent(orderId);
     return fetch(endpoint, { headers: { "Accept": "application/pdf" } })
       .then(function(res){
@@ -313,7 +318,7 @@
             var url = URL.createObjectURL(blob);
             var a = document.createElement("a");
             a.href = url;
-            a.download = "Lume-Live-Stream-Career-Clarity-Workbook.pdf";
+            a.download = dlName;
             document.body.appendChild(a);
             a.click();
             document.body.removeChild(a);
@@ -914,6 +919,7 @@
           p.textContent = msg;
         }
         window.lumeDownloadWorkbook(orderId, {
+          sku: options.sku,
           onSuccess: function(){ dlBtn.textContent = "✓ Downloaded — tap again to re-download"; },
           onFallback: function(msg){ dlBtn.textContent = original; note(msg + " Use the WhatsApp button below and we'll send it right away."); },
           onError: function(msg){ dlBtn.textContent = original; note(msg + " Please try again, or use the WhatsApp button below."); }

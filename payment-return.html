@@ -153,7 +153,8 @@ a:active{transform:scale(.985)}
     "lume-lens-working-profile": { href:"for-working-professionals.html#self-assessments", label:"Start Lume Lens Now", title:"Payment Verified" },
     "career-intelligence-roadmap": { href:"career-intelligence.html?access=assessment#career-intelligence", label:"Open Career Intelligence", title:"Payment Verified" },
     "parents-handbook": { href:"for-parents.html#parents-handbook", label:"Return To Parent Guide", title:"Payment Received" },
-    "stream-career-workbook": { download:true, label:"⬇ Download Your Workbook (PDF)", title:"Payment Received — Your Workbook Is Ready" },
+    "stream-career-workbook": { download:true, product:"Stream & Career Clarity Workbook", noun:"workbook", label:"⬇ Download Your Workbook (PDF)", title:"Payment Received — Your Workbook Is Ready" },
+    "career-discovery-worksheets": { download:true, product:"Career Discovery Worksheets", noun:"worksheets", label:"⬇ Download Your Worksheets (PDF)", title:"Payment Received — Your Worksheets Are Ready" },
     "intro-session": { book:true, label:"📅 Pick Your Slot", title:"Payment Received — Now Pick Your Slot" },
     "wellness-session": { book:true, label:"📅 Pick Your Slot", title:"Payment Received — Now Pick Your Slot" },
     "career-session": { book:true, label:"📅 Pick Your Slot", title:"Payment Received — Now Pick Your Slot" },
@@ -262,6 +263,7 @@ a:active{transform:scale(.985)}
         returnCopy.textContent = msg + " You can also tap “Need help? Message us” below and we'll send it to you.";
       }
       window.lumeDownloadWorkbook(orderId, {
+        sku: sku,
         onSuccess: function(){ continueLink.textContent = "⬇ Download again"; },
         onFallback: function(msg){ continueLink.textContent = original; note(msg); },
         onError: function(msg){ continueLink.textContent = original; note(msg); }
@@ -273,7 +275,7 @@ a:active{transform:scale(.985)}
     if(waLink){
       var lines = [
         "Hello Lume Live!",
-        "I have paid for the Stream & Career Clarity Workbook.",
+        "I have paid for the " + skuTargets[sku].product + ".",
         orderId ? "Order ID: " + orderId : "",
         "Could you please help me download it?"
       ].filter(Boolean).join("\n");
@@ -363,9 +365,10 @@ a:active{transform:scale(.985)}
       return;
     }
     if(isDownload){
-      returnTitle.textContent = customerName ? "Your workbook is ready, " + customerName + "." : "Your workbook is ready.";
-      returnCopy.textContent = "Your payment is confirmed. Tap the button below to download your Stream & Career Clarity Workbook (PDF). You can re-download it from this page any time using your order link.";
-      showStatus("ok","✓ Payment verified — your workbook is ready to download");
+      var dlT = skuTargets[sku], verb = dlT.noun === "worksheets" ? "are" : "is";
+      returnTitle.textContent = "Your " + dlT.noun + " " + verb + " ready" + (customerName ? ", " + customerName : "") + ".";
+      returnCopy.textContent = "Your payment is confirmed. Tap the button below to download your " + dlT.product + " (PDF). You can re-download it from this page any time using your order link.";
+      showStatus("ok","✓ Payment verified — your " + dlT.noun + " " + verb + " ready to download");
       showAffirmation(customerName);
       return;
     }

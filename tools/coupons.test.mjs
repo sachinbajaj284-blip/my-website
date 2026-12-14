@@ -1242,10 +1242,11 @@ store.clear();
 await test("no pack in the catalogue is priced below ₹199", () => {
   // Guards against a cheap SKU creeping back in by accident: the old ₹49
   // "intro-session" is gone and the first-session offer is FIRST50 now, not
-  // a separate product. The ONE deliberate sub-₹199 SKU is stream-unlock —
-  // the on-site Stream Selector full-result unlock — which is allow-listed
-  // here with its own floor so an accidental cheap SKU is still caught.
-  const BELOW_199_FLOOR = { "stream-unlock": 49 };
+  // a separate product. The deliberate sub-₹199 SKUs are stream-unlock (the
+  // on-site Stream Selector full-result unlock) and career-discovery-worksheets
+  // (the ₹149 worksheet PDF, priced under the ₹249 workbook on purpose). Each
+  // is allow-listed with its own floor so an accidental cheap SKU is still caught.
+  const BELOW_199_FLOOR = { "stream-unlock": 49, "career-discovery-worksheets": 149 };
   Object.entries(SKU_PRICES).forEach(function([sku, product]){
     const floor = Object.prototype.hasOwnProperty.call(BELOW_199_FLOOR, sku)
       ? BELOW_199_FLOOR[sku] : 199;

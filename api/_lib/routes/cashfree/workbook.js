@@ -1,7 +1,10 @@
 /*
   GET /api/cashfree/workbook?order_id=...
 
-  Automatic delivery for the paid Stream & Career Clarity Workbook.
+  Automatic delivery for the site's paid PDF products: the Stream & Career
+  Clarity Workbook and the Career Discovery Worksheets (see DOWNLOADS
+  below). The order's own sku decides which file is served, so one paid
+  order can only ever unlock the product it paid for.
 
   The workbook PDF is NOT stored in this repository (it is public) and is
   NOT a static file on the site. It lives in the project's private Firebase
@@ -35,10 +38,30 @@ const { isManualOrderId, findManualEntitlement } = require("../../entitlements")
 const { checkRateLimit, clientKey } = require("../../rateLimit");
 const { storageBucket } = require("../../firebaseAdmin");
 
-const WORKBOOK_SKU = "stream-career-workbook";
-const FILENAME = "Lume-Live-Stream-Career-Clarity-Workbook.pdf";
-const DEFAULT_STORAGE_PATH = "products/Stream-Career-Clarity-Workbook.pdf";
-const MAX_PDF_BYTES = 25 * 1024 * 1024; // generous ceiling; the workbook is ~250 KB
+/*
+  Every downloadable PDF product. Each lives in the private bucket at its
+  own object path (overridable per product by an environment variable) and
+  is served under its own filename.
+*/
+const DOWNLOADS = {
+  "stream-career-workbook": {
+    envPath: "WORKBOOK_STORAGE_PATH",
+    defaultPath: "products/Stream-Career-Clarity-Workbook.pdf",
+    filename: "Lume-Live-Stream-Career-Clarity-Workbook.pdf",
+    name: "workbook"
+  },
+  "career-discovery-worksheets": {
+    envPath: "WORKSHEETS_STORAGE_PATH",
+    defaultPath: "products/Lume-Live-Career-Discovery-Worksheets.pdf",
+    filename: "Lume-Live-Career-Discovery-Worksheets.pdf",
+    name: "worksheets"
+  }
+};
+const MAX_PDF_BYTES = 25 * 1024 * 1024; // generous ceiling; the PDFs are 0.25–1.5 MB
+
+function downloadFor(sku){
+  return Object.prototype.hasOwnProperty.call(DOWNLOADS, sku) ? DOWNLOADS[sku] : null;
+}
 
 function getOrderId(req){
   try{
@@ -49,10 +72,10 @@ function getOrderId(req){
   }
 }
 
-// Reads the workbook bytes from Firebase Storage (private bucket).
+// Reads a product's bytes from Firebase Storage (private bucket).
 // Returns a Buffer, or null if the object is missing / unreadable / not a PDF.
-async function loadWorkbookBytes(){
-  const objectPath = String(process.env.WORKBOOK_STORAGE_PATH || DEFAULT_STORAGE_PATH).trim();
+async function loadPdfBytes(dl){
+  const objectPath = String(process.env[dl.envPath] || dl.defaultPath).trim();
   try{
     const file = storageBucket().file(objectPath);
     const [exists] = await file.exists();
@@ -78,19 +101,19 @@ async function loadWorkbookBytes(){
   }
 }
 
-async function sendPdf(res){
-  const buf = await loadWorkbookBytes();
+async function sendPdf(res, dl){
+  const buf = await loadPdfBytes(dl);
   if(!buf){
     // Paid, but the file source isn't ready. Tell the client to offer the
     // WhatsApp hand-off rather than showing a raw error.
     return json(res, 503, {
-      error: "Your workbook download is being set up. Please tap “Get it on WhatsApp” and we'll send it to you right away.",
+      error: "Your " + dl.name + " download is being set up. Please tap “Get it on WhatsApp” and we'll send it to you right away.",
       fallback: "whatsapp"
     });
   }
   res.statusCode = 200;
   res.setHeader("Content-Type", "application/pdf");
-  res.setHeader("Content-Disposition", 'attachment; filename="' + FILENAME + '"');
+  res.setHeader("Content-Disposition", 'attachment; filename="' + dl.filename + '"');
   res.setHeader("Content-Length", String(buf.length));
   res.setHeader("Cache-Control", "no-store, private");
   res.end(buf);
@@ -132,10 +155,11 @@ module.exports = async function handler(req, res){
       console.error("[lume workbook] manual entitlement lookup failed:", String(err && err.message || err));
       return json(res, 502, { error: "Could not verify that order right now. Please retry in a moment." });
     }
-    if(!record || String(record.sku || "") !== WORKBOOK_SKU){
-      return json(res, 403, { error: "This order does not include the workbook." });
+    const manualDl = record ? downloadFor(String(record.sku || "")) : null;
+    if(!manualDl){
+      return json(res, 403, { error: "This order does not include a downloadable product." });
     }
-    return sendPdf(res);
+    return sendPdf(res, manualDl);
   }
 
   if(!hasCredentials()){
@@ -157,9 +181,13 @@ module.exports = async function handler(req, res){
   if(order.status !== "PAID"){
     return json(res, 402, { error: "This order has not been paid yet." });
   }
-  if(order.sku !== WORKBOOK_SKU){
-    return json(res, 403, { error: "This order does not include the workbook." });
+  const dl = downloadFor(order.sku);
+  if(!dl){
+    return json(res, 403, { error: "This order does not include a downloadable product." });
   }
 
-  return sendPdf(res);
+  return sendPdf(res, dl);
 };
+
+module.exports.DOWNLOADS = DOWNLOADS;
+module.exports.downloadFor = downloadFor;
