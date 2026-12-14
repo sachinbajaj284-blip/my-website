@@ -2108,6 +2108,12 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://lumelive.co.in/results-next-step.html</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.65</priority>
+  </url>
+  <url>
     <loc>https://lumelive.co.in/rrb-ntpc-exam-guide.html</loc>
     <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
@@ -2223,7 +2229,7 @@
   </url>
   <url>
     <loc>https://lumelive.co.in/stream-selection-after-10th.html</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
@@ -2238,7 +2244,7 @@
   </url>
   <url>
     <loc>https://lumelive.co.in/stream-selector.html</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en-in" href="https://lumelive.co.in/stream-selector.html"/>
@@ -2493,25 +2499,31 @@
   </url>
   <url>
     <loc>https://lumelive.co.in/what-to-do-after-board-results.html</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
     <loc>https://lumelive.co.in/what-to-do-after-jee.html</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
     <loc>https://lumelive.co.in/what-to-do-after-neet.html</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
     <loc>https://lumelive.co.in/what-to-expect-in-your-first-counselling-session.html</loc>
     <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.65</priority>
+  </url>
+  <url>
+    <loc>https://lumelive.co.in/which-career-are-you.html</loc>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
