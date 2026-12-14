@@ -72,6 +72,9 @@ export const NO_PIXEL = [
   /^how-to-handle-rejection\.html$/,
   /^how-to-set-healthy-boundaries\.html$/,
   /^grounding-techniques-for-anxiety\.html$/,
+  /^how-to-manage-overwhelming-emotions\.html$/,
+  /^how-to-cope-with-uncertainty-about-the-future\.html$/,
+  /^journaling-for-mental-health\.html$/,
   /^report-template\.html$/
 ];
 
