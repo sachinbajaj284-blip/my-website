@@ -48,6 +48,64 @@ August outage worked.
 
 ---
 
+## Why the account step sits before the booking form
+
+It used to sit after it. A client filled in the booking form — name, number,
+consent — pressed Pay, and only then met the account screen. In August 2026 it
+moved to the front: press Book and the account screen comes first, then the
+form. `openSessionModal` wraps `openSessionModalDirect` with that gate, so every
+route into a booking inherits it and a new entry point cannot forget it.
+
+That was a bet, not a finding. The reasoning was that people would rather sign
+up first than fill a form and hit a wall. It could as easily have been wrong —
+asking for commitment earlier, before the price and the reassurance copy, is
+exactly the kind of change that quietly costs sales.
+
+So it was instrumented to be checked, and then checked.
+
+### What the numbers said
+
+`payment_success`, the only event that predates the change and so permits a
+genuine before/after:
+
+| Window | Conversions |
+|---|---|
+| 15 May – 30 Aug 2026 (gate after the form) | 312 |
+| 1 Sep – 13 Dec 2026 (gate before the form) | 341 |
+
+**+29, or +9.3%.** Both windows are ~3.5 months, so the counts compare directly.
+
+Read honestly, that is **no evidence of harm, and not evidence of benefit**. For
+Poisson counts this size the standard error of the difference is about 26, so
++29 is roughly 1.1σ — a 95% interval runs from −21 to +79. The move did not
+cost sales; whether it won any is beyond what this data can say.
+
+Two things make the result slightly better than the bare number looks, and
+neither is strong enough to lean on:
+
+- The "before" window holds the documented demand peak — board results week in
+  May, NEET/JEE results in June–July (`docs/mental-health-growth-plan.md`).
+  "After" is the placement season, a secondary driver. The later window was
+  working against the calendar and still came out ahead.
+- There is no concurrent control. A before/after across different seasons is
+  the weakest comparison that still answers the question, and it is the only
+  one available, because the `booking_funnel` events shipped *with* the change
+  and have no "before".
+
+### The decision
+
+**The gate stays where it is.** The rule was fixed before the numbers were
+pulled: up or flat within ~10% → keep; down more than ~10% with no other
+explanation → move it back. 341 is up on 312, and the verdict is robust to the
+noise, since "up" and "flat" both point the same way.
+
+If this is ever revisited, the thing to measure is `booking_account_abandoned`
+against `booking_account_required` — the share of people who meet the account
+screen and give up there. That is the gate's direct cost, and unlike
+`payment_success` it is not entangled with season, price or traffic.
+
+---
+
 ## What a deploy now needs
 
 `create-order` cannot verify a sign-in without Firebase Admin credentials:
