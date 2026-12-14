@@ -59,6 +59,11 @@ export const NO_PIXEL = [
   /^how-parents-can-support-students-mental-health\.html$/,
   /^importance-of-sleep-for-students\.html$/,
   /^coping-with-exam-results-stress\.html$/,
+  /^how-to-handle-homesickness-in-college\.html$/,
+  /^how-to-handle-parental-pressure\.html$/,
+  /^how-to-stop-comparing-yourself-to-others\.html$/,
+  /^mindfulness-for-students\.html$/,
+  /^how-to-cope-with-coaching-pressure\.html$/,
   /^report-template\.html$/
 ];
 
