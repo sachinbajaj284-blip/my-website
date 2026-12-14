@@ -153,6 +153,7 @@ a:active{transform:scale(.985)}
     "lume-lens-working-profile": { href:"for-working-professionals.html#self-assessments", label:"Start Lume Lens Now", title:"Payment Verified" },
     "career-intelligence-roadmap": { href:"career-intelligence.html?access=assessment#career-intelligence", label:"Open Career Intelligence", title:"Payment Verified" },
     "parents-handbook": { href:"for-parents.html#parents-handbook", label:"Return To Parent Guide", title:"Payment Received" },
+    "stream-career-workbook": { download:true, label:"⬇ Download Your Workbook (PDF)", title:"Payment Received — Your Workbook Is Ready" },
     "intro-session": { book:true, label:"📅 Pick Your Slot", title:"Payment Received — Now Pick Your Slot" },
     "wellness-session": { book:true, label:"📅 Pick Your Slot", title:"Payment Received — Now Pick Your Slot" },
     "career-session": { book:true, label:"📅 Pick Your Slot", title:"Payment Received — Now Pick Your Slot" },
@@ -171,6 +172,11 @@ a:active{transform:scale(.985)}
     "internship-lume-lens": { href:"for-working-professionals.html#self-assessments", label:"Start Lume Lens Now", title:"Payment Verified" }
   };
   var isBooking = Boolean(skuTargets[sku] && skuTargets[sku].book);
+  // download:true => a paid PDF deliverable. The primary button points at the
+  // gated /api/cashfree/workbook endpoint, which re-verifies the order
+  // server-side before it hands over the file — so the bytes are never served
+  // to anyone whose order isn't PAID for this product.
+  var isDownload = Boolean(skuTargets[sku] && skuTargets[sku].download);
 
   // Google builds the calendar event from its own booking form, and that form
   // has no "how do you want to meet?" field. The mode the client picked before
@@ -186,7 +192,7 @@ a:active{transform:scale(.985)}
     }
     continueLink.textContent = skuTargets[sku].label;
   }
-  if(target && !isBooking){
+  if(target && !isBooking && !isDownload){
     var decoded = "";
     try{ decoded = decodeURIComponent(target); }catch(e){ decoded = ""; }
     // Only allow same-origin relative paths: must start with / then a non-slash/non-backslash char
@@ -237,6 +243,46 @@ a:active{transform:scale(.985)}
     }
   }
   applyBookingLinks();
+
+  // Point the primary button at the gated workbook download. Same-origin
+  // relative path; the endpoint verifies the order before serving the PDF.
+  function applyDownloadLink(){
+    if(!isDownload || !orderId){ return; }
+    continueLink.href = "/api/cashfree/workbook?order_id=" + encodeURIComponent(orderId);
+    continueLink.target = "_blank";
+    continueLink.rel = "noopener";
+    continueLink.addEventListener("click", function(e){
+      // Prefer the blob download (so an error doesn't open raw JSON). Fall
+      // back to the plain link only if the helper script hasn't loaded.
+      if(typeof window.lumeDownloadWorkbook !== "function"){ return; }
+      e.preventDefault();
+      var original = continueLink.textContent;
+      continueLink.textContent = "Preparing your download…";
+      function note(msg){
+        returnCopy.textContent = msg + " You can also tap “Need help? Message us” below and we'll send it to you.";
+      }
+      window.lumeDownloadWorkbook(orderId, {
+        onSuccess: function(){ continueLink.textContent = "⬇ Download again"; },
+        onFallback: function(msg){ continueLink.textContent = original; note(msg); },
+        onError: function(msg){ continueLink.textContent = original; note(msg); }
+      });
+    });
+    // Re-point the WhatsApp fallback so it carries the order id, in case a
+    // buyer ever needs us to re-send the file by hand.
+    var waLink = document.querySelector('.actions a[href*="wa.me"]');
+    if(waLink){
+      var lines = [
+        "Hello Lume Live!",
+        "I have paid for the Stream & Career Clarity Workbook.",
+        orderId ? "Order ID: " + orderId : "",
+        "Could you please help me download it?"
+      ].filter(Boolean).join("\n");
+      waLink.href = "https://wa.me/917015671280?text=" + encodeURIComponent(lines);
+      waLink.setAttribute("data-wa-upgraded","1");
+      waLink.textContent = "Need help? Message us";
+    }
+  }
+  applyDownloadLink();
 
   function copyNote(){
     var btn = document.querySelector('#pasteSlot button');
@@ -314,6 +360,13 @@ a:active{transform:scale(.985)}
       showStatus("ok","✓ Payment verified — now pick your slot");
       showAffirmation(customerName);
       continueLink.classList.add("book");
+      return;
+    }
+    if(isDownload){
+      returnTitle.textContent = customerName ? "Your workbook is ready, " + customerName + "." : "Your workbook is ready.";
+      returnCopy.textContent = "Your payment is confirmed. Tap the button below to download your Stream & Career Clarity Workbook (PDF). You can re-download it from this page any time using your order link.";
+      showStatus("ok","✓ Payment verified — your workbook is ready to download");
+      showAffirmation(customerName);
       return;
     }
     returnCopy.textContent = "Cashfree has confirmed your payment. Opening your assessment now...";

@@ -572,6 +572,7 @@ body>section{overflow-x:clip}
           <li><a href="for-working-professionals.html">Professionals</a></li>
           <li><a href="for-parents.html">For Parents</a></li>
           <li><a href="school-partnerships.html">Schools</a></li>
+          <li><a href="corporate-wellbeing.html">Corporate Wellbeing</a></li>
           <li><a href="internships.html">Psychology Internship</a></li>
           <li><a href="psychology-tuition.html" title="Online psychology tuition for CBSE Class 11 &amp; 12">Psychology Tuition</a></li>
         </ul>
@@ -594,7 +595,7 @@ body>section{overflow-x:clip}
       <li><a href="index-hi.html" class="nav-lang" hreflang="hi-in" lang="hi" title="हिंदी में देखें" aria-label="हिंदी में देखें — View this page in Hindi"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg>हिंदी</a></li>
       <li class="auth-signed-in" hidden><a href="dashboard.html" class="nav-link" title="Your purchases, saved results and sessions">Dashboard</a></li>
       <li class="nav-auth-item"><a href="#" id="navAccountLink" class="nav-auth-link" title="Login or create your account" onclick="openAuth('signin');return false;">Login</a></li>
-      <li><a href="#" class="nav-cta" aria-label="Book a counselling session for ₹499" onclick="openModal('session');return false;"><span class="nav-cta-label">Counselling</span><span class="nav-cta-price">₹499</span><s class="nav-cta-was" aria-hidden="true">₹499</s></a></li>
+      <li><a href="#" class="nav-cta" aria-label="Book a counselling session" onclick="openModal('session');return false;"><span class="nav-cta-label">Book Counselling</span></a></li>
     </ul>
     <button class="hamburger" id="ham" onclick="toggleMenu()" aria-label="Menu">
       <span></span><span></span><span></span>
@@ -610,6 +611,7 @@ body>section{overflow-x:clip}
   <a href="for-working-professionals.html" onclick="closeMob()">💼 Working Professionals</a>
   <a href="for-parents.html" onclick="closeMob()">👨‍👩‍👧 For Parents</a>
   <a href="school-partnerships.html" onclick="closeMob()">🏫 School Partnerships</a>
+  <a href="corporate-wellbeing.html" onclick="closeMob()">🏢 Corporate Wellbeing</a>
   <a href="psychology-tuition.html" onclick="closeMob()">📚 Psychology Tuition (Class 11 &amp; 12)</a>
   <span class="mob-group-label">More</span>
   <a href="#gallery" onclick="closeMob()">📸 Sessions Gallery</a>
@@ -622,7 +624,7 @@ body>section{overflow-x:clip}
   <a href="#contact" onclick="closeMob()">📍 Contact</a>
   <a href="dashboard.html" class="auth-signed-in" hidden onclick="closeMob()">📊 My Dashboard</a>
   <a href="#" class="highlight" id="mobileAccountLink" onclick="closeMob();openAuth('signin');return false;">🔐 Login</a>
-  <a href="#" onclick="openModal('session');closeMob();return false;" style="background:linear-gradient(135deg,#E0A838,#e8b84e);color:#20205A;font-weight:800;padding:12px 20px;border-radius:12px;margin:8px 0;display:block;text-align:center;box-shadow:0 4px 12px rgba(224,168,56,.3);text-decoration:none;">🎯 Book Session — ₹499</a>
+  <a href="#" onclick="openModal('session');closeMob();return false;" style="background:linear-gradient(135deg,#E0A838,#e8b84e);color:#20205A;font-weight:800;padding:12px 20px;border-radius:12px;margin:8px 0;display:block;text-align:center;box-shadow:0 4px 12px rgba(224,168,56,.3);text-decoration:none;">🎯 Book a Session</a>
   <a href="https://wa.me/917015671280" target="_blank" style="color:#25D366;font-weight:700;">💬 WhatsApp Us Now</a>
   <a href="index-hi.html" hreflang="hi-in" lang="hi" onclick="closeMob()" style="font-weight:800;">🌐 हिंदी में देखें</a>
 </div>
@@ -703,27 +705,27 @@ body>section{overflow-x:clip}
 
         <div class="hero-track-panel htp-career" id="trackPanelCareer" role="region" aria-label="Career counselling options" hidden>
           <ul class="hero-track-rows">
-            <li><button type="button" onclick="openSessionModal('stream-clarity')"><span>Stream Clarity Session</span><b>&#8377;999</b></button></li>
-            <li><button type="button" onclick="openSessionModal('career-direction')"><span>Career Direction Session</span><b>&#8377;1,499</b></button></li>
+            <li><button type="button" onclick="openSessionModal('stream-clarity')"><span>Stream Clarity Session</span><b>Book →</b></button></li>
+            <li><button type="button" onclick="openSessionModal('career-direction')"><span>Career Direction Session</span><b>Book →</b></button></li>
             <li><a href="assessment.html#free-test"><span>Career Snapshot</span><b>Free</b></a></li>
             <li><a href="career-intelligence.html"><span>Career Intelligence</span><b>Explore</b></a></li>
           </ul>
           <button type="button" class="hero-track-cta" onclick="openSessionModal('career-intro')">
             <span class="htc-main">Book a Career Session</span>
-            <span class="htc-sub">&#8377;499 &middot; 45 min &middot; Pick your own slot</span>
+            <span class="htc-sub">45 min &middot; Pick your own slot</span>
           </button>
         </div>
 
         <div class="hero-track-panel htp-mind" id="trackPanelMind" role="region" aria-label="Mental health options" hidden>
           <ul class="hero-track-rows">
-            <li><button type="button" onclick="openSessionModal('wellness')"><span>1:1 Counselling Session</span><b>&#8377;499</b></button></li>
+            <li><button type="button" onclick="openSessionModal('wellness')"><span>1:1 Counselling Session</span><b>Book →</b></button></li>
             <li><a href="wellbeing-check.html"><span>Wellbeing Check</span><b>Free</b></a></li>
             <li><a href="#free-self-checks"><span>Anxiety, Mood &amp; More Self-Checks</span><b>Free</b></a></li>
             <li><a href="mental-health-counselling.html"><span>All Services</span><b>Explore</b></a></li>
           </ul>
           <button type="button" class="hero-track-cta" onclick="openSessionModal('wellness')">
             <span class="htc-main">Book a Mental Health Session</span>
-            <span class="htc-sub">&#8377;499 &middot; 45 min &middot; Pick your own slot</span>
+            <span class="htc-sub">45 min &middot; Pick your own slot</span>
           </button>
         </div>
       </div>
@@ -742,7 +744,7 @@ body>section{overflow-x:clip}
           <a href="assessment.html#free-test" class="hero-assessment-btn hero-assessment-primary">View Free Snapshot &rarr;</a>
           <div class="hero-assessment-links">
             <a href="career-intelligence.html">Unlock Career Intelligence</a>
-            <a href="assessment.html#self-assessments">Take ₹999 Clarity Report</a>
+            <a href="assessment.html#self-assessments">Take the Clarity Report</a>
             <a href="for-working-professionals.html">For Professionals</a>
           </div>
         </div>
@@ -766,7 +768,7 @@ body>section{overflow-x:clip}
       <div class="hero-trust-chip">✓ Transparent pricing &middot; No compulsory packages &middot; Qualified counsellors</div>
       <div class="hero-btns">
         <a href="#" class="btn-book-secondary" onclick="openModal('session');return false;">
-          <span class="btn-book-main">Book Your First 1:1 Session <span class="btn-price">&#8377;499</span></span>
+          <span class="btn-book-main">Book Your First 1:1 Session</span>
           <span class="btn-book-sub">A focused first step &middot; Qualified counsellor</span>
         </a>
         <a href="#services" class="btn-ghost btn-ghost-pro">Explore Services</a>
@@ -897,7 +899,6 @@ body>section{overflow-x:clip}
             <li>Align natural strengths to the right academic path</li>
             <li>Every career each stream can lead to — explained</li>
           </ul>
-          <div class="svc-price"><span class="cap">Starting at</span> <span class="amt">₹999</span> <span class="cap">/ session</span></div>
           <div class="svc-check-row">
             <button class="ll-check-btn" type="button" data-ll-open="careerValues">Career Values Preview</button>
             <button class="ll-check-btn" type="button" data-ll-open="learningPrefs">Learning Preferences Preview</button>
@@ -920,7 +921,6 @@ body>section{overflow-x:clip}
             <li>Bridge the gap between your degree & dream career</li>
             <li>Entrepreneurship & startup guidance</li>
           </ul>
-          <div class="svc-price"><span class="cap">Starting at</span> <span class="amt">₹1,499</span> <span class="cap">/ session</span></div>
           <button class="svc-cta gold">Book Your Session Now <span class="arr">→</span></button>
         </div>
       </div>
@@ -944,7 +944,6 @@ body>section{overflow-x:clip}
             <li>Built for Indian professionals, companies and coaches exploring clarity, growth and career change</li>
             <li>Sign in to save progress and keep the report connected to your profile</li>
           </ul>
-          <div class="svc-price"><span class="cap">Career Clarity report</span> <span class="amt">₹1,999</span></div>
           <span class="svc-cta navy">Open Lume Lens <span class="arr">→</span></span>
         </div>
       </a>
@@ -963,7 +962,6 @@ body>section{overflow-x:clip}
             <li>Family pressure, relationships, identity & LGBTQ+ support</li>
             <li>Confidential online sessions — anywhere in India</li>
           </ul>
-          <div class="svc-price"><span class="cap">Session</span> <span class="amt">₹499</span> <span class="cap">· <b style="color:var(--green);">no compulsory package</b></span></div>
           <div class="svc-check-row">
             <button class="ll-check-btn" type="button" data-ll-open="phq4Anxiety">Anxiety Quick Check</button>
             <button class="ll-check-btn" type="button" data-ll-open="wellbeingMenu">Wellbeing Checks</button>
@@ -979,6 +977,7 @@ body>section{overflow-x:clip}
         </div>
       </div>
     </div>
+    <p style="text-align:center;margin:28px auto 0;color:#637083;font-size:.95rem;max-width:560px;line-height:1.6">Transparent, published pricing with no compulsory packages. <a href="services-pricing.html" style="color:var(--teal);font-weight:800;text-decoration:none;white-space:nowrap">See all plans &amp; pricing →</a><br><a href="digital-products.html" style="color:var(--teal);font-weight:800;text-decoration:none;white-space:nowrap">Browse instant-access digital products →</a></p>
   </div>
 </section>
 
@@ -1071,111 +1070,15 @@ body>section{overflow-x:clip}
     </div>
   </div>
 </section>
-<section id="clarity-ladder" class="cl-section" aria-label="Lume Live Clarity Ladder plans">
+<section id="clarity-ladder" class="cl-section" aria-label="Lume Live plans and pricing">
   <div class="cl-wrap">
-    <div style="text-align:center;max-width:640px;margin:0 auto">
+    <div style="text-align:center;max-width:620px;margin:0 auto">
       <span class="cl-eyebrow">Plans &amp; Pricing</span>
-      <h2 class="cl-title">The Clarity Ladder</h2>
-      <p class="cl-lead">Start free, book a mental-health session for ₹499 or a career counselling session for ₹699, or save with a career bundle. Every price is published and nothing is compulsory. <strong>Buy any Clarity Pack and your psychometric assessment unlocks instantly.</strong></p>
-    </div>
-    <div class="cl-grid">
-      <article class="cl-plan">
-        <span class="cl-tag">Starter</span>
-        <h3 class="cl-name">Full Clarity Report</h3>
-        <div class="cl-price"><span class="cl-now">₹999</span></div>
-        <p class="cl-perse">Self-serve psychometric report — the honest first step.</p>
-        <ul>
-          <li>4-part career clarity report (interests, personality, values, learning style)</li>
-          <li>Instant report view + PDF download</li>
-          <li>Great before a counselling session</li>
-        </ul>
-        <a class="cl-ghost" href="assessment.html#self-assessments">Start the Report</a>
-      </article>
-      <article class="cl-plan cl-feat">
-        <span class="cl-badge">★ Most Popular · Best Value</span>
-        <span class="cl-tag">Career Clarity Pack</span>
-        <h3 class="cl-name">Report + 2 Sessions + Roadmap</h3>
-        <div class="cl-price"><span class="cl-was">₹3,497</span><span class="cl-now">₹2,499</span></div>
-        <div><span class="cl-save">You save ₹998 (28%)</span></div>
-        <p class="cl-perse">Live sessions work out to <b>₹750 each</b> inside this pack.</p>
-        <ul>
-          <li>Full Clarity Report — psychometric assessment unlocks instantly (₹999 value)</li>
-          <li>2 × 1:1 live sessions with a qualified counsellor</li>
-          <li>Detailed Career Roadmap (₹1,499 value)</li>
-          <li>Pick your own slots — video, voice or chat</li>
-        </ul>
-        <button type="button" class="cl-cta" onclick="buyPack('career-clarity-pack',2499,'Career Clarity Pack',true)">Choose Clarity Pack</button>
-      </article>
-      <article class="cl-plan">
-        <span class="cl-tag">Complete</span>
-        <h3 class="cl-name">Complete Clarity Program</h3>
-        <div class="cl-price"><span class="cl-was">₹5,995</span><span class="cl-now">₹4,499</span></div>
-        <div><span class="cl-save">You save ₹1,496 (25%)</span></div>
-        <p class="cl-perse">Four live sessions at <b>₹625 each</b> + a month of follow-up.</p>
-        <ul>
-          <li>Everything in the Clarity Pack (assessment unlocks instantly)</li>
-          <li>4 × 1:1 live sessions (not 2)</li>
-          <li>30-day follow-up support</li>
-          <li>Best for a full decision journey</li>
-        </ul>
-        <button type="button" class="cl-cta" onclick="buyPack('complete-clarity-program',4499,'Complete Clarity Program',true)">Choose Complete</button>
-      </article>
-    </div>
-    <div class="cl-band">
-      <div style="text-align:center;max-width:640px;margin:0 auto 14px">
-        <h3 class="cl-title" style="font-size:clamp(1.4rem,3vw,1.9rem)">Mental-health sessions</h3>
-        <p class="cl-lead" style="margin-bottom:0">Confidential 1:1 support with a counsellor qualified in clinical psychology.</p>
-      </div>
-      <!-- First mental-health session offer. Declarative badge: it reconciles
-           with /api/coupons/active, so pausing FIRST50 in Firebase hides it
-           with no redeploy. lume-coupons.js (loaded on this page) upgrades it. -->
-      <div data-lume-coupon-badge="FIRST50"
-           data-lume-coupon-theme="light"
-           data-lume-coupon-eyebrow="New here? First session offer"
-           data-lume-coupon-headline="50% off your first mental-health session"
-           data-lume-coupon-base="499"
-           data-lume-coupon-final="249"
-           data-lume-coupon-description="Your first 1:1 mental-health session is ₹249 with code FIRST50 — then ₹499. A low-risk way to find out if it helps."
-           style="max-width:640px;margin:0 auto 18px"></div>
-      <div class="cl-grid">
-        <article class="cl-plan">
-          <span class="cl-tag">Single</span>
-          <h3 class="cl-name">1:1 Session</h3>
-          <div class="cl-price"><span class="cl-was">₹499</span><span class="cl-now">₹249</span></div>
-          <div><span class="cl-save">First session with code FIRST50 · then ₹499</span></div>
-          <p class="cl-perse">45 minutes · one confidential conversation at a time.</p>
-          <ul>
-            <li>Exam stress, anxiety, low mood, burnout, relationships</li>
-            <li>Completely confidential — book with a first name only</li>
-            <li>Video, voice or chat, across India</li>
-          </ul>
-          <a class="cl-ghost" href="book-session.html">Book a Session</a>
-        </article>
-        <article class="cl-plan cl-feat">
-          <span class="cl-badge">★ Best Value</span>
-          <span class="cl-tag">4-Session Plan</span>
-          <h3 class="cl-name">Support Plan</h3>
-          <div class="cl-price"><span class="cl-was">₹1,996</span><span class="cl-now">₹1,799</span></div>
-          <p class="cl-perse"><b>₹450 per session</b> — vs ₹1,000–2,500 elsewhere.</p>
-          <ul>
-            <li>4 × 45-minute 1:1 sessions</li>
-            <li>Continuity with the same counsellor</li>
-            <li>Best for real, short-term change</li>
-          </ul>
-          <button type="button" class="cl-cta" onclick="buyPack('mental-health-support-plan',1799,'Mental Health 4-Session Support Plan',true)">Start the Plan</button>
-        </article>
-        <article class="cl-plan">
-          <span class="cl-tag">Senior Clinician</span>
-          <h3 class="cl-name">Senior 1:1 Session</h3>
-          <div class="cl-price"><span class="cl-now">₹1,099</span></div>
-          <p class="cl-perse">45 minutes with a senior counsellor.</p>
-          <ul>
-            <li>For complex or in-depth concerns</li>
-            <li>Same confidentiality and flexible format</li>
-            <li>Still less than the market single-session rate</li>
-          </ul>
-          <button type="button" class="cl-cta" onclick="buyPack('senior-clinician-session',1099,'Senior Clinician 1:1 Session',true)">Book Senior Session</button>
-        </article>
+      <h2 class="cl-title">Not sure where to start?</h2>
+      <p class="cl-lead">You don't have to decide everything today. Begin with one low-commitment first step — a free snapshot or a single 1:1 session — and go further only if it helps. <strong>No compulsory packages, ever.</strong></p>
+      <div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:6px">
+        <button type="button" class="cl-cta" style="margin-top:0" onclick="openSessionModal('intro')">Book your first session →</button>
+        <a class="cl-ghost" style="margin-top:0" href="services-pricing.html#clarity-ladder">See all plans &amp; pricing</a>
       </div>
     </div>
     <div class="cl-trust">
@@ -1184,78 +1087,8 @@ body>section{overflow-x:clip}
       <span>✓ Refund &amp; cancellation policy</span>
       <span>✓ Qualified counsellors, not a sales call</span>
     </div>
-    <div style="text-align:center;margin-top:16px">
-      <a class="cl-ghost" href="services-pricing.html#clarity-ladder" style="display:inline-flex">See full services &amp; pricing →</a>
-    </div>
   </div>
 </section>
-
-<script>
-(function(){
-  var sec=document.getElementById("clarity-ladder");
-  if(!sec||!("IntersectionObserver" in window))return;      // no-JS / old browser: cards stay visible
-  sec.classList.add("cl-anim");                               // arm the hidden-then-reveal styles
-  var io=new IntersectionObserver(function(entries){
-    entries.forEach(function(e){ if(e.isIntersecting){ sec.classList.add("cl-reveal"); io.disconnect(); } });
-  },{threshold:.15});
-  io.observe(sec);
-})();
-</script>
-
-<!-- Shared checkout modal for Clarity Ladder plans -->
-<div class="co-overlay" id="coOverlay" role="dialog" aria-modal="true" aria-labelledby="coTitle">
-  <div class="co-modal">
-    <button type="button" class="co-close" aria-label="Close" onclick="closeCheckout()">&times;</button>
-    <h3 id="coTitle">Complete your booking</h3>
-    <div class="co-price" id="coPrice"></div>
-    <input class="co-input" id="coName" type="text" maxlength="60" placeholder="Your full name" autocomplete="name">
-    <input class="co-input" id="coEmail" type="email" maxlength="80" placeholder="Email address" autocomplete="email">
-    <input class="co-input" id="coPhone" type="tel" maxlength="15" inputmode="numeric" placeholder="WhatsApp / phone number" autocomplete="tel">
-    <select class="co-select" id="coMode" aria-label="Preferred session format">
-      <option value="Video call">Video call</option>
-      <option value="Voice call">Voice call</option>
-      <option value="Chat (WhatsApp)">Chat (WhatsApp)</option>
-    </select>
-    <button type="button" class="co-pay" id="coPay">Pay securely with Cashfree</button>
-    <p class="co-note">After payment you'll pick your own session slot(s) on our live calendar, and any Clarity Pack unlocks your psychometric assessment instantly. Secure checkout by Cashfree · covered by our refund &amp; cancellation policy.</p>
-  </div>
-</div>
-<script>
-(function(){
-  "use strict";
-  var active = { sku:"", amount:0, label:"", isSession:false };
-  var overlay = document.getElementById("coOverlay");
-  function v(id){ var el = document.getElementById(id); return el ? el.value.trim() : ""; }
-  function inr(n){ return "₹" + Number(n||0).toLocaleString("en-IN"); }
-  window.buyPack = function(sku, amount, label, isSession){
-    active = { sku:sku, amount:amount, label:label, isSession:!!isSession };
-    document.getElementById("coTitle").textContent = label;
-    document.getElementById("coPrice").textContent = inr(amount);
-    var modeEl = document.getElementById("coMode");
-    if(modeEl){ modeEl.style.display = isSession ? "" : "none"; }
-    overlay.classList.add("active");
-    document.body.style.overflow = "hidden";
-    var n = document.getElementById("coName"); if(n){ n.focus(); }
-  };
-  window.closeCheckout = function(){
-    overlay.classList.remove("active");
-    document.body.style.overflow = "";
-  };
-  overlay.addEventListener("click", function(e){ if(e.target === overlay){ window.closeCheckout(); } });
-  document.addEventListener("keydown", function(e){ if(e.key === "Escape"){ window.closeCheckout(); } });
-  document.getElementById("coPay").addEventListener("click", function(){
-    var name = v("coName"), phone = v("coPhone"), email = v("coEmail");
-    if(!name || !phone){ alert("Please add your name and phone number so we can confirm your booking."); return; }
-    if(typeof window.lumeCashfreePay !== "function"){
-      alert("Checkout is still loading. Please wait a few seconds and tap Pay again."); return;
-    }
-    var opts = { sku:active.sku, amount:active.amount, label:active.label,
-      customerName:name, customerPhone:phone, customerEmail:email };
-    if(active.isSession){ opts.notes = { sessionMode: v("coMode") }; }
-    window.lumeCashfreePay(opts);
-  });
-})();
-</script>
 
 <!-- ══════════ MOST AFFORDABLE SESSIONS IN INDIA ══════════ -->
 
@@ -1264,23 +1097,23 @@ body>section{overflow-x:clip}
     <div style="text-align:center;max-width:640px;margin:0 auto;">
       <span class="s-tag">Lowest Price in India</span>
       <h2 class="s-title">India's Most Affordable Career Counselling Session</h2>
-      <p class="s-sub" style="margin:0 auto;">A first 1:1 session with a qualified counsellor costs <strong>&#8377;499</strong> at Lume Live. Across India, the same conversation with an independent counsellor typically costs <strong>&#8377;2,000&ndash;&#8377;3,000</strong>, and packaged programmes run to <strong>&#8377;25,000 or more</strong>.</p>
+      <p class="s-sub" style="margin:0 auto;">A first 1:1 session with a qualified counsellor at Lume Live costs a fraction of what you'd pay elsewhere. Independent counsellors and packaged programmes charge several times more &mdash; every one of our prices is published on the <a href="services-pricing.html">pricing page</a>.</p>
     </div>
 
     <div class="afd-grid anim">
       <div class="afd-card afd-ours">
         <div class="afd-tag">Lume Live</div>
-        <div class="afd-amt">&#8377;499</div>
+        <div class="afd-amt">Lowest in India</div>
         <div class="afd-cap">First 1:1 session, 45 minutes</div>
       </div>
       <div class="afd-card">
         <div class="afd-tag">Typical in India</div>
-        <div class="afd-amt">&#8377;2,000&ndash;3,000</div>
+        <div class="afd-amt">4&ndash;6&times; higher</div>
         <div class="afd-cap">Per session with an independent<br>career counsellor</div>
       </div>
       <div class="afd-card">
         <div class="afd-tag">Packaged programmes</div>
-        <div class="afd-amt">&#8377;25,000+</div>
+        <div class="afd-amt">Many times higher</div>
         <div class="afd-cap">Multi-session packages sold<br>by larger platforms</div>
       </div>
     </div>
@@ -1295,7 +1128,7 @@ body>section{overflow-x:clip}
 
     <div style="text-align:center;margin-top:26px;">
       <a href="#" class="btn-cta" onclick="openModal('session');return false;">
-        <span style="font-size:1.1rem;">🎯</span><span>Book the &#8377;499 Session</span>
+        <span style="font-size:1.1rem;">🎯</span><span>Book a Session</span>
       </a>
     </div>
   </div>
@@ -1314,7 +1147,7 @@ body>section{overflow-x:clip}
     <div class="jr-steps anim">
       <div class="jr-step">
         <div class="jr-dot">1</div>
-        <h3>Book your &#8377;499 session</h3>
+        <h3>Book your first session</h3>
         <p>Start with a low-pressure 45-minute first conversation &mdash; online, confidential.</p>
       </div>
       <div class="jr-step">
@@ -1362,8 +1195,8 @@ body>section{overflow-x:clip}
       </article>
       <article class="btile anim d3">
         <span class="btile-k">Pricing</span>
-        <p class="lume">Transparent &mdash; &#8377;499 intro, &#8377;999 full report.</p>
-        <p class="typ">vs <s>opaque &#8377;3,000&ndash;15,000 packages</s></p>
+        <p class="lume">Transparent &mdash; every price published, no compulsory packages.</p>
+        <p class="typ">vs <s>opaque multi-thousand-rupee packages</s></p>
       </article>
       <article class="btile anim d4">
         <span class="btile-k">Careers covered</span>
@@ -1423,14 +1256,14 @@ body>section{overflow-x:clip}
           <summary class="tp-more-summary">See how this plays out<span class="tp-more-caret">▾</span></summary>
           <div class="tp-more-body">
             <ul>
-              <li>Spends 60 seconds on the free Career Snapshot, then ₹999 for the full report</li>
+              <li>Spends 60 seconds on the free Career Snapshot, then unlocks the full report</li>
               <li>Sits with a qualified counsellor before any stream form is signed</li>
               <li>Knows exactly which careers fit their child's mind, not just their marks</li>
               <li>Becomes the parent their child thanks at every milestone</li>
             </ul>
             <div class="tp-outcome">
-              <strong>The real cost: ₹999</strong>
-              One clarity report. One honest conversation. A decision made together.
+              <strong>The real cost: one clarity report</strong>
+              One honest conversation. A decision made together — for less than a month of tuition.
             </div>
           </div>
         </details>
@@ -1453,7 +1286,7 @@ body>section{overflow-x:clip}
     <div class="ft-head anim">
       <div class="ft-eyebrow"><span class="pulse-dot"></span><span>100% Free · No Payment Needed</span></div>
       <h2 class="ft-title">Get a <em>preview</em> of your child's career direction — in 60 seconds.</h2>
-      <p class="ft-sub">Answer 6 quick questions and instantly see your child's top career-interest theme plus 3 best-fit career directions. No payment, no signup — just a real taste of what the full ₹999 report uncovers.</p>
+      <p class="ft-sub">Answer 6 quick questions and instantly see your child's top career-interest theme plus 3 best-fit career directions. No payment, no signup — just a real taste of what the full report uncovers.</p>
       <div class="ft-trust-row">
         <span>60-second snapshot</span>
         <span>Instant teaser report</span>
@@ -1532,7 +1365,7 @@ body>section{overflow-x:clip}
             <div class="ft-tease-icon">🔒</div>
             <div class="ft-tease-text">
               <strong>This is only 5% of what the full report uncovers.</strong>
-              The full ₹999 Lume Live Full Clarity Report maps your child across <em>personality patterns</em>, <em>career interests</em>, <em>work drivers</em> and <em>learning preferences</em> — combined into a counsellor-ready PDF with stream advice, college pathways and a 1:1 expert debrief.
+              The full Lume Live Clarity Report maps your child across <em>personality patterns</em>, <em>career interests</em>, <em>work drivers</em> and <em>learning preferences</em> — combined into a counsellor-ready PDF with stream advice, college pathways and a 1:1 expert debrief.
             </div>
           </div>
 
@@ -1548,18 +1381,13 @@ body>section{overflow-x:clip}
               <li>Counsellor debrief on request</li>
               <li>Works for Class 9 to college</li>
             </ul>
-            <div class="ft-price-row">
-              <span class="ft-price-now">₹999</span>
-              <span class="ft-price-was">₹1999</span>
-              <span class="ft-price-save">Save 50%</span>
-            </div>
-            <a href="#self-assessments" class="ft-upsell-cta" onclick="ftGoPaid(event)">🚀 Get the Full Report — ₹999</a>
+            <a href="#self-assessments" class="ft-upsell-cta" onclick="ftGoPaid(event)">🚀 Get the Full Report →</a>
             <div class="ft-upsell-note">One-time payment · Cashfree + WhatsApp Pay · 7-day money-back guarantee · Counselling by qualified psychologists</div>
           </div>
 
           <div class="ft-secondary">
             <button class="ft-sec-btn" type="button" onclick="ftRestart()">↻ Retake snapshot</button>
-            <a class="ft-sec-btn" href="#" onclick="openModal('session');return false;">📞 Talk to a counsellor (₹499)</a>
+            <a class="ft-sec-btn" href="#" onclick="openModal('session');return false;">📞 Talk to a counsellor</a>
             <a class="ft-sec-btn wa" href="https://wa.me/917015671280?text=Hello%20Lume%20Live!%20I%20just%20took%20the%20free%20career%20snapshot%20and%20would%20like%20to%20know%20more." target="_blank" rel="noopener">💬 Ask on WhatsApp</a>
           </div>
         </div>
@@ -1622,7 +1450,7 @@ body>section{overflow-x:clip}
       </a>
     </div>
     <div style="text-align:center;margin-top:30px">
-      <a href="book-session.html" style="display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,#E0A838,#F6C85A);color:#20205A;font-weight:800;font-size:.98rem;padding:15px 30px;border-radius:999px;text-decoration:none;box-shadow:0 10px 30px rgba(224,168,56,.3)">📅 Ready to talk? Book your ₹499 1:1 session &rarr;</a>
+      <a href="book-session.html" style="display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,#E0A838,#F6C85A);color:#20205A;font-weight:800;font-size:.98rem;padding:15px 30px;border-radius:999px;text-decoration:none;box-shadow:0 10px 30px rgba(224,168,56,.3)">📅 Ready to talk? Book your 1:1 session &rarr;</a>
     </div>
   </div>
 </section>
@@ -2093,7 +1921,7 @@ body>section{overflow-x:clip}
     </div>
     <p style="text-align:center;color:rgba(255,255,255,.62);font-size:.82rem;line-height:1.6;max-width:640px;margin:26px auto 0;">In a crisis, don't wait for a questionnaire &mdash; call <b style="color:#F6C85A;">Tele-MANAS 14416</b>, free and 24&times;7. None of these tools store your answers or make a diagnosis.</p>
     <div style="text-align:center;margin-top:24px">
-      <a href="mental-health-counselling.html" style="display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,#E0A838,#F6C85A);color:#20205A;font-weight:800;font-size:.98rem;padding:15px 30px;border-radius:999px;text-decoration:none;box-shadow:0 10px 30px rgba(224,168,56,.3)">💬 Talk to someone — ₹249 first session &rarr;</a>
+      <a href="mental-health-counselling.html" style="display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,#E0A838,#F6C85A);color:#20205A;font-weight:800;font-size:.98rem;padding:15px 30px;border-radius:999px;text-decoration:none;box-shadow:0 10px 30px rgba(224,168,56,.3)">💬 Talk to someone &rarr;</a>
     </div>
   </div>
 </section>
@@ -2471,7 +2299,7 @@ body>section{overflow-x:clip}
           <div style="font-size:.72rem;color:rgba(255,255,255,.6);margin-bottom:8px;">— OR —</div>
           <a href="#" class="btn-cta" onclick="openModal('session');return false;" style="font-size:.85rem;padding:12px 22px;width:100%;justify-content:center;">
             <span style="font-size:1.1rem;">🎯</span>
-            <span>Book ₹499 Counselling Session <span style="font-size:.65rem;opacity:.7;text-decoration:line-through;margin-left:3px;">₹499</span></span>
+            <span>Book a Counselling Session</span>
           </a>
         </div>
       </div>
@@ -2491,13 +2319,13 @@ body>section{overflow-x:clip}
         <div class="contact-item anim stagger-3"><div class="c-icon">📍</div><div><div class="c-label">Location</div><div class="c-val">Delhi-NCR focus · Rohtak origin · Online across India</div></div></div>
         <div class="contact-item anim stagger-4"><div class="c-icon">🕐</div><div><div class="c-label">Session Hours</div><div class="c-val">Mon–Sat: 9 AM – 8 PM IST</div></div></div>
         <div style="display:flex;flex-wrap:wrap;gap:9px;margin-top:6px;">
-          <a href="#" onclick="openModal('session');return false;" class="btn-cta" style="font-size:.85rem;padding:12px 22px;" onclick="openModal('session');return false;"><span style="font-size:1.1rem;">🎯</span><span>Book ₹499 Session <span style="font-size:.65rem;opacity:.7;text-decoration:line-through;margin-left:3px;">₹499</span></span></a>
+          <a href="#" onclick="openModal('session');return false;" class="btn-cta" style="font-size:.85rem;padding:12px 22px;"><span style="font-size:1.1rem;">🎯</span><span>Book a Session</span></a>
           <a href="https://wa.me/917015671280?text=Hello%20Lume%20Live!%20I%20would%20like%20to%20book%20a%20session%20with%20Lume%20Live." target="_blank" class="wa-btn" style="font-size:.83rem;padding:11px 18px;">WhatsApp Now</a>
         </div>
       </div>
       <div class="contact-panel anim right">
         <div class="contact-panel-title">Start Your Journey Today</div>
-        <div class="contact-panel-sub">Your first session is just <strong style="color:var(--gold2);">₹499</strong> <span style="text-decoration:line-through;opacity:.5;">₹499</span>. Confidential, online, and personal.</div>
+        <div class="contact-panel-sub">Your first session is confidential, online, and personal.</div>
         <div class="contact-steps">1. Book & pay securely<br>2. WhatsApp confirmation in 2 hrs<br>3. Choose your preferred date & time<br>4. Connect via Google Meet or Zoom</div>
         <div style="display:flex;flex-wrap:wrap;gap:8px;">
           <a href="https://wa.me/917015671280?text=Hello%20Lume%20Live!%20I%20would%20like%20to%20book%20my%20first%20wellness%20session%20with%20Lume%20Live." target="_blank" class="c-wa-btn">
@@ -2549,11 +2377,12 @@ body>section{overflow-x:clip}
         <a href="for-working-professionals.html">Lume Lens for Professionals</a>
         <a href="for-parents.html">For Parents</a>
         <a href="school-partnerships.html">School Partnerships</a>
+        <a href="corporate-wellbeing.html">Corporate Wellbeing &amp; EAP</a>
         <a href="career-counselling-in-rohtak.html">Career Counselling in Rohtak</a>
         <a href="mental-health-counselling-rohtak.html">Mental Health Counselling Rohtak</a>
         <a href="career-counselling-haryana.html">Career Counselling in Haryana</a>
         <a href="psychology-tuition.html">Psychology Tuition (Class 11 &amp; 12)</a>
-        <a href="#" onclick="openPDF();return false;">Parents' Handbook ₹199</a>
+        <a href="#" onclick="openPDF();return false;">Parents' Handbook</a>
       </div>
       <div class="f-col">
         <h4>Company</h4>
@@ -2890,7 +2719,7 @@ body>section{overflow-x:clip}
             Chat on WhatsApp
           </a>
           <a href="tel:+917015671280" class="call-btn" style="font-size:.85rem;padding:12px 22px;">📞 +91 7015671280</a>
-          <a href="#" class="btn-cta" onclick="openModal('session');return false;" style="font-size:.85rem;padding:12px 22px;"><span style="font-size:1.1rem;">🎯</span><span>Book ₹499 Session <span style="font-size:.65rem;opacity:.7;text-decoration:line-through;margin-left:3px;">₹499</span></span></a>
+          <a href="#" class="btn-cta" onclick="openModal('session');return false;" style="font-size:.85rem;padding:12px 22px;"><span style="font-size:1.1rem;">🎯</span><span>Book a Session</span></a>
         </div>
       </div>
     </div>
@@ -3155,7 +2984,7 @@ function openModal(e){"session"===e?openSessionModal("intro"):(document.getEleme
 <div class="float-cta">
   <a href="#" class="btn-cta" onclick="openModal('session');return false;">
     <span style="font-size:1.1rem;">🎯</span>
-    <span>Book ₹499 <span style="font-size:.6rem;opacity:.7;text-decoration:line-through;margin-left:2px;">₹499</span></span>
+    <span>Book a Session</span>
   </a>
 </div>
 

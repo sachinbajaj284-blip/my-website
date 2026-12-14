@@ -17,6 +17,19 @@ const SKU_PRICES = {
   "lume-lens-working-profile": { amount: 1999, label: "Lume Lens Working Profile", alias: "lens1999" },
   "parents-handbook": { amount: 199, label: "Parents Career Handbook", alias: "parents199" },
   /*
+    A standalone downloadable PDF product — the 13-page Stream & Career
+    Clarity Workbook sold from digital-products.html. A pure deliverable,
+    not a booking or an on-site entitlement, so it needs no SKU_FLOW entry:
+    generic fulfilment records the entitlement and notifies the owner.
+    Delivery is automatic: the success screen and payment-return page offer
+    a download that goes through routes/cashfree/workbook.js, which
+    re-verifies the paid order, then reads the PDF from the project's
+    private Firebase Storage bucket (object path WORKBOOK_STORAGE_PATH) and
+    streams it. The file is NOT in this (public) repo and is never exposed
+    to the browser, so it is never downloadable for free.
+  */
+  "stream-career-workbook": { amount: 249, label: "Stream & Career Clarity Workbook", alias: "workbook249" },
+  /*
     One-time ₹199 unlock for the NEET and CUET college predictors. A pure
     on-site entitlement — no PDF or booking to deliver — so it needs no entry
     in any SKU flow map; generic fulfilment records the entitlement, and the

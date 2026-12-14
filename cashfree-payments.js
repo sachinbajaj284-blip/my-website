@@ -123,6 +123,9 @@
     "lume-lens-working-profile":  { cta:"Start Lume Lens Now",         href:"for-working-professionals.html#self-assessments",         steps:["Your Lume Lens report is unlocked.","Complete the short assessment to generate your clarity report.","We share your personalised PDF on WhatsApp."] },
     "career-intelligence-roadmap":{ cta:"Open Career Intelligence",    href:"career-intelligence.html?access=assessment#career-intelligence", steps:["Your Career Intelligence roadmap is unlocked.","Open the dashboard to begin.","Save your WhatsApp confirmation for your records."] },
     "parents-handbook":           { cta:"Confirm Delivery on WhatsApp",href:"https://wa.me/917015671280", steps:["Payment received for the Parents' Career Handbook.","Send us your email on WhatsApp so we can deliver the PDF.","You'll receive it within a few hours."] },
+    // download:true => renderSuccess turns the CTA into a secure download from
+    // /api/cashfree/workbook, which re-verifies the paid order before serving.
+    "stream-career-workbook":     { cta:"⬇ Download Your Workbook (PDF)", download:true, href:"digital-products.html", steps:["Payment received — your Stream & Career Clarity Workbook is ready.","Tap the button below to download your 13-page PDF now.","Keep the file — you can re-download it from the payment page using your order link."] },
     // Retired SKU, kept so a client returning to an older order still gets
     // the right next step rather than the generic fallback.
     "intro-session":              { cta:"Pick Your Slot",             href:"", book:true,                   steps:["Payment received for your first session.","Pick a day and time from Lume Live's calendar below — takes 20 seconds.","Google sends you the confirmation and video-call link straight away."] },
@@ -287,6 +290,51 @@
     return Boolean(store[sku] && String(store[sku].status || "").toUpperCase() === "PAID");
   };
   window.lumeCashfreeGetConfig = getConfig;
+
+  /* ---------- secure workbook download ----------
+     The paid Stream & Career Clarity Workbook is served by
+     /api/cashfree/workbook, which re-verifies the order before returning
+     the PDF. Fetch it as a blob so a success downloads the file and an
+     error (e.g. the file source isn't configured yet) shows the buyer the
+     WhatsApp hand-off instead of a raw error page.
+
+     opts.onFallback(message) is called when the file can't be served yet;
+     opts.onError(message) for any other failure. Both are optional. */
+  window.lumeDownloadWorkbook = function(orderId, opts){
+    opts = opts || {};
+    if(!orderId){ if(opts.onError){ opts.onError("Missing order reference."); } return; }
+    if(window.gtag) gtag('event','workbook_download_click',{event_category:'ecommerce',event_label:'stream-career-workbook'});
+    var endpoint = "/api/cashfree/workbook?order_id=" + encodeURIComponent(orderId);
+    return fetch(endpoint, { headers: { "Accept": "application/pdf" } })
+      .then(function(res){
+        var ct = res.headers.get("content-type") || "";
+        if(res.ok && ct.indexOf("application/pdf") !== -1){
+          return res.blob().then(function(blob){
+            var url = URL.createObjectURL(blob);
+            var a = document.createElement("a");
+            a.href = url;
+            a.download = "Lume-Live-Stream-Career-Clarity-Workbook.pdf";
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
+            if(opts.onSuccess){ opts.onSuccess(); }
+            return true;
+          });
+        }
+        // Not a PDF — read the JSON error and route to the right handler.
+        return res.json().catch(function(){ return {}; }).then(function(data){
+          var msg = (data && data.error) || "We couldn't start your download just now.";
+          if(data && data.fallback === "whatsapp" && opts.onFallback){ opts.onFallback(msg); }
+          else if(opts.onError){ opts.onError(msg); }
+          return false;
+        });
+      })
+      .catch(function(){
+        if(opts.onError){ opts.onError("We couldn't reach the download service. Please try again or message us on WhatsApp."); }
+        return false;
+      });
+  };
 
   /* ------------------------------------------------------------
      Server-verified access check.
@@ -786,10 +834,18 @@
     // Live-session purchases lead with the calendar picker; anything the SKU
     // also unlocks (e.g. the Stream Clarity assessment) drops to a second,
     // quieter button. Non-session SKUs keep their original single CTA.
-    var primary = booking && calUrl
-      ? '<a class="lcf-btn gold book" target="_blank" rel="noopener noreferrer" data-act="book" href="' + esc(calUrl) + '">' + calSvg() + ' ' + esc(flow.cta || "Pick Your Slot") + '</a>' +
-        '<p class="lcf-note">Choose from Lume Live\'s live availability — Google emails your confirmation and video-call link instantly. Nothing more to arrange on WhatsApp.</p>'
-      : '<a class="lcf-btn gold" href="' + esc(options.continueUrl || flow.href) + '">' + esc(flow.cta) + '</a>';
+    var primary;
+    if(booking && calUrl){
+      primary = '<a class="lcf-btn gold book" target="_blank" rel="noopener noreferrer" data-act="book" href="' + esc(calUrl) + '">' + calSvg() + ' ' + esc(flow.cta || "Pick Your Slot") + '</a>' +
+        '<p class="lcf-note">Choose from Lume Live\'s live availability — Google emails your confirmation and video-call link instantly. Nothing more to arrange on WhatsApp.</p>';
+    }else if(flow.download && orderId){
+      // Secure download: the endpoint re-verifies this order is PAID for the
+      // workbook before it serves the bytes, so the link is safe to expose.
+      primary = '<a class="lcf-btn gold" target="_blank" rel="noopener" data-act="download" href="/api/cashfree/workbook?order_id=' + encodeURIComponent(orderId) + '">' + esc(flow.cta) + '</a>' +
+        '<p class="lcf-note">Your secure download — released only for your paid order. Keep the file; you can re-download it from the payment page any time.</p>';
+    }else{
+      primary = '<a class="lcf-btn gold" href="' + esc(options.continueUrl || flow.href) + '">' + esc(flow.cta) + '</a>';
+    }
 
     var secondary = "";
     if(booking && calUrl && (options.continueUrl || flow.href)){
@@ -841,6 +897,27 @@
         // single paste — nothing to remember and nothing to retype.
         if(noteLine){ copyNote(); }
         if(window.gtag) gtag('event','calendar_book_click',{event_category:'booking',event_label:options.sku||options.label||''});
+      });
+    }
+
+    var dlBtn = EL.body.querySelector('[data-act="download"]');
+    if(dlBtn){
+      dlBtn.addEventListener("click", function(e){
+        // Fetch as a blob so an error never replaces this screen with raw
+        // JSON — on a hitch we point the buyer at the WhatsApp hand-off below.
+        e.preventDefault();
+        var original = dlBtn.textContent;
+        dlBtn.textContent = "Preparing your download…";
+        function note(msg){
+          var p = EL.body.querySelector(".lcf-dl-note");
+          if(!p){ p = document.createElement("p"); p.className = "lcf-note lcf-dl-note"; dlBtn.parentNode.insertBefore(p, dlBtn.nextSibling); }
+          p.textContent = msg;
+        }
+        window.lumeDownloadWorkbook(orderId, {
+          onSuccess: function(){ dlBtn.textContent = "✓ Downloaded — tap again to re-download"; },
+          onFallback: function(msg){ dlBtn.textContent = original; note(msg + " Use the WhatsApp button below and we'll send it right away."); },
+          onError: function(msg){ dlBtn.textContent = original; note(msg + " Please try again, or use the WhatsApp button below."); }
+        });
       });
     }
     EL.body.querySelector(".lcf-back").addEventListener("click", closeModal);
