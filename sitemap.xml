@@ -518,6 +518,12 @@
     <priority>0.75</priority>
   </url>
   <url>
+    <loc>https://lumelive.co.in/career-worksheets.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.65</priority>
+  </url>
+  <url>
     <loc>https://lumelive.co.in/cfa-vs-mba.html</loc>
     <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
@@ -1257,7 +1263,7 @@
   </url>
   <url>
     <loc>https://lumelive.co.in/school-partnerships.html</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>

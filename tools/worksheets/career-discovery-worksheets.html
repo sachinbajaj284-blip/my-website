@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Lume Live — Career Discovery Worksheets</title>
+<!--
+  Print source for Lume-Live-Career-Discovery-Worksheets.pdf.
+  Rebuild with:  node tools/build-worksheets-pdf.mjs
+  All wording here is Lume Live's own. The activity structure follows the
+  standard career-development sequence (know yourself -> explore -> focus ->
+  act) used across school guidance programmes.
+-->
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+<style>
+  @page{size:A4;margin:0}
+  :root{--navy:#20205A;--indigo:#4B4FC4;--gold:#E0A838;--gold2:#F6C85A;--paper:#F8F5EF;--ink:#16213E;--muted:#5d6878;--line:#d9d2c4;--soft:#eeeafc}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:#888}
+  body{font-family:Montserrat,Arial,sans-serif;color:var(--ink);font-size:10.5pt;line-height:1.45;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .page{width:210mm;height:297mm;background:#fff;position:relative;overflow:hidden;margin:0 auto 8mm;padding:20mm 15mm 18mm;page-break-after:always;display:flex;flex-direction:column}
+  @media print{html,body{background:#fff}.page{margin:0}}
+  .hd{position:absolute;top:0;left:0;right:0;height:13mm;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 15mm;font-size:8pt;font-weight:700;letter-spacing:.3px}
+  .hd img{height:10mm;margin-right:3mm;vertical-align:middle}
+  .hd .b{display:flex;align-items:center}
+  .hd .n{background:var(--gold);color:var(--navy);border-radius:999px;padding:1.2mm 3.5mm;font-weight:800}
+  .ft{position:absolute;bottom:0;left:0;right:0;height:11mm;border-top:1.5px solid var(--gold);display:flex;align-items:center;justify-content:space-between;padding:0 15mm;font-size:7.5pt;color:var(--muted)}
+  .ft b{color:var(--navy)}
+  h1{font-family:'Playfair Display',Georgia,serif;color:var(--navy);font-size:21pt;line-height:1.1;margin:2mm 0 1.5mm}
+  h2{font-size:11pt;color:var(--navy);margin:4mm 0 1.5mm;font-weight:800}
+  .lead{color:var(--muted);font-size:9.5pt;margin-bottom:3mm}
+  .why{background:var(--soft);border-radius:3mm;padding:2.5mm 4mm;font-size:8.8pt;margin-bottom:3mm}
+  .why b{color:var(--indigo)}
+  .q{margin-bottom:3.2mm}
+  .q p{font-weight:700;font-size:9.8pt;margin-bottom:1mm}
+  .ln{border-bottom:1px solid var(--line);height:7.5mm}
+  table{width:100%;border-collapse:collapse;font-size:9pt}
+  th{background:var(--navy);color:#fff;font-weight:700;text-align:left;padding:1.8mm 2mm;font-size:8.5pt}
+  td{border:1px solid var(--line);padding:1.6mm 2mm;vertical-align:middle}
+  td.c{text-align:center;width:16mm}
+  td.c::before{content:"";display:inline-block;width:3.6mm;height:3.6mm;border:1.3px solid var(--navy);border-radius:1mm}
+  td.w{height:9mm}
+  tr:nth-child(even) td{background:#fbfaf7}
+  .tag{display:inline-block;font-size:7pt;font-weight:800;color:var(--indigo);border:1px solid var(--indigo);border-radius:2mm;padding:0 1.4mm;margin-left:1.5mm}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:4mm}
+  .grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:3mm}
+  .box{border:1.3px solid var(--line);border-radius:3mm;padding:3mm;min-height:20mm}
+  .box h3{font-size:9.5pt;color:var(--navy);margin-bottom:1.5mm}
+  .box .ln{height:6.5mm}
+  .tip{margin-top:auto;border-left:3px solid var(--gold);padding:2mm 3.5mm;font-size:8.6pt;color:var(--muted);background:#fffaf0}
+  .tip b{color:var(--navy)}
+  .chips{display:flex;flex-wrap:wrap;gap:1.8mm}
+  .chips span{border:1px solid var(--line);border-radius:999px;padding:1mm 3mm;font-size:8.8pt}
+  .story{border:1.3px solid var(--line);border-radius:3mm;padding:3.5mm;margin-bottom:4mm}
+  .story h3{font-size:10.5pt;color:var(--navy);margin-bottom:1mm}
+  .story p{font-size:9.2pt;margin-bottom:2mm}
+  .story table td{height:24mm;vertical-align:top}
+  .story table th{font-size:7.8pt}
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:3mm;margin-bottom:4mm}
+  .steps div{background:var(--navy);color:#fff;border-radius:3mm;padding:3mm;font-size:8.5pt}
+  .steps div b{display:block;color:var(--gold2);font-size:10pt;margin-bottom:.5mm}
+  .scale{display:flex;gap:2mm}
+  .scale i{font-style:normal;width:5.5mm;height:5.5mm;border:1.2px solid var(--navy);border-radius:50%;display:inline-grid;place-items:center;font-size:7pt;font-weight:700}
+  .key{font-size:8.2pt;color:var(--muted)}
+  /* cover */
+  .cover{padding:0;background:var(--navy);color:#fff}
+  .cover .in{padding:24mm 18mm 0;position:relative;z-index:1;flex:1;display:flex;flex-direction:column}
+  .cover img.logo{width:62mm;margin:0 0 10mm -4mm}
+  .cover h1{color:#fff;font-size:38pt;margin:0 0 4mm}
+  .cover .sub{font-size:13pt;color:rgba(255,255,255,.86);max-width:150mm;margin-bottom:9mm}
+  .cover .for{display:flex;gap:3mm;flex-wrap:wrap;margin-bottom:10mm}
+  .cover .for span{border:1px solid rgba(246,200,90,.6);color:var(--gold2);border-radius:999px;padding:1.5mm 4mm;font-weight:700;font-size:9pt}
+  .cover .toc{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:4mm;padding:5mm 6mm;columns:2;column-gap:8mm;font-size:9.2pt}
+  .cover .toc div{break-inside:avoid;margin-bottom:1.4mm;color:rgba(255,255,255,.92)}
+  .cover .toc b{color:var(--gold2);display:inline-block;width:8mm}
+  .cover .glow{position:absolute;inset:0;background:radial-gradient(70% 50% at 85% 100%,rgba(224,168,56,.28),transparent 70%),radial-gradient(60% 50% at 0% 0%,rgba(75,79,196,.55),transparent 70%)}
+  .cover .bot{position:relative;z-index:1;padding:8mm 18mm 12mm;font-size:9pt;color:rgba(255,255,255,.8);display:flex;justify-content:space-between;align-items:flex-end}
+  .cover .bot b{color:#fff}
+  .back{background:var(--navy);color:#fff;padding:0}
+  .back .in{position:relative;z-index:1;padding:28mm 18mm;flex:1;display:flex;flex-direction:column;justify-content:center}
+  .back h1{color:#fff;font-size:28pt;margin-bottom:5mm}
+  .back p{font-size:11pt;color:rgba(255,255,255,.88);margin-bottom:4mm;max-width:160mm}
+  .back .cards{display:grid;grid-template-columns:1fr 1fr;gap:4mm;margin:6mm 0}
+  .back .cards div{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:4mm;padding:4mm 5mm;font-size:9.5pt}
+  .back .cards b{display:block;color:var(--gold2);font-size:11pt;margin-bottom:1mm}
+  .back .contact{font-size:12pt;font-weight:800;color:var(--gold2)}
+  .back small{display:block;margin-top:10mm;font-size:8pt;color:rgba(255,255,255,.6);max-width:170mm}
+</style>
+</head>
+<body>
+<div id="out"></div>
+<script>
+{
+const P = (num, title, lead, why, body, tip) => ({num, title, lead, why, body, tip});
+const lines = n => Array.from({length:n},()=>'<div class="ln"></div>').join('');
+const qa = (arr, n=2) => arr.map(q=>`<div class="q"><p>${q}</p>${lines(n)}</div>`).join('');
+const checkTable = (head, rows, extra='') => `<table><tr>${head.map(h=>`<th>${h}</th>`).join('')}</tr>${rows.map(r=>`<tr><td>${r}</td>${head.slice(1).map((h,i)=> i < head.length-1-(extra?1:0) ? '<td class="c"></td>' : '<td></td>').join('')}</tr>`).join('')}</table>`;
+
+const pages = [];
+
+/* W1 */
+pages.push(P(1,'My career story so far',
+ 'Before choosing a future, look back. Your dreams and the people around you have already shaped how you think about work.',
+ '<b>Why this matters:</b> career development starts in childhood. Knowing where your ideas came from helps you tell a real interest apart from someone else\'s expectation.',
+ qa([
+  'When I was little (age 5–10), I wanted to become…  and why?',
+  'Around Class 6–8, my career idea changed to… What changed it?',
+  'Right now, the careers I am thinking about are…',
+  'The people who have influenced my ideas most (parents, relatives, teachers, friends, influencers):',
+  'One moment, event or experience that changed how I think about my future:',
+  'Is my current choice mostly mine, mostly someone else\'s, or shared? Explain honestly.'
+ ],3),
+ '<b>Talk about it:</b> ask a parent or teacher the same first three questions about their own life. Did their first dream match the job they do today? What made it change?'));
+
+/* W2 */
+const subjects=['English','Hindi / regional language','Mathematics','Physics','Chemistry','Biology','Computer Science / IT','History','Geography','Political Science / Civics','Economics','Accountancy','Business Studies','Psychology / Sociology','Fine Arts / Design','Music / Dance / Theatre','Physical Education / Sports','Other:'];
+pages.push(P(2,'Subjects I like',
+ 'Tick how you honestly feel about each subject you study or have studied. Then note your recent marks.',
+ '<b>Liking and scoring are different.</b> A subject you enjoy but score average in can still grow with effort. A subject you score well in but dislike may not hold your interest for 30 years of work.',
+ `<table><tr><th>Subject</th><th>Love it</th><th>It\'s OK</th><th>Not for me</th><th style="width:20mm">Recent marks</th><th style="width:46mm">Why do I feel this way?</th></tr>${subjects.map(s=>`<tr><td>${s}</td><td class="c"></td><td class="c"></td><td class="c"></td><td></td><td></td></tr>`).join('')}</table>
+ <div class="grid2" style="margin-top:4mm"><div class="box"><h3>My top 3 subjects (enjoy most)</h3>${lines(3)}</div><div class="box"><h3>Subjects I score well in but don\'t enjoy</h3>${lines(3)}</div></div>`,
+ '<b>Look for the overlap:</b> subjects you both enjoy and do reasonably well in are the strongest starting points for a stream or degree.'));
+
+/* W3 */
+const interests=[
+ ['Building, fixing or assembling things','R'],['Working outdoors, with plants, animals or machines','R'],['Sports, fitness and physical activity','R'],
+ ['Doing science experiments','I'],['Solving puzzles, maths or logic problems','I'],['Researching how and why things work','I'],
+ ['Drawing, painting, designing or photography','A'],['Writing stories, poems, blogs or scripts','A'],['Music, dance, acting or making videos','A'],
+ ['Teaching or explaining things to others','S'],['Caring for people who are unwell or upset','S'],['Volunteering and community service','S'],
+ ['Leading a team or organising events','E'],['Persuading, debating or selling ideas','E'],['Starting a small business or earning money','E'],
+ ['Keeping records, lists and files in order','C'],['Working with numbers, accounts and budgets','C'],['Following clear steps carefully and accurately','C']];
+pages.push(P(3,'My interest map',
+ 'Activities you enjoy are your interests. Tick one box for each activity, then count your ticks under “Like”.',
+ '<b>The letters</b> are the six interest types counsellors use worldwide: <b>R</b> Realistic (doers), <b>I</b> Investigative (thinkers), <b>A</b> Artistic (creators), <b>S</b> Social (helpers), <b>E</b> Enterprising (persuaders), <b>C</b> Conventional (organisers).',
+ `<table><tr><th>Activity</th><th>Like</th><th>Not sure</th><th>Dislike</th></tr>${interests.map(([a,t])=>`<tr><td>${a}<span class="tag">${t}</span></td><td class="c"></td><td class="c"></td><td class="c"></td></tr>`).join('')}</table>
+ <h2>My interest score: count “Like” ticks for each letter</h2>
+ <table><tr>${['R','I','A','S','E','C'].map(l=>`<th style="text-align:center">${l}</th>`).join('')}<th>My top 3 letters (my interest code)</th></tr><tr>${'<td style="height:10mm"></td>'.repeat(6)}<td></td></tr></table>
+ <p class="key" style="margin-top:2mm">Example careers: <b>R</b> engineer, pilot, chef, physiotherapist · <b>I</b> scientist, doctor, data analyst · <b>A</b> designer, architect, writer · <b>S</b> teacher, psychologist, nurse · <b>E</b> entrepreneur, lawyer, marketer · <b>C</b> chartered accountant, banker, auditor</p>`,
+ ''));
+
+/* W4 */
+const skills=['Get along with people from different backgrounds','Understand what someone needs and help them','Stay calm when things go wrong','Solve problems step by step','Accept feedback without getting upset','Take the lead in a group','Speak clearly in front of a class or group','Write clearly and correctly','Manage my time and meet deadlines','Plan and organise things','Remember facts and details','Find information and check if it is true','Come up with new ideas','Work with numbers quickly and accurately','Use computers, apps and online tools well','Work with my hands (making, repairing, cooking)','Notice small details others miss','Keep going when a task is hard or boring'];
+pages.push(P(4,'Skills I already use',
+ 'A skill is something you can do well, and it grows with practice. Rate yourself honestly on each one.',
+ '<b>Tip:</b> think of real examples from school, home, sports or hobbies. If you can\'t think of an example, choose “Rarely”.',
+ `<table><tr><th>Skill</th><th>Always</th><th>Sometimes</th><th>Rarely</th></tr>${skills.map(s=>`<tr><td>${s}</td><td class="c"></td><td class="c"></td><td class="c"></td></tr>`).join('')}</table>
+ <div class="grid2" style="margin-top:4mm"><div class="box"><h3>My 3 strongest skills, with one real example each</h3>${lines(3)}</div><div class="box"><h3>One skill I will build this year, and how</h3>${lines(3)}</div></div>`,
+ ''));
+
+/* W5 */
+const traits={
+ 'How I work':['hard-working','disciplined','organised','careful','creative','practical','fast','patient','easily distracted','perfectionist'],
+ 'My temperament':['calm','energetic','cheerful','serious','sensitive','easy-going','impulsive','reserved','confident','anxious'],
+ 'With other people':['friendly','helpful','honest','talkative','shy','assertive','good listener','independent','team player','stubborn'],
+ 'How I think':['curious','logical','imaginative','detail-minded','big-picture','sensible','quick learner','absent-minded','analytical','open-minded'],
+ 'Facing risk':['adventurous','cautious','brave','careful planner','spontaneous','steady']};
+pages.push(P(5,'Words that describe me',
+ 'Circle every word that describes you most of the time. Then ask a parent, sibling or close friend to tick the five words they would pick for you.',
+ '<b>Personality</b> is your fairly stable pattern of thinking, feeling and behaving. No trait is good or bad. Every one suits some kinds of work better than others.',
+ Object.entries(traits).map(([g,w])=>`<h2>${g}</h2><div class="chips">${w.map(x=>`<span>${x}</span>`).join('')}</div>`).join('')+
+ `<div class="grid3" style="margin-top:5mm"><div class="box"><h3>My 5 words</h3>${lines(3)}</div><div class="box"><h3>Their 5 words for me</h3>${lines(3)}</div><div class="box"><h3>What surprised me?</h3>${lines(3)}</div></div>`,
+ '<b>Make the link:</b> a “detail-minded, patient, organised” person may love auditing or lab research. A “talkative, assertive, energetic” person may thrive in sales, law or media.'));
+
+/* W6 */
+const smart=[
+ ['Word smart','Reading, writing, speaking, debating','Lawyer, journalist, teacher, content writer, translator'],
+ ['Logic & number smart','Patterns, maths, reasoning, experiments','Engineer, data scientist, CA, doctor, programmer'],
+ ['Picture smart','Visualising, drawing, maps, design','Architect, designer, animator, pilot, surgeon'],
+ ['Body smart','Movement, sport, hands-on making','Athlete, physiotherapist, chef, dancer, mechanic'],
+ ['Music smart','Rhythm, melody, sound','Musician, sound engineer, music teacher, composer'],
+ ['People smart','Understanding and leading others','Psychologist, HR manager, teacher, sales, civil services'],
+ ['Self smart','Knowing yourself, reflecting, setting goals','Counsellor, entrepreneur, researcher, writer'],
+ ['Nature smart','Plants, animals, environment, classifying','Agri-scientist, vet, environmentalist, geologist']];
+pages.push(P(6,'Many ways to be smart',
+ 'There is more than one kind of intelligence. Rate how strong each one is in you, from 1 (not much) to 5 (very strong).',
+ '<b>Based on the idea of multiple intelligences:</b> marks in exams measure only part of what you can do. Use this page to notice strengths that a report card misses.',
+ `<table><tr><th style="width:32mm">Type</th><th>Strong in</th><th>Careers that use it</th><th style="width:38mm">My rating</th></tr>${smart.map(([a,b,c])=>`<tr><td><b>${a}</b></td><td>${b}</td><td>${c}</td><td><div class="scale">${[1,2,3,4,5].map(n=>`<i>${n}</i>`).join('')}</div></td></tr>`).join('')}</table>
+ <div class="grid2" style="margin-top:5mm"><div class="box"><h3>My two strongest kinds of “smart”</h3>${lines(4)}</div><div class="box"><h3>Proof: something I did that shows it</h3>${lines(4)}</div></div>`,
+ '<b>Remember:</b> most careers use two or three intelligences together. A surgeon needs logic, picture and body smarts all at once.'));
+
+/* W7 */
+const values=['Earning a high salary','Job security / stable income','Helping people or society','Being creative','Respect and status','Freedom to make my own decisions','Time for family and hobbies','Travel and adventure','Always learning new things','Working close to home','Being a leader / in charge','Working in a team'];
+pages.push(P(7,'What matters to me',
+ 'Values are what you want your work to give you. No career gives everything, so you have to choose your priorities.',
+ '<b>Rank them:</b> write 1 next to the value that matters most to you, 2 for the next, and so on up to 12. Then ask a parent to rank them separately and compare.',
+ `<table><tr><th>Work value</th><th style="width:28mm;text-align:center">My rank</th><th style="width:34mm;text-align:center">Parent\'s rank</th></tr>${values.map(v=>`<tr><td>${v}</td><td></td><td></td></tr>`).join('')}</table>`+
+ qa(['Where do my ranking and my parent\'s ranking differ most? Why might that be?','My top 3 values mean my future career must…'],3),
+ '<b>Watch for clashes:</b> if “working close to home” and “travel and adventure” are both in your top 3, talk it through. Many careers quietly force a choice between them.'));
+
+/* W8 */
+pages.push(P(8,'Compile yourself',
+ 'Bring together everything you discovered on worksheets 2–7. This one page is your personal career profile.',
+ '<b>Self-exploration is the most important part of a career decision.</b> Everything you choose next should fit at least three boxes on this page.',
+ `<div class="grid2">
+  <div class="box"><h3>Top subjects (W2)</h3>${lines(2)}</div>
+  <div class="box"><h3>My interest code (W3)</h3>${lines(2)}</div>
+  <div class="box"><h3>Strongest skills (W4)</h3>${lines(2)}</div>
+  <div class="box"><h3>Words that describe me (W5)</h3>${lines(2)}</div>
+  <div class="box"><h3>Strongest intelligences (W6)</h3>${lines(2)}</div>
+  <div class="box"><h3>Top 3 values (W7)</h3>${lines(2)}</div>
+ </div>
+ <h2>Careers that seem to fit (match at least 3 boxes above)</h2>
+ <table><tr><th>Career</th><th>Which boxes does it match?</th><th style="width:26mm">Fit (1–5)</th></tr>${'<tr><td class="w"></td><td></td><td></td></tr>'.repeat(7)}</table>`,
+ '<b>Unsure which careers fit?</b> The Lume Live Career Assessment builds this profile scientifically and suggests matching careers: lumelive.co.in/assessment.html'));
+
+/* W9 */
+const det=[['Personal','My interests','My abilities and aptitude','My personality','My values','My health and energy'],
+ ['Social','Parents\' expectations','Friends\' choices','Relatives / community','Teachers\' advice','Gender or age expectations'],
+ ['Environmental','Family finances','Location and travel','Social media / films','Job market demand','Availability of colleges and coaching']];
+pages.push(P(9,'Who and what is shaping my choice?',
+ 'Many forces push a career decision. Rate how strongly each one is influencing you right now.',
+ '<b>0</b> = no influence · <b>1</b> = a little · <b>2</b> = quite a lot · <b>3</b> = very strong. Then mark whether it feels like <b>helpful support</b> or <b>pressure</b>.',
+ `<table><tr><th>Type</th><th>Factor</th><th style="width:36mm">Influence (0–3)</th><th style="width:20mm;text-align:center">Support</th><th style="width:20mm;text-align:center">Pressure</th></tr>${det.map(([t,...f])=>f.map((x,i)=>`<tr>${i?'':`<td rowspan="${f.length}"><b>${t}</b></td>`}<td>${x}</td><td><div class="scale">${[0,1,2,3].map(n=>`<i>${n}</i>`).join('')}</div></td><td class="c"></td><td class="c"></td></tr>`).join('')).join('')}</table>`+
+ qa(['The two strongest influences on me are… Are they personal, social or environmental?','If nobody else\'s opinion mattered, I would choose…'],2),
+ '<b>Healthy decisions</b> are led by personal factors and checked against social and environmental realities, not the other way round.'));
+
+/* W10, W11 stories */
+const stories=[
+ ['Aarav: when Plan A closes','Aarav always loved biology and wanted to be a doctor. He attempted NEET twice but did not get an MBBS seat in a college his family could afford. Instead of a third drop year, he explored other healthcare careers, shadowed a physiotherapist for a week, and joined a BPT (Bachelor of Physiotherapy) course. He enjoys working with patients and plans a master\'s in sports physiotherapy.'],
+ ['Simran: the hidden talent','Simran won every school art competition, but her parents wanted her to take commerce “for a safe job”. She took commerce, kept building a sketch portfolio on weekends, and took a career assessment in Class 12. It showed strong artistic and picture-smart scores. With the report, her parents agreed she could appear for design entrance exams. She is now studying communication design.'],
+ ['Kabir: following friends','Kabir chose science (PCM) in Class 11 because his whole friend group did. By the half-yearly exams he was struggling and unhappy. He loved debating and organising school fests. After talking to a counsellor he planned a BBA, joined the commerce society in college and now enjoys a marketing internship. He wishes he had explored before Class 11.'],
+ ['Mehak: the athlete student','Mehak plays kabaddi at state level. Training and tournaments made regular school attendance hard. With her coach\'s advice she completed Class 12 through open schooling (NIOS) while training. Her family worried at first, but she is now studying physical education, still competing, and preparing for sports-quota opportunities.']];
+const storyBlock=([t,s])=>`<div class="story"><h3>${t}</h3><p>${s}</p><table><tr><th>What they enjoy</th><th>What they are good at</th><th>What decided their choice</th><th>Pros / cons of where they are now</th></tr><tr><td></td><td></td><td></td><td></td></tr></table><p style="margin-top:2mm"><b>If you were their counsellor, what would you have advised earlier?</b></p><div class="ln"></div></div>`;
+pages.push(P(10,'Career story detective (part 1)',
+ 'Read each story and fill in the table. These are illustrative stories written for this activity.',
+ '<b>The goal:</b> spot how interests, abilities, family, friends and chance all shape a career, and notice that a “Plan B” is often a good path, not a failure.',
+ stories.slice(0,2).map(storyBlock).join(''),''));
+pages.push(P(11,'Career story detective (part 2)',
+ 'Two more stories. Look for the moment each person took charge of their own decision.',
+ '<b>Discuss:</b> which story is most like your situation? What would you do differently?',
+ stories.slice(2).map(storyBlock).join(''),''));
+
+/* W12 research card */
+const dims=[['Career / job title',1],['What they actually do all day (main duties)',2],['Tools, machines or software they use',1],['Education path: stream, degree, entrance exams',2],['Personal qualities needed',1],['How people get in (exam, interview, campus placement, self-employed)',1],['Working conditions: physical (indoor/outdoor, travel, hours), social (alone/team, public), psychological (stress, deadlines)',2],['Earnings at the start, and after 10 years',1],['Future demand: growing, stable or shrinking?',1],['Growth path: promotions and specialisations',1],['Biggest challenges of this career',1],['A real person I can talk to about it',1]];
+pages.push(P(12,'Career research card',
+ 'Research one career at a time, using reliable sources and a real conversation. Photocopy this page for every career you are considering.',
+ '<b>Complete information prevents wrong choices.</b> Films and social media show the exciting 10% of a job. This card makes you look at the other 90%.',
+ `<table>${dims.map(([d,n])=>`<tr><td style="width:62mm;background:#f6f4ff"><b>${d}</b></td><td style="height:${n*9.6}mm"></td></tr>`).join('')}</table>
+ <p class="key" style="margin-top:2mm">Good sources: official exam and council websites, college prospectuses, career pages at lumelive.co.in/career-library.html, and a 15-minute talk with someone in the job.</p>`,
+ '<b>After the card:</b> does this career still match your profile on worksheet 8? Score it again from 1 to 5.'));
+
+/* W13 jobs around me */
+pages.push(P(13,'Jobs around me',
+ 'Look around your home, school, street, market and screens. List the jobs you notice and what you know about them.',
+ '<b>Working conditions</b> include hours and rest, pay, the physical setting, and the mental demands of the job.',
+ `<h2>Jobs of people I see in my community</h2><table><tr><th>Job</th><th>What they do</th><th>Working conditions</th><th style="width:22mm">Would I enjoy it?</th></tr>${'<tr><td class="w"></td><td></td><td></td><td></td></tr>'.repeat(7)}</table>
+ <h2>Jobs I have seen in films, online or read about</h2><table><tr><th>Job</th><th>What they do</th><th>Is the screen version realistic?</th><th style="width:22mm">Would I enjoy it?</th></tr>${'<tr><td class="w"></td><td></td><td></td><td></td></tr>'.repeat(7)}</table>`,
+ '<b>Challenge:</b> interview one person from your list for 10 minutes. Ask what they like most, what is hardest, and what they wish they had known at your age.'));
+
+/* W14 subject map */
+const sm=[['Mathematics','Actuary, data scientist, engineer, economist, CA, architect'],['Biology','Doctor, nurse, physiotherapist, biotechnologist, forensic scientist'],['English','Journalist, lawyer, content writer, teacher, PR, copywriter'],['Economics','Economist, banker, policy analyst, investment analyst'],['Geography','Urban planner, GIS analyst, environmental scientist, travel'],['Computer Science','Software developer, cybersecurity analyst, game developer, AI engineer']];
+pages.push(P(14,'From my subject to careers',
+ 'Every subject opens doors. Write your favourite subject in the centre box and list careers that use it.',
+ '<b>Ask your subject teacher:</b> “Who uses this subject at work, and how?” Teachers are one of the best career resources you have.',
+ `<div style="display:grid;grid-template-columns:1fr 46mm 1fr;gap:3mm;align-items:center;margin-bottom:4mm">
+   <div>${lines(5)}</div>
+   <div style="border:2px solid var(--gold);border-radius:50%;height:46mm;display:grid;place-items:center;text-align:center;font-weight:800;color:var(--navy);font-size:9pt">My favourite<br>subject:<br><br>____________</div>
+   <div>${lines(5)}</div></div>
+ <h2>Examples to get you started</h2>
+ <table><tr><th style="width:38mm">Subject</th><th>Careers that use it</th></tr>${sm.map(([a,b])=>`<tr><td><b>${a}</b></td><td>${b}</td></tr>`).join('')}</table>`+
+ qa(['A career on my list that I had never heard of before today:','Which subjects will I need in Class 11–12 for my top career?'],3),
+ ''));
+
+/* W15 college check */
+const checks=[
+ 'The college/university is recognised (UGC for universities; check the UGC list of fake universities too)',
+ 'The specific course is approved by its regulator: AICTE (engineering, management), NMC (medicine), DCI (dental), BCI (law), COA (architecture), NCTE (teacher education), INC (nursing), PCI (pharmacy)',
+ 'NAAC accreditation grade checked, and NIRF ranking if available',
+ 'Total cost written down: tuition, hostel, exam, “development” and hidden fees',
+ 'Scholarships, fee waivers and education-loan options checked',
+ 'Placement data seen as a median salary and % placed, not just the “highest package”',
+ 'Spoken to at least two current students or recent alumni',
+ 'Internships, labs and industry links are real (names of companies, not logos)',
+ 'Syllabus and faculty qualifications checked on the official website',
+ 'Location, travel time, hostel safety and campus visited or seen on video'];
+pages.push(P(15,'College reality check',
+ 'A glossy advert is not proof. Tick each check before paying any admission fee.',
+ '<b>Why this matters:</b> a degree from an unrecognised institution or unapproved course can be rejected for higher studies and government jobs, wasting years of hard work.',
+ `<table><tr><th>Check</th><th>Done</th></tr>${checks.map(c=>`<tr><td>${c}</td><td class="c"></td></tr>`).join('')}</table>
+ <h2>Red flags: stop and verify if you see these</h2>
+ <div class="chips"><span>“100% placement guaranteed”</span><span>Pay today or lose the seat</span><span>No approval number shown</span><span>Admission without required entrance exam</span><span>Agent pushes one college only</span><span>Degree “from a foreign university” with no details</span></div>
+ <div class="box" style="margin-top:4mm"><h3>College I am checking: ______________________   Checks passed: ____ / 10</h3></div>`,
+ '<b>Rule of thumb:</b> if fewer than 8 checks pass, keep looking or ask a counsellor before you pay.'));
+
+/* W16 plan */
+pages.push(P(16,'My 4-step career plan',
+ 'Turn everything you discovered into a plan you can act on this month.',
+ '<b>The four steps of career development:</b> know yourself, explore options, get focused, take action. Every Lume Live counselling session follows this sequence.',
+ `<div class="steps"><div><b>1 · Know yourself</b>Worksheets 1–9</div><div><b>2 · Explore</b>Worksheets 10–15</div><div><b>3 · Get focused</b>Choose Plan A and B</div><div><b>4 · Take action</b>Steps and dates</div></div>
+ <div class="grid2"><div class="box"><h3>Plan A: career, and the stream/degree it needs</h3>${lines(3)}</div><div class="box"><h3>Plan B: a related path if Plan A doesn\'t work out</h3>${lines(3)}</div></div>
+ <h2>Actions for the next 30 days</h2>
+ <table><tr><th>Action</th><th style="width:34mm">By date</th><th style="width:18mm">Done</th></tr>${['Research card completed for Plan A and Plan B','Talk to one person working in my Plan A career','Find entrance exams, eligibility and registration dates','Discuss this plan with my parents',''].map(a=>`<tr><td class="w">${a}</td><td></td><td class="c"></td></tr>`).join('')}</table>
+ <div class="grid2" style="margin-top:5mm"><div class="box" style="min-height:16mm"><h3>Student signature &amp; date</h3></div><div class="box" style="min-height:16mm"><h3>Parent signature &amp; date</h3></div></div>`,
+ '<b>Review this plan every six months.</b> Career development is a continuous process, so it is normal and healthy for the plan to change as you learn more.'));
+
+/* Quiz */
+const quiz=[
+ ['Studies gemstones, grades their quality and identifies them','Gemmologist'],
+ ['Uses mathematics and statistics to price insurance and pension risk','Actuary'],
+ ['Is hired to hack into systems legally to find security weaknesses','Ethical hacker'],
+ ['Makes maps and geographic charts, often with GIS software','Cartographer'],
+ ['Branch of physics dealing with light, lasers and optical fibres','Photonics'],
+ ['Studies the harmful effects of chemicals on living things','Toxicologist'],
+ ['Grows and markets flowers and ornamental plants','Floriculturist'],
+ ['Collects, cleans and analyses data to answer business questions','Data analyst'],
+ ['Designs the look and feel of apps and websites for users','UX / UI designer'],
+ ['Plans and manages a company\'s money, investments and risk','Finance manager'],
+ ['Helps patients recover movement after injury using exercise','Physiotherapist'],
+ ['Designs aircraft, spacecraft and missiles','Aerospace engineer'],
+ ['Uses science to analyse evidence from crime scenes','Forensic scientist'],
+ ['Plans diets to manage health conditions','Dietitian / nutritionist'],
+ ['Officer who runs a district as Collector after clearing UPSC','IAS officer'],
+ ['Navigates and operates merchant ships carrying cargo','Merchant navy officer'],
+ ['Exam used for admission to most central universities for UG courses','CUET'],
+ ['Exam for admission to national law universities','CLAT'],
+ ['Regulator that approves engineering and management courses','AICTE'],
+ ['Body that grades the quality of colleges in India','NAAC']];
+const quizPage = `<section class="page"><div class="hd"><span class="b"><img src="../../logo.png" alt="">Lume Live · Career Discovery Worksheets</span><span class="n">Bonus</span></div>
+ <h1>Career awareness quiz</h1><p class="lead">How well do you know the world of work? Write the career or term that matches each clue. Great for a class quiz or a family challenge.</p>
+ <table><tr><th style="width:8mm">#</th><th>Clue</th><th style="width:58mm">Your answer</th></tr>${quiz.map(([q],i)=>`<tr><td>${i+1}</td><td>${q}</td><td></td></tr>`).join('')}</table>
+ <p class="key" style="margin-top:3mm"><b>Answer key:</b> ${quiz.map(([,a],i)=>`${i+1}. ${a}`).join(' · ')}</p>
+ <div class="tip"><b>Score:</b> 15+ career explorer · 8–14 getting there · below 8: browse 100+ career profiles at lumelive.co.in/career-library.html</div>
+ <div class="ft"><span><b>Lume Live</b> · lumelive.co.in</span><span>Free to print and share for non-commercial use</span></div></section>`;
+
+const total = pages.length;
+const render = p => `<section class="page"><div class="hd"><span class="b"><img src="../../logo.png" alt="">Lume Live · Career Discovery Worksheets</span><span class="n">Worksheet ${p.num} of ${total}</span></div>
+ <h1>${p.title}</h1><p class="lead">${p.lead}</p>${p.why?`<div class="why">${p.why}</div>`:''}${p.body}${p.tip?`<div class="tip">${p.tip}</div>`:''}
+ <div class="ft"><span><b>Lume Live</b> · Career &amp; emotional guidance · lumelive.co.in</span><span>Name: ____________________  Class: ______</span></div></section>`;
+
+const cover = `<section class="page cover"><div class="glow"></div><div class="in">
+ <img class="logo" src="../../logo.png" alt="Lume Live">
+ <h1>Career Discovery Worksheets</h1>
+ <p class="sub">${total} guided activities to know yourself, explore real careers and make a confident plan, plus a bonus career awareness quiz.</p>
+ <div class="for"><span>Students, Classes 9–12</span><span>Parents</span><span>Teachers &amp; school counsellors</span></div>
+ <div class="toc">${pages.map(p=>`<div><b>${p.num}</b>${p.title}</div>`).join('')}<div><b>+</b>Career awareness quiz</div></div>
+ </div><div class="bot"><span><b>How to use:</b> do one or two worksheets a day, in order.<br>Be honest. There are no right or wrong answers.</span><span style="text-align:right"><b>lumelive.co.in</b><br>+91 70156 71280</span></div></section>`;
+
+const back = `<section class="page back"><div class="glow" style="position:absolute;inset:0;background:radial-gradient(60% 50% at 100% 0%,rgba(224,168,56,.25),transparent 70%)"></div><div class="in">
+ <img src="../../logo.png" alt="Lume Live" style="width:52mm;margin:0 0 8mm -3mm">
+ <h1>Finished your worksheets? Let\'s make sense of them together.</h1>
+ <p>Worksheets help you reflect. A trained counsellor helps you connect the dots, test your ideas against real aptitude data, and build a plan your family is confident about.</p>
+ <div class="cards">
+  <div><b>Career Assessment</b>A scientific profile of your interests, aptitude and personality, with matched careers.</div>
+  <div><b>1:1 Career Counselling</b>Online sessions with a counsellor who reviews these worksheets with you.</div>
+  <div><b>Stream &amp; college guidance</b>Class 10 stream choice, entrance exams, college shortlists and reality checks.</div>
+  <div><b>For schools</b>Career guidance workshops for students, teacher training and parent orientations.</div>
+ </div>
+ <p class="contact">lumelive.co.in · +91 70156 71280 · hello@lumelive.co.in</p>
+ <small>These worksheets are reflection activities, not psychometric tests, and do not by themselves diagnose aptitude or suitability. © Lume Live. You may print and share this pack free of charge for personal, classroom and non-commercial use with this page included.</small>
+ </div></section>`;
+
+document.getElementById('out').innerHTML = cover + pages.map(render).join('') + quizPage + back;
+}
+</script>
+</body>
+</html>
