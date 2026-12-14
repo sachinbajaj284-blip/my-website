@@ -97,7 +97,7 @@
   }
 
   /* ------------------------------------------------------ partner links --
-     A Lume Live partner counsellor shares assessment.html?partner=CODE with
+     A Lume Live partner counsellor shares full-clarity-report.html?partner=CODE with
      their client. The code is stashed here on arrival and sent with every
      checkout; create-order.js tags it onto the order and the server decides,
      once the payment is confirmed, whether it earns the partner anything
@@ -175,8 +175,8 @@
   // book:true  => the purchase is a live 1:1 slot, so the primary call to action
   //               after payment is the Google Calendar picker, not WhatsApp.
   var SKU_FLOW = {
-    "student-full-report":        { cta:"Start Assessment Now",       href:"assessment.html#self-assessments",                       steps:["Your ₹999 Full Clarity Report is unlocked.","Start the 4-part assessment now — it takes about 20 minutes.","Your 15-page PDF report is delivered on WhatsApp after review."] },
-    "stream-clarity-session":     { cta:"Pick Your Slot",             href:"assessment.html#self-assessments", book:true,            steps:["Your ₹999 Stream Clarity session is paid for.","Pick your slot below — you'll get an instant Google Calendar invite with the video-call link.","Your assessment is also unlocked: start the 4-part assessment (about 20 minutes) before the call."] },
+    "student-full-report":        { cta:"Start Assessment Now",       href:"full-clarity-report.html",                       steps:["Your ₹999 Full Clarity Report is unlocked.","Start the 4-part assessment now — it takes about 20 minutes.","Your 15-page PDF report is delivered on WhatsApp after review."] },
+    "stream-clarity-session":     { cta:"Pick Your Slot",             href:"full-clarity-report.html", book:true,            steps:["Your ₹999 Stream Clarity session is paid for.","Pick your slot below — you'll get an instant Google Calendar invite with the video-call link.","Your assessment is also unlocked: start the 4-part assessment (about 20 minutes) before the call."] },
     "lume-lens-working-profile":  { cta:"Start Lume Lens Now",         href:"for-working-professionals.html#self-assessments",         steps:["Your Lume Lens report is unlocked.","Complete the short assessment to generate your clarity report.","We share your personalised PDF on WhatsApp."] },
     "career-intelligence-roadmap":{ cta:"Open Career Intelligence",    href:"career-intelligence.html?access=assessment#career-intelligence", steps:["Your Career Intelligence roadmap is unlocked.","Open the dashboard to begin.","Save your WhatsApp confirmation for your records."] },
     "parents-handbook":           { cta:"Confirm Delivery on WhatsApp",href:"https://wa.me/917015671280", steps:["Payment received for the Parents' Career Handbook.","Send us your email on WhatsApp so we can deliver the PDF.","You'll receive it within a few hours."] },
@@ -193,7 +193,7 @@
     "internship-1-month":         { cta:"Confirm on WhatsApp",        href:"https://wa.me/917015671280", steps:["Your seat in Practitioner Foundations (60 supervised hours) is reserved.","We call you within 24 hours for your 15-minute screening conversation.","If we don't select you, your fee is refunded in full — the seat is held, not sold."] },
     "internship-2-month":         { cta:"Confirm on WhatsApp",        href:"https://wa.me/917015671280", steps:["Your seat in the Advanced Fellowship (120 supervised hours) is reserved.","We call you within 24 hours for your 15-minute screening conversation.","If we don't select you, your fee is refunded in full — the seat is held, not sold."] },
     "internship-240-hour":        { cta:"Confirm on WhatsApp",        href:"https://wa.me/917015671280", steps:["Your seat in the University Credit Track (240 supervised hours) is reserved.","We call you within 24 hours to confirm your department's submission format before the cohort starts.","If we don't select you, or the format your university needs isn't one we can document, you're refunded in full."] },
-    "industry-expert-session":    { cta:"Pick Your Slot",             href:"assessment.html#self-assessments", book:true, steps:["Your \u20b97,500 session with Dheeraj Ghughtyal is confirmed.","Pick your slot below \u2014 you'll get a Google Calendar invite with the video-call link.","Your Full Clarity Report is unlocked too: finish the 4-part assessment before the call so the hour starts with your profile in hand."] },
+    "industry-expert-session":    { cta:"Pick Your Slot",             href:"full-clarity-report.html", book:true, steps:["Your \u20b97,500 session with Dheeraj Ghughtyal is confirmed.","Pick your slot below \u2014 you'll get a Google Calendar invite with the video-call link.","Your Full Clarity Report is unlocked too: finish the 4-part assessment before the call so the hour starts with your profile in hand."] },
     "psychology-tuition-monthly": { cta:"Fix My Class Timings",       href:"https://wa.me/917015671280?text=Hello%20Lume%20Live!%20I%20have%20paid%20for%20psychology%20tuition.%20Please%20share%20my%20class%20timings.", steps:["Payment received for one month of psychology tuition.","We message you on WhatsApp within 24 hours to fix your class timings.","Your notes, PYQs and PPTs are shared chapter by chapter as classes begin."] },
     "psychology-tuition-college-monthly": { cta:"Fix My Class Timings", href:"https://wa.me/917015671280?text=Hello%20Lume%20Live!%20I%20have%20paid%20for%20BA%2FBSc%20psychology%20tuition.%20Please%20share%20my%20class%20timings.", steps:["Payment received for one month of BA/BSc psychology tuition.","We message you on WhatsApp within 24 hours to fix your class timings.","Your notes, references and practice material are shared topic by topic as classes begin."] },
     "internship-lume-lens":       { cta:"Start Lume Lens Now",        href:"for-working-professionals.html#self-assessments", steps:["Your intern-priced Lume Lens report is unlocked.","Complete the assessment to generate your own profile report.","Bring your result to your next supervision session — it's the first case you'll debrief."] },
@@ -529,7 +529,7 @@
     if(!user){
       notify("Please sign in first, then tap Restore access again.");
       if(typeof window.openAuth === "function"){ window.openAuth("signin"); }
-      else { notify("Please sign in on the Assessment page (lumelive.co.in/assessment.html), then come back here and tap Restore access again."); }
+      else { notify("Please sign in on the Full Clarity Report page (lumelive.co.in/full-clarity-report.html), then come back here and tap Restore access again."); }
       return;
     }
     if(!user.phoneNumber && !user.emailVerified){

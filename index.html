@@ -171,7 +171,7 @@
             "price": "999",
             "priceCurrency": "INR",
             "availability": "https://schema.org/InStock",
-            "url": "https://lumelive.co.in/assessment.html#self-assessments"
+            "url": "https://lumelive.co.in/full-clarity-report.html"
           },
           {
             "@type": "Offer",
@@ -586,7 +586,7 @@ body>section{overflow-x:clip}
         <button type="button" class="nav-more-btn" aria-haspopup="true" aria-expanded="false" onclick="toggleNavMore(event,'navMore')">More <span class="caret">▾</span></button>
         <ul class="nav-more-menu">
           <li><a href="#gallery">Sessions</a></li>
-          <li><a href="assessment.html#self-assessments">Full Clarity Report</a></li>
+          <li><a href="full-clarity-report.html">Full Clarity Report</a></li>
           <li><a href="#emotional-wellbeing">Emotional Wellbeing</a></li>
           <li><a href="mental-health-calendar.html">Mental Health Calendar</a></li>
           <li><a href="#faq">FAQ</a></li>
@@ -621,7 +621,7 @@ body>section{overflow-x:clip}
   <a href="psychology-tuition.html" onclick="closeMob()">📚 Psychology Tuition (Class 11 &amp; 12)</a>
   <span class="mob-group-label">More</span>
   <a href="#gallery" onclick="closeMob()">📸 Sessions Gallery</a>
-  <a href="assessment.html#self-assessments" onclick="closeMob()">🧭 Full Clarity Report</a>
+  <a href="full-clarity-report.html" onclick="closeMob()">🧭 Full Clarity Report</a>
   <a href="#emotional-wellbeing" onclick="closeMob()">🧠 Emotional Wellbeing</a>
   <a href="mental-health-calendar.html" onclick="closeMob()">🗓️ Mental Health Calendar</a>
   <a href="#faq" onclick="closeMob()">❓ FAQ</a>
@@ -758,7 +758,7 @@ body>section{overflow-x:clip}
           <a href="assessment.html#free-test" class="hero-assessment-btn hero-assessment-primary">View Free Snapshot &rarr;</a>
           <div class="hero-assessment-links">
             <a href="career-intelligence.html">Unlock Career Intelligence</a>
-            <a href="assessment.html#self-assessments">Take the Clarity Report</a>
+            <a href="full-clarity-report.html">Take the Clarity Report</a>
             <a href="for-working-professionals.html">For Professionals</a>
           </div>
         </div>
@@ -2748,7 +2748,7 @@ body>section{overflow-x:clip}
   a slot is booked — the old ₹49 "intro-session" and the FIRST50
   first-session discount are both retired, so no plan suggests a coupon.
 */
-SESSION_PLANS={"career-intro":{sku:"career-session",amount:699,regular:null,title:"Book Your Career Counselling Session",sub:"Stream, course and career direction · Online across India",detail:"Career counselling session · 45 minutes",label:"Career Counselling Session",offer:!1,suggestCoupon:""},intro:{sku:"wellness-session",amount:499,regular:null,title:"Book Your 1:1 Session",sub:"For parents, students & families · Online across India",detail:"1:1 counselling session · 45 minutes",label:"1:1 Mental Health Session",offer:!1,suggestCoupon:""},wellness:{sku:"wellness-session",amount:499,regular:null,title:"Book Your Emotional Wellness Session",sub:"1:1 confidential support · Online across India",detail:"1:1 counselling session · 45 minutes",label:"1:1 Mental Health Session",offer:!1,suggestCoupon:""},"stream-clarity":{sku:"stream-clarity-session",amount:999,regular:null,returnUrl:"https://lumelive.co.in/payment-return.html?order_id={order_id}&sku=stream-clarity-session&continue=%2Fassessment.html%23self-assessments",continueUrl:"assessment.html#self-assessments",title:"Book Your Stream Clarity Session",sub:"For parents of Grade 9–12 students · Online across India",detail:"Career Confusion & Stream Clarity session",label:"Career Confusion & Stream Clarity Session",offer:!1},"career-direction":{sku:"career-direction-session",amount:1499,regular:null,title:"Book Your Career Direction Session",sub:"For older students & young adults · Online across India",detail:"Career Direction & First-Job Readiness session",label:"Career Direction & First-Job Readiness Session",offer:!1}},currentSessionPlan=SESSION_PLANS.intro;function fmtINR(e){return"₹"+Number(e||0).toLocaleString("en-IN")}/*
+SESSION_PLANS={"career-intro":{sku:"career-session",amount:699,regular:null,title:"Book Your Career Counselling Session",sub:"Stream, course and career direction · Online across India",detail:"Career counselling session · 45 minutes",label:"Career Counselling Session",offer:!1,suggestCoupon:""},intro:{sku:"wellness-session",amount:499,regular:null,title:"Book Your 1:1 Session",sub:"For parents, students & families · Online across India",detail:"1:1 counselling session · 45 minutes",label:"1:1 Mental Health Session",offer:!1,suggestCoupon:""},wellness:{sku:"wellness-session",amount:499,regular:null,title:"Book Your Emotional Wellness Session",sub:"1:1 confidential support · Online across India",detail:"1:1 counselling session · 45 minutes",label:"1:1 Mental Health Session",offer:!1,suggestCoupon:""},"stream-clarity":{sku:"stream-clarity-session",amount:999,regular:null,returnUrl:"https://lumelive.co.in/payment-return.html?order_id={order_id}&sku=stream-clarity-session&continue=%2Fassessment.html%23self-assessments",continueUrl:"full-clarity-report.html",title:"Book Your Stream Clarity Session",sub:"For parents of Grade 9–12 students · Online across India",detail:"Career Confusion & Stream Clarity session",label:"Career Confusion & Stream Clarity Session",offer:!1},"career-direction":{sku:"career-direction-session",amount:1499,regular:null,title:"Book Your Career Direction Session",sub:"For older students & young adults · Online across India",detail:"Career Direction & First-Job Readiness session",label:"Career Direction & First-Job Readiness Session",offer:!1}},currentSessionPlan=SESSION_PLANS.intro;function fmtINR(e){return"₹"+Number(e||0).toLocaleString("en-IN")}/*
   Coupons on the session modal.
 
   sessionCoupon holds the widget mounted into #sessCoupon by

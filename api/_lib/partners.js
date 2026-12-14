@@ -20,7 +20,7 @@
 
   How a report earns commission
   ────────────────────────────────────────────────────────────────────
-  The link is assessment.html?partner=CODE. cashfree-payments.js stashes
+  The link is full-clarity-report.html?partner=CODE. cashfree-payments.js stashes
   the code and sends it with the checkout; create-order.js tags it onto
   the Cashfree order; fulfilment reads it back once the money has
   arrived and calls creditReport(). The browser only ever *reports* a
@@ -102,7 +102,7 @@ const COMMISSION_CAP = 300;
 */
 const HOLD_MS = 7 * 24 * 60 * 60 * 1000;
 
-const LANDING = "https://lumelive.co.in/assessment.html";
+const LANDING = "https://lumelive.co.in/full-clarity-report.html";
 
 function partnerUrl(code){
   return LANDING + "?partner=" + encodeURIComponent(code) + "#self-assessments";
