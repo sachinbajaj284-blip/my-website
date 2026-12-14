@@ -7,7 +7,8 @@ const { dispatcher } = require("../_lib/dispatch");
 const routes = {
   "active":   require("../_lib/routes/coupons/active.js"),
   "validate": require("../_lib/routes/coupons/validate.js"),
-  "seed":     require("../_lib/routes/coupons/seed.js")
+  "seed":     require("../_lib/routes/coupons/seed.js"),
+  "issue":    require("../_lib/routes/coupons/issue.js")
 };
 
 module.exports = dispatcher("coupons", routes);
