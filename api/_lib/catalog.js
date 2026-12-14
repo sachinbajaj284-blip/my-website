@@ -30,6 +30,14 @@ const SKU_PRICES = {
   */
   "stream-career-workbook": { amount: 249, label: "Stream & Career Clarity Workbook", alias: "workbook249" },
   /*
+    The 19-page Career Discovery Worksheets (16 worksheets + quiz), sold from
+    career-worksheets.html and digital-products.html. Delivered exactly like
+    the workbook: routes/cashfree/workbook.js re-verifies the paid order and
+    streams the PDF from private Firebase Storage (WORKSHEETS_STORAGE_PATH).
+    The PDF and its print source are NOT in this public repo.
+  */
+  "career-discovery-worksheets": { amount: 149, label: "Career Discovery Worksheets", alias: "worksheets149" },
+  /*
     One-time ₹199 unlock for the NEET and CUET college predictors. A pure
     on-site entitlement — no PDF or booking to deliver — so it needs no entry
     in any SKU flow map; generic fulfilment records the entitlement, and the
