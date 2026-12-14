@@ -436,7 +436,7 @@ await test("the report checkout always shows its coupon box", () => {
       }
     }
   }
-  assert.ok(hosts.length >= 2, "expected a report coupon host on both index.html and assessment.html");
+  assert.ok(hosts.length >= 2, "expected a report coupon host on both index.html and full-clarity-report.html");
   const missing = hosts.filter(h => !/data-always-show/.test(h.tag)).map(h => h.file);
   assert.deepEqual(missing, [], "report checkouts without data-always-show: " + missing.join(", "));
 });

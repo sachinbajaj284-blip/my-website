@@ -163,7 +163,7 @@ a{color:var(--teal);text-decoration:none}
 
   function destFor(who, need){
     if(need.key==='unsure') return {href:'assessment.html#free-test', label:'the free Career Snapshot'};
-    if(need.key==='report') return {href:'assessment.html#self-assessments', label:'the Full Clarity Report'};
+    if(need.key==='report') return {href:'full-clarity-report.html', label:'the Full Clarity Report'};
     if(need.key==='human'){
       var text='Hello Lume Live! I am '+who.waLabel+" and I'm not sure where to start — can you guide me?";
       return {href:'https://wa.me/'+WA+'?text='+encodeURIComponent(text), label:'WhatsApp'};

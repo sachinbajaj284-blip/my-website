@@ -25,6 +25,7 @@ const PRIORITY = [
   [/^index\.html$/,                    '1.0',  'weekly'],
   [/^index-hi\.html$/,                 '0.95', 'weekly'],
   [/^assessment\.html$/,               '0.95', 'weekly'],
+  [/^full-clarity-report\.html$/,      '0.95', 'weekly'],
   [/^(book-session|start)\.html$/,     '0.9',  'weekly'],
   [/^career-intelligence\.html$/,      '0.92', 'weekly'],
   [/^for-working-professionals\.html$/,'0.9',  'weekly'],
