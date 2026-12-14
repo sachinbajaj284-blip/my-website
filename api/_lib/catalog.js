@@ -127,7 +127,13 @@ const SKU_PRICES = {
     model as psychology-tuition-monthly; timings fixed with the tutor after
     payment, so not a calendar-booking SKU.
   */
-  "psychology-tuition-college-monthly": { amount: 9999, label: "Psychology Tuition - 1 Month (BA/BSc)", alias: "psytuitioncollege9999" }
+  "psychology-tuition-college-monthly": { amount: 9999, label: "Psychology Tuition - 1 Month (BA/BSc)", alias: "psytuitioncollege9999" },
+  /*
+    The one-time fee a counsellor pays to become a Lume Live partner.
+    Only sold to accounts the owner has approved after the vetting call —
+    create-order.js asks api/_lib/partners.js before pricing it.
+  */
+  "partner-joining-fee": { amount: 1999, label: "Lume Live Partner Joining Fee", alias: "partner1999" }
 };
 
 function getProduct(sku){
