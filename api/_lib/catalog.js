@@ -17,6 +17,15 @@ const SKU_PRICES = {
   "lume-lens-working-profile": { amount: 1999, label: "Lume Lens Working Profile", alias: "lens1999" },
   "parents-handbook": { amount: 199, label: "Parents Career Handbook", alias: "parents199" },
   /*
+    A standalone downloadable PDF product — the 13-page Stream & Career
+    Clarity Workbook sold from digital-products.html. Like parents-handbook
+    it is a pure deliverable, not a booking or an on-site entitlement, so it
+    needs no SKU_FLOW entry: generic fulfilment records the entitlement and
+    notifies the owner, who sends the PDF to the buyer (same model as the
+    handbook). The file is deliberately NOT web-hosted at a guessable path.
+  */
+  "stream-career-workbook": { amount: 249, label: "Stream & Career Clarity Workbook", alias: "workbook249" },
+  /*
     One-time ₹199 unlock for the NEET and CUET college predictors. A pure
     on-site entitlement — no PDF or booking to deliver — so it needs no entry
     in any SKU flow map; generic fulfilment records the entitlement, and the
