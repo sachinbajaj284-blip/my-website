@@ -29,6 +29,7 @@ const routes = {
   "create-order":   require("../_lib/routes/cashfree/create-order.js"),
   "health":         require("../_lib/routes/cashfree/health.js"),
   "order-status":   require("../_lib/routes/cashfree/order-status.js"),
+  "workbook":       require("../_lib/routes/cashfree/workbook.js"),
   "restore-access": require("../_lib/routes/cashfree/restore-access.js"),
   "webhook":        require("../_lib/routes/cashfree/webhook.js")
 };

@@ -18,11 +18,13 @@ const SKU_PRICES = {
   "parents-handbook": { amount: 199, label: "Parents Career Handbook", alias: "parents199" },
   /*
     A standalone downloadable PDF product — the 13-page Stream & Career
-    Clarity Workbook sold from digital-products.html. Like parents-handbook
-    it is a pure deliverable, not a booking or an on-site entitlement, so it
-    needs no SKU_FLOW entry: generic fulfilment records the entitlement and
-    notifies the owner, who sends the PDF to the buyer (same model as the
-    handbook). The file is deliberately NOT web-hosted at a guessable path.
+    Clarity Workbook sold from digital-products.html. A pure deliverable,
+    not a booking or an on-site entitlement, so it needs no SKU_FLOW entry:
+    generic fulfilment records the entitlement and notifies the owner.
+    Delivery is automatic: the payment-return page offers a download that
+    goes through routes/cashfree/workbook.js, which re-verifies the paid
+    order before serving the bytes. The PDF lives under api/_assets (never
+    web-served), so it is never downloadable for free at a guessable path.
   */
   "stream-career-workbook": { amount: 249, label: "Stream & Career Clarity Workbook", alias: "workbook249" },
   /*
