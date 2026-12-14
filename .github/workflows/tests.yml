@@ -51,6 +51,9 @@ jobs:
       - name: Coupon rules
         run: npm run coupons:test
 
+      - name: Coupon admin endpoints
+        run: npm run admin:test
+
       - name: Owner dispatch
         run: npm run dispatch:test
 
