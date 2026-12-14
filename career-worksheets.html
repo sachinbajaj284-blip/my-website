@@ -71,6 +71,14 @@
     details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-top:10px}
     details summary{font-weight:800;color:var(--navy);cursor:pointer}
     details p{color:var(--muted);font-size:.94rem;margin-top:8px}
+    .wa{margin-top:20px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:16px 18px;max-width:560px}
+    .wa b{display:block;color:#fff;margin-bottom:2px}
+    .wa p{font-size:.88rem;margin-bottom:10px}
+    .wa form{display:grid;grid-template-columns:minmax(0,1fr) 120px auto;gap:8px}
+    .wa input,.wa select{width:100%;min-height:46px;border:1px solid rgba(255,255,255,.3);border-radius:10px;padding:10px 12px;font:inherit;font-size:16px;background:#fff;color:var(--ink)}
+    .wa button{min-height:46px;border:0;border-radius:10px;padding:10px 16px;font:inherit;font-weight:800;background:#25D366;color:#073b1f;cursor:pointer}
+    .wa .fine{font-size:.76rem;color:rgba(255,255,255,.62);margin:8px 0 0}
+    @media(max-width:560px){.wa form{grid-template-columns:1fr}}
     footer{background:var(--navy);color:rgba(255,255,255,.82);text-align:center;padding:28px 20px;font-size:.88rem;margin-top:44px}
     footer a{color:var(--gold2)}
     @media(max-width:860px){.hero{grid-template-columns:1fr}.stack{height:340px;max-width:440px}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.who{grid-template-columns:1fr}.band{grid-template-columns:1fr}}
@@ -105,6 +113,18 @@
         <a class="cta" href="Lume-Live-Career-Discovery-Worksheets.pdf" target="_blank" rel="noopener" onclick="window.gtag&&gtag('event','worksheet_download',{event_category:'lead_magnet',event_label:'hero'})">Download the free PDF</a>
         <a class="cta ghost" href="#inside">See what's inside</a>
         <p class="meta">19 pages · A4 · print in colour or black &amp; white · no sign-up needed</p>
+        <div class="wa">
+          <b>Prefer it on WhatsApp?</b>
+          <p>We'll send the PDF to your WhatsApp, and you can ask a counsellor a question in the same chat. Optional: the download above needs no details.</p>
+          <form id="waForm" novalidate>
+            <input id="waName" type="text" maxlength="60" placeholder="Your name (optional)" autocomplete="given-name" aria-label="Your name (optional)">
+            <select id="waClass" aria-label="Class">
+              <option value="">Class</option><option>Class 9</option><option>Class 10</option><option>Class 11</option><option>Class 12</option><option>College / dropper</option><option>Parent</option><option>Teacher</option>
+            </select>
+            <button type="submit">WhatsApp me the PDF</button>
+          </form>
+          <p class="fine">Opens WhatsApp with a ready message to Lume Live (+91 70156 71280). We only reply to what you send. See our <a href="privacy-policy.html" style="color:var(--gold2)">privacy policy</a>.</p>
+        </div>
       </div>
       <div class="stack" aria-hidden="true">
         <img src="images/worksheets/interest-map.webp" alt="" width="420" height="594" loading="eager">
@@ -162,6 +182,14 @@
   <script>
   (function(){
     var ws=[["My career story so far","Where your ideas about work came from"],["Subjects I like","Liking vs scoring, and the overlap"],["My interest map","18 activities and your three-letter interest code"],["Skills I already use","18 everyday skills, rated with real examples"],["Words that describe me","Personality words, plus how others see you"],["Many ways to be smart","Eight kinds of intelligence and careers that use them"],["What matters to me","Rank 12 work values, then compare with a parent"],["Compile yourself","Your one-page career profile"],["Who and what is shaping my choice?","Personal, social and environmental influences"],["Career story detective (1)","Plan B done right, and a hidden talent"],["Career story detective (2)","Following friends, and the athlete student"],["Career research card","12 things to know before choosing any career"],["Jobs around me","Real jobs in your community vs on screen"],["From my subject to careers","Map your favourite subject to careers"],["College reality check","10 checks and red flags before paying fees"],["My 4-step career plan","Plan A, Plan B and a 30-day action list"],["Bonus: career awareness quiz","20 clues, with answer key"]];
+    var f=document.getElementById("waForm");
+    f.addEventListener("submit",function(e){
+      e.preventDefault();
+      var n=document.getElementById("waName").value.trim(), c=document.getElementById("waClass").value;
+      var msg="Hello Lume Live! Please send me the free Career Discovery Worksheets (PDF)."+(n?"\nName: "+n:"")+(c?"\nI am: "+c:"");
+      if(window.gtag) gtag("event","worksheet_whatsapp_request",{event_category:"lead_magnet",event_label:c||"unspecified"});
+      window.location.href="https://wa.me/917015671280?text="+encodeURIComponent(msg);
+    });
     document.getElementById("wsList").innerHTML=ws.map(function(w,i){return '<div class="item"><i>'+(i<16?i+1:"+")+'</i><b>'+w[0]+'</b><span>'+w[1]+'</span></div>';}).join("");
   })();
   </script>
