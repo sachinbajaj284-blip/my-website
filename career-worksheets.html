@@ -68,6 +68,13 @@
     .band .cta{margin-top:0}
     .band .cta.ghost{color:var(--navy);border-color:var(--line);margin-left:0}
     .btns{display:flex;flex-direction:column;gap:10px}
+    .school-band{display:grid;grid-template-columns:1fr 220px;gap:28px;align-items:center;margin-top:48px;padding:6px 32px 28px;border-radius:20px;background:linear-gradient(135deg,#EEF0FB,#FFF7E8);border:1px solid var(--line)}
+    .school-band h2{margin-top:26px}
+    .school-art{width:100%;height:auto}
+    .school-art .flag{transform-box:fill-box;transform-origin:0 50%;animation:flagWave 2.4s ease-in-out infinite}
+    @keyframes flagWave{0%,100%{transform:skewY(0) scaleX(1)}50%{transform:skewY(-6deg) scaleX(.9)}}
+    @media(prefers-reduced-motion:reduce){.school-art .flag{animation:none}}
+    @media(max-width:700px){.school-band{grid-template-columns:1fr;padding:4px 20px 22px}.school-art{max-width:180px;margin:0 auto;order:-1;margin-top:20px}.school-band h2{margin-top:8px}}
     details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-top:10px}
     details summary{font-weight:800;color:var(--navy);cursor:pointer}
     details p{color:var(--muted);font-size:.94rem;margin-top:8px}
@@ -166,8 +173,24 @@
       </div>
     </div>
 
-    <h2>Running career guidance in a school?</h2>
+    <section class="school-band">
+      <div>
+        <h2>Running career guidance in a school?</h2>
     <p class="sub">A <a href="digital-products.html#school-licence">School Licence Pack</a> (from ₹1,399 a year) lets you use these worksheets with your students, with a facilitator guide. Lume Live also runs student career workshops, parent orientations and a two-day career guidance training for teachers. <a href="school-partnerships.html#teacher-training">See school programmes</a>.</p>
+      </div>
+      <svg class="school-art" viewBox="0 0 220 170" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="160" cy="44" r="34" fill="#F6C85A" opacity=".28"/><circle cx="40" cy="132" r="30" fill="#4B4FC4" opacity=".12"/>
+        <path d="M110 22v-18" stroke="#20205A" stroke-width="3" stroke-linecap="round"/><path class="flag" d="M111 4h22l-6 6 6 6h-22z" fill="#E0A838"/>
+        <path d="M60 64 110 26l50 38z" fill="#20205A"/>
+        <rect x="64" y="62" width="92" height="82" rx="4" fill="#fff" stroke="#20205A" stroke-width="3"/>
+        <rect x="24" y="86" width="42" height="58" rx="3" fill="#EEF0FB" stroke="#20205A" stroke-width="3"/><rect x="154" y="86" width="42" height="58" rx="3" fill="#EEF0FB" stroke="#20205A" stroke-width="3"/>
+        <circle cx="110" cy="52" r="8" fill="#fff" stroke="#E0A838" stroke-width="3"/>
+        <g fill="#4B4FC4"><rect x="76" y="76" width="16" height="16" rx="2"/><rect x="128" y="76" width="16" height="16" rx="2"/><rect x="34" y="98" width="10" height="12" rx="2"/><rect x="46" y="98" width="10" height="12" rx="2"/><rect x="164" y="98" width="10" height="12" rx="2"/><rect x="176" y="98" width="10" height="12" rx="2"/></g>
+        <path d="M98 144v-30a12 12 0 0 1 24 0v30z" fill="#E0A838"/>
+        <path d="M14 144h192" stroke="#20205A" stroke-width="3" stroke-linecap="round"/>
+        <g transform="translate(168 120)"><rect x="0" y="0" width="34" height="42" rx="4" fill="#fff" stroke="#4B4FC4" stroke-width="2.5" transform="rotate(8)"/><path d="M8 12h16M8 19h16M8 26h10" stroke="#4B4FC4" stroke-width="2.5" stroke-linecap="round" transform="rotate(8)"/></g>
+      </svg>
+    </section>
 
     <h2>Questions</h2>
     <details><summary>Can I see it before buying?</summary><p>Yes. The <a href="Lume-Live-Career-Worksheets-Free-Sample.pdf" target="_blank" rel="noopener">free sample</a> has the cover, the full contents and the complete Interest Map worksheet.</p></details>

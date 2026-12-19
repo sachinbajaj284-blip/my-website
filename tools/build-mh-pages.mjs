@@ -557,8 +557,8 @@ function buildCityLanding(c, f) {
 
     ${CRISIS}
 
-    <h2>${src.helpsH2} in ${c.city}</h2>
-    <p>${src.helpsIntro}</p>
+    <h2>${src.helpsH2 || 'What people talk to us about'} in ${c.city}</h2>
+    <p>${src.helpsIntro || 'You don&rsquo;t need a diagnosis, a crisis, or a tidy explanation to book. These are simply the things people bring to a first session most often:'}</p>
     <div class="concerns">
 ${src.helps.map(([ic, b, p]) => `      <div class="concern"><div class="ic">${ic}</div><b>${b}</b><p>${p}</p></div>`).join('\n')}
     </div>

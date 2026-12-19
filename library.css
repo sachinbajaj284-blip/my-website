@@ -177,3 +177,38 @@ article h2 .sec-ic{display:inline-block;margin-right:9px;font-size:1.02em;vertic
 article .lume-lm.lm-guide{background:linear-gradient(135deg,var(--t-soft,#FFF4E3) 0%,#fff 100%);border:1px solid color-mix(in srgb,var(--t-a,#E0A838) 28%,#fff);border-left:5px solid var(--t-a,#E0A838);box-shadow:0 12px 32px rgba(13,27,64,.07);margin:30px 0}
 article .lume-lm.lm-guide .lm-eyebrow{color:var(--t-ink,#C2410C)}
 article .lume-lm.lm-guide .lm-title,article .lume-lm.lm-guide .lm-done h3{color:var(--t-deep,#20205A)}
+
+/* ---- Guide pages: graphics for the plain stretches near the end ----
+   In every guide article a top-level <h3> is only ever an FAQ question, each
+   followed by one <p> answer, so these rules turn the FAQ into Q&A cards,
+   the "Related guides" list into icon tiles, and the snapshot tables into
+   rounded, striped cards, all in the page's own topic colours. */
+article[role="main"]>h2:has(+h3){display:flex;align-items:center;gap:12px}
+article[role="main"]>h2:has(+h3)::before{content:"";flex:0 0 40px;height:40px;border-radius:12px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 12a8 8 0 0 1-11.8 7L4 20l1.2-4.4A8 8 0 1 1 21 12z'/%3E%3Cpath d='M9.6 9.6a2.4 2.4 0 1 1 3.2 2.3c-.5.2-.8.6-.8 1.1v.4'/%3E%3Ccircle cx='12' cy='16.3' r='.5' fill='%23fff'/%3E%3C/svg%3E") center/22px no-repeat,linear-gradient(135deg,var(--t-a,var(--teal)),var(--t-b,var(--gold)));box-shadow:0 6px 16px rgba(13,27,64,.14)}
+article[role="main"]>h3{position:relative;margin:14px 0 0;padding:16px 18px 8px 60px;background:linear-gradient(135deg,var(--t-soft,#F3F4FD),#fff 70%);border:1px solid var(--line);border-left:4px solid var(--t-a,var(--teal));border-bottom:0;border-radius:14px 14px 0 0;color:var(--t-deep,var(--navy));line-height:1.45}
+article[role="main"]>h3::before{content:"Q";position:absolute;left:16px;top:13px;width:30px;height:30px;border-radius:50%;background:var(--t-a,var(--teal));color:#fff;font:900 .82rem/30px Inter,system-ui,sans-serif;text-align:center}
+article[role="main"]>h3+p{margin:0;padding:4px 18px 16px 60px;background:#fff;border:1px solid var(--line);border-left:4px solid var(--t-a,var(--teal));border-top:0;border-radius:0 0 14px 14px;box-shadow:0 10px 24px rgba(13,27,64,.06);font-size:.98rem;line-height:1.7}
+article[role="main"]>h3+p+:not(h3){margin-top:26px}
+
+.related{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.related h2{grid-column:1/-1;margin-bottom:4px}
+.related a{display:flex;align-items:center;gap:12px;padding:13px 14px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(135deg,var(--t-soft,#F3F4FD),#fff 78%);box-shadow:0 6px 16px rgba(13,27,64,.05);line-height:1.35;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.related a::before{content:"";flex:0 0 36px;height:36px;border-radius:10px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5z'/%3E%3Cpath d='M20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5z'/%3E%3Cpath d='M6.5 8h2M6.5 11h2M15.5 8h2M15.5 11h2'/%3E%3C/svg%3E") center/19px no-repeat,linear-gradient(135deg,var(--t-a,var(--teal)),var(--t-b,var(--gold)))}
+.related a::after{content:"\2192";margin-left:auto;padding-left:6px;color:var(--t-a,var(--teal));font-weight:900;transition:transform .2s ease}
+.related a:hover{transform:translateY(-2px);border-color:var(--t-a,var(--teal));box-shadow:0 12px 24px rgba(13,27,64,.1)}
+.related a:hover::after{transform:translateX(3px)}
+.related a:focus-visible{outline:2px solid var(--t-a,var(--teal));outline-offset:2px}
+@media(max-width:560px){.related{grid-template-columns:1fr}}
+
+table.cmp{border-collapse:separate;border-spacing:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 10px 26px rgba(13,27,64,.06)}
+table.cmp th,table.cmp td{border:0;border-bottom:1px solid var(--line)}
+table.cmp th+th,table.cmp td+td{border-left:1px solid var(--line)}
+table.cmp tbody tr:last-child td{border-bottom:0}
+table.cmp tbody tr:nth-child(even) td{background:#FAFBFC}
+table.cmp tbody td:first-child{font-weight:700;color:var(--t-deep,var(--navy))}
+table.cmp tbody tr:hover td{background:var(--t-soft,#F3F4FD)}
+@media(max-width:600px){table.cmp{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}}
+
+.takeaway{position:relative}
+.takeaway::after{content:"";position:absolute;right:16px;top:14px;width:30px;height:30px;opacity:.55;background:var(--t-a,var(--gold));-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 18h6M10 21h4'/%3E%3Cpath d='M12 3a6 6 0 0 0-3.6 10.8c.7.5 1.1 1.3 1.1 2.2h5c0-.9.4-1.7 1.1-2.2A6 6 0 0 0 12 3z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 18h6M10 21h4'/%3E%3Cpath d='M12 3a6 6 0 0 0-3.6 10.8c.7.5 1.1 1.3 1.1 2.2h5c0-.9.4-1.7 1.1-2.2A6 6 0 0 0 12 3z'/%3E%3C/svg%3E") center/contain no-repeat;pointer-events:none}
+@media(prefers-reduced-motion:reduce){.related a,.related a::after{transition:none}.related a:hover{transform:none}}
