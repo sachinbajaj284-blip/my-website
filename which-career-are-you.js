@@ -185,7 +185,11 @@
     pbWrap.appendChild(el("div", "wcay-step", "Question " + (n + 1) + " / " + total));
     card.appendChild(pbWrap);
 
-    card.appendChild(el("h2", "wcay-q", qd.q));
+    // Each answer rebuilds the card, which destroys the button that had focus.
+    // Move focus to the new question so keyboard and screen-reader users
+    // carry on from where they were instead of starting again at the top.
+    var qh = el("h2", "wcay-q", qd.q); qh.tabIndex = -1;
+    card.appendChild(qh);
 
     var opts = el("div", "wcay-opts");
     qd.o.forEach(function (opt) {
@@ -209,6 +213,7 @@
       card.appendChild(back);
     }
     root.appendChild(card);
+    try { qh.focus({ preventScroll: true }); } catch (e) {}
   }
 
   function ranked() {
@@ -225,7 +230,8 @@
     root.innerHTML = "";
     var card = el("div", "wcay-card wcay-result");
 
-    card.appendChild(el("div", "wcay-result-eyebrow", "Your career archetype"));
+    var eyebrow = el("div", "wcay-result-eyebrow", "Your career archetype"); eyebrow.tabIndex = -1;
+    card.appendChild(eyebrow);
     var head = el("div", "wcay-result-head");
     head.appendChild(el("div", "wcay-emoji", a.emoji));
     var ht = el("div");
@@ -281,6 +287,7 @@
     card.appendChild(retake);
 
     root.appendChild(card);
+    try { eyebrow.focus({ preventScroll: true }); } catch (e) {}
 
     // make the share unmissable: a one-time pulse once the result settles
     try {

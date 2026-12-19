@@ -129,7 +129,7 @@ h2{font-family:Georgia,serif;font-size:clamp(1.8rem,3.4vw,2.8rem);line-height:1.
       <a href="for-parents.html">For Parents</a>
       <a href="corporate-wellbeing.html">For Companies</a>
       <a href="#proposal">Invite Us</a>
-      <a class="btn" href="https://wa.me/917015671280?text=Hello%20Lume%20Live!%20I%20want%20to%20discuss%20a%20school%20partnership." target="_blank">WhatsApp</a>
+      <a class="btn" href="https://wa.me/917015671280?text=Hello%20Lume%20Live!%20I%20want%20to%20discuss%20a%20school%20partnership." target="_blank" rel="noopener">WhatsApp</a>
     </div>
   </div>
 </nav>
@@ -270,11 +270,11 @@ h2{font-family:Georgia,serif;font-size:clamp(1.8rem,3.4vw,2.8rem);line-height:1.
           <p style="margin-top:16px"><a class="btn secondary" href="Lume-Live-School-Partnerships-Brochure.pdf" target="_blank" rel="noopener" onclick="window.gtag&&gtag('event','brochure_download',{event_category:'conversion',event_label:'school-proposal'})">📄 Download the partnership brochure (PDF)</a></p>
         </div>
         <form class="form" onsubmit="sendSchoolRequest(event)">
-          <input id="schoolName" type="text" placeholder="School name *" required>
-          <input id="coordinatorName" type="text" placeholder="Coordinator name *" required>
-          <input id="phone" type="tel" placeholder="WhatsApp / phone *" required>
-          <input id="email" type="email" placeholder="School email">
-          <textarea id="notes" placeholder="Program interest, class range, preferred date"></textarea>
+          <input id="schoolName" type="text" placeholder="School name *" required aria-label="School name">
+          <input id="coordinatorName" type="text" placeholder="Coordinator name *" required aria-label="Coordinator name">
+          <input id="phone" type="tel" placeholder="WhatsApp / phone *" required aria-label="WhatsApp / phone">
+          <input id="email" type="email" placeholder="School email" aria-label="School email">
+          <textarea id="notes" placeholder="Program interest, class range, preferred date" aria-label="Program interest, class range, preferred date"></textarea>
           <button class="btn" type="submit">Send Proposal Request</button>
         </form>
       </div>

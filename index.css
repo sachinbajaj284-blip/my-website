@@ -2331,3 +2331,6 @@ a, button, [role="button"] { -webkit-tap-highlight-color: rgba(0,0,0,.06); }
 .cex-all:hover{text-decoration:underline}
 @media(max-width:900px){.cex-wrap{grid-template-columns:1fr;gap:28px}}
 @media(max-width:480px){#career-explorer-home{padding:52px 16px}.cex-search button{padding:10px 16px}}
+
+/* Printing never scrolls, so sections still waiting to fade in would print blank. */
+@media print{body.js-ready .anim{opacity:1!important;transform:none!important;}}
