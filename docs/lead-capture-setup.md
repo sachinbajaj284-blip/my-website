@@ -6,9 +6,17 @@ That function forwards the lead to whatever URL you set in the
 `LEAD_WEBHOOK_URL` environment variable. Point it at the Google Apps Script
 below and every download lands as a row in a Google Sheet you control.
 
-If `LEAD_WEBHOOK_URL` is **not** set, nothing breaks — the visitor still gets
-the PDF, and the lead is written to the server logs. Setting the webhook just
-turns that into a durable, owned list.
+The same endpoint also receives the free **"My interest map" worksheet**
+requests from every guide page with a paid offer (added by
+`tools/guide-engage.mjs`). Their `source` reads `guide:<kind>:<page>`, for
+example `guide:exam:jee-main-exam-guide`, so you can follow up on the exact
+topic the reader was on.
+
+If `LEAD_WEBHOOK_URL` is **not** set, nothing breaks. The lead goes to
+`OWNER_WEBHOOK_URL` instead, as a row of type `lead` in your enquiries Sheet
+(see [owner-notifications.md](./owner-notifications.md)). If neither is set,
+the visitor still gets the PDF and the lead is only written to the server
+logs, so set at least one of them.
 
 ## Steps (~5 minutes)
 

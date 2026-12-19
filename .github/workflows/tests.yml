@@ -100,5 +100,15 @@ jobs:
       # had changed in September, which tells Google there is nothing new to
       # recrawl. This fails the build when it drifts again.
       #   Fix with: npm run sitemap
+      # Guide readers who give an email for the free worksheet must reach the
+      # owner's Sheet, not just the runtime log.
+      - name: Lead capture delivery
+        run: npm run lead:test
+
+      # Engagement pieces (worksheet email box, next-step bar) sit on every
+      # page with a paid offer and on no other page: never on wellbeing.
+      - name: Guide engagement placement
+        run: npm run guides:check
+
       - name: Sitemap is current
         run: npm run sitemap:check
