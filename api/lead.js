@@ -12,8 +12,10 @@
   LEAD_WEBHOOK_URL   A webhook that receives each lead as JSON. Point this at a
                      Google Apps Script Web App, Zapier/Make catch hook, a
                      Google Form, Airtable automation, or your own store.
-                     If unset, the endpoint still returns success (so the
-                     visitor experience never breaks) and simply logs the lead.
+                     If unset, each lead goes to OWNER_WEBHOOK_URL (the owner's
+                     enquiries Sheet, see docs/owner-notifications.md) as a row
+                     of type "lead"; if neither is set it is logged. Either way
+                     the endpoint returns success, so the visitor never sees an error.
   LUME_ALLOWED_ORIGINS  Extra comma-separated origins allowed to call this API.
 */
 
@@ -60,6 +62,7 @@ function readBody(req){
 var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 var rateLimit = require("./_lib/rateLimit");
+var notifyOwner = require("./_lib/notify").notifyOwner;
 
 module.exports = async function handler(req, res){
   applyCors(req, res);
@@ -113,7 +116,18 @@ module.exports = async function handler(req, res){
     }
   }
 
-  // No webhook configured yet — log so the lead isn't lost, and succeed.
-  console.log("[lume lead]", JSON.stringify(lead));
-  return json(res, 200, { ok:true, stored:false });
+  // No dedicated lead webhook: send it to the owner's notification webhook
+  // (OWNER_WEBHOOK_URL, the enquiries Sheet), which already files a row of
+  // type "lead". Without this, every guide-page email would only reach the
+  // runtime log whenever the owner had set up notifications but not this.
+  // notifyOwner never throws and logs the lead itself if nothing is set.
+  var sent = await notifyOwner({
+    type: "lead",
+    email: lead.email,
+    name: lead.name,
+    summary: "Free resource request (" + lead.source + ")",
+    page: lead.ref || null,
+    details: { source: lead.source }
+  });
+  return json(res, 200, { ok:true, stored: Boolean(sent && sent.delivered) });
 };

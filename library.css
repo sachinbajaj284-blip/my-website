@@ -171,3 +171,9 @@ article h2 .sec-ic{display:inline-block;margin-right:9px;font-size:1.02em;vertic
 .offer-box .offer-fine{font-size:.76rem;color:rgba(255,255,255,.62);margin:16px auto 0}
 .offer-box+.cta-box{padding-top:56px}
 @media(max-width:560px){.offer-box{padding:28px 20px 22px}.offer-box h3{font-size:1.22rem}.offer-ctas .btn{width:100%}}
+
+/* Free-worksheet email box on guide pages (tools/guide-engage.mjs):
+   take the page's topic colours instead of the generic peach gradient. */
+article .lume-lm.lm-guide{background:linear-gradient(135deg,var(--t-soft,#FFF4E3) 0%,#fff 100%);border:1px solid color-mix(in srgb,var(--t-a,#E0A838) 28%,#fff);border-left:5px solid var(--t-a,#E0A838);box-shadow:0 12px 32px rgba(13,27,64,.07);margin:30px 0}
+article .lume-lm.lm-guide .lm-eyebrow{color:var(--t-ink,#C2410C)}
+article .lume-lm.lm-guide .lm-title,article .lume-lm.lm-guide .lm-done h3{color:var(--t-deep,#20205A)}
