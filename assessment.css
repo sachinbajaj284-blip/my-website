@@ -2143,4 +2143,4 @@ body.sa-report-visible .side-icons,body.sa-report-visible .float-cta,body.sa-rep
 }
 
 /* Printing never scrolls, so sections still waiting to fade in would print blank. */
-@media print{body.js-ready .anim{opacity:1!important;transform:none!important;}}
+@media print{.js-ready .anim{opacity:1!important;transform:none!important;}}
