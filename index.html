@@ -1256,6 +1256,14 @@ body>section{overflow-x:clip}
 <section id="clarity-ladder" class="cl-section" aria-label="Lume Live plans and pricing">
   <div class="cl-wrap">
     <div style="text-align:center;max-width:620px;margin:0 auto">
+      <svg class="cl-stairs" viewBox="0 0 440 150" role="img" aria-label="Three steps going up: a free snapshot, then a single 1:1 session, then a full plan only if it helps" xmlns="http://www.w3.org/2000/svg">
+        <path d="M20 138h400" stroke="#DDE3F0" stroke-width="2" stroke-linecap="round"/>
+        <rect x="40" y="104" width="112" height="34" rx="8" fill="#EEF0FB"/><rect x="164" y="76" width="112" height="62" rx="8" fill="#DADDF7"/><rect x="288" y="44" width="112" height="94" rx="8" fill="#4B4FC4"/>
+        <g font-family="Inter,Arial,sans-serif" font-weight="800" font-size="11.5" text-anchor="middle"><text x="96" y="126" fill="#20205A">Free snapshot</text><text x="220" y="111" fill="#20205A">One 1:1 session</text><text x="344" y="95" fill="#fff">Full plan</text><text x="344" y="112" fill="rgba(255,255,255,.72)" font-size="9.5" font-weight="700">only if it helps</text></g>
+        <path class="cl-hop" d="M96 96 Q 128 52 196 68 Q 250 30 316 36" fill="none" stroke="#E0A838" stroke-width="2.5" stroke-dasharray="4 6" stroke-linecap="round"/>
+        <g transform="translate(372 10)"><path d="M0 0v34" stroke="#20205A" stroke-width="2.5" stroke-linecap="round"/><path class="cl-flag" d="M1 1h20l-5 6 5 6H1z" fill="#E0A838"/></g>
+        <circle cx="96" cy="92" r="7" fill="#E0A838"/><circle cx="96" cy="92" r="13" fill="none" stroke="#E0A838" stroke-width="2" opacity=".35"/>
+      </svg>
       <span class="cl-eyebrow">Plans &amp; Pricing</span>
       <h2 class="cl-title">Not sure where to start?</h2>
       <p class="cl-lead">You don't have to decide everything today. Begin with one low-commitment first step — a free snapshot or a single 1:1 session — and go further only if it helps. <strong>No compulsory packages, ever.</strong></p>
@@ -1288,16 +1296,19 @@ body>section{overflow-x:clip}
         <div class="afd-tag">Lume Live</div>
         <div class="afd-amt">Lowest in India</div>
         <div class="afd-cap">First 1:1 session, 45 minutes</div>
+        <div class="afd-bar" aria-hidden="true"><i style="--w:14%"></i></div>
       </div>
       <div class="afd-card">
         <div class="afd-tag">Typical in India</div>
         <div class="afd-amt">4&ndash;6&times; higher</div>
         <div class="afd-cap">Per session with an independent<br>career counsellor</div>
+        <div class="afd-bar" aria-hidden="true"><i style="--w:68%"></i></div>
       </div>
       <div class="afd-card">
         <div class="afd-tag">Packaged programmes</div>
         <div class="afd-amt">Many times higher</div>
         <div class="afd-cap">Multi-session packages sold<br>by larger platforms</div>
+        <div class="afd-bar" aria-hidden="true"><i style="--w:100%"></i></div>
       </div>
     </div>
 
@@ -1329,22 +1340,22 @@ body>section{overflow-x:clip}
     </div>
     <div class="jr-steps anim">
       <div class="jr-step">
-        <div class="jr-dot">1</div>
+        <div class="jr-dot"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v3M17 4v3M4 9h16" /><rect x="4" y="6" width="16" height="14" rx="2.5"/><path d="M9 14l2 2 4-4"/></svg><span class="jr-num">1</span></div>
         <h3>Book your first session</h3>
         <p>Start with a low-pressure 45-minute first conversation &mdash; online, confidential.</p>
       </div>
       <div class="jr-step">
-        <div class="jr-dot">2</div>
+        <div class="jr-dot"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4h6l1 2h2a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h2z"/><path d="M8 12h8M8 16h5"/></svg><span class="jr-num">2</span></div>
         <h3>Guided assessment</h3>
         <p>Four reflection parts surface interests, personality patterns and work drivers.</p>
       </div>
       <div class="jr-step">
-        <div class="jr-dot">3</div>
+        <div class="jr-dot"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M3 20c0-3 2.2-5 5-5s5 2 5 5M11 20c0-3 2.2-5 5-5s5 2 5 5"/></svg><span class="jr-num">3</span></div>
         <h3>1:1 counselling</h3>
         <p>One qualified counsellor reads career direction and emotional wellbeing together.</p>
       </div>
       <div class="jr-step">
-        <div class="jr-dot">4</div>
+        <div class="jr-dot"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19l5-14 3 8 3-5 5 11"/><path d="M15 3h5v5"/></svg><span class="jr-num">4</span></div>
         <h3>Walk away with a roadmap</h3>
         <p>A written, print-ready report and clear next steps the whole family understands.</p>
       </div>
@@ -2409,13 +2420,25 @@ body>section{overflow-x:clip}
 <section id="lead-banner" style="padding:0;">
   <div style="background:linear-gradient(135deg,var(--teal),#3A3EA8);padding:52px 20px;">
     <div class="lead-inner s-inner">
-      <div class="anim left">
+      <div class="anim left lead-copy">
+        <svg class="lead-book" viewBox="0 0 150 170" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+          <rect x="30" y="14" width="104" height="142" rx="8" fill="#fff" opacity=".22" transform="rotate(7 82 85)"/>
+          <rect x="18" y="10" width="104" height="142" rx="8" fill="#20205A"/><rect x="18" y="10" width="12" height="142" rx="4" fill="#E0A838"/>
+          <text x="76" y="40" text-anchor="middle" font-family="Georgia,serif" font-size="30" font-weight="700" fill="#F6C85A">5</text>
+          <text x="76" y="56" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="800" fill="#fff" letter-spacing=".6">MISTAKES</text>
+          <text x="76" y="67" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="7" font-weight="700" fill="rgba(255,255,255,.65)">TO AVOID AFTER 10TH</text>
+          <g stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" fill="none"><path d="M44 84l3 3 6-6M44 102l3 3 6-6M44 120l3 3 6-6" stroke="#4ADE80"/><path d="M60 84h44M60 102h38M60 120h42" stroke="rgba(255,255,255,.4)"/></g>
+          <path d="M44 138h56" stroke="rgba(255,255,255,.25)" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="124" cy="22" r="17" fill="#E0A838"/><text x="124" y="26.5" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="900" fill="#20205A">PDF</text>
+        </svg>
+        <div class="lead-copy-text">
         <div style="display:inline-flex;align-items:center;gap:6px;background:rgba(224,168,56,.18);border:1px solid var(--gold);border-radius:20px;padding:5px 13px;margin-bottom:12px;"><span style="font-size:.68rem;font-weight:700;color:var(--gold2);letter-spacing:1px;text-transform:uppercase;">🔥 For Parents</span></div>
         <h2 style="font-family:'Playfair Display',serif;font-size:1.45rem;font-weight:700;color:#fff;line-height:1.3;margin-bottom:9px;">The Parents' Guide to Stream Selection:<br>5 Mistakes to Avoid After 10th</h2>
         <p style="font-size:.85rem;color:rgba(255,255,255,.68);line-height:1.72;margin-bottom:12px;">Most families make at least two of these mistakes — and realise it only years later. Our guide shows you exactly what to avoid.</p>
         <div style="display:flex;gap:9px;flex-wrap:wrap;">
           <div style="display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.09);border-radius:7px;padding:6px 11px;"><span>✅</span><span style="font-size:.76rem;color:rgba(255,255,255,.78);">Counsellor-written</span></div>
           <div style="display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.09);border-radius:7px;padding:6px 11px;"><span>📱</span><span style="font-size:.76rem;color:rgba(255,255,255,.78);">WhatsApp delivery</span></div>
+        </div>
         </div>
       </div>
       <div class="lead-form anim right d1">
