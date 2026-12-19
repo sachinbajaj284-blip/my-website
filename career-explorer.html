@@ -30,6 +30,13 @@
 .acard[data-stream="pcb"]{--c:#C2416B;--soft:#FCE9EF}
 .acard[data-stream="commerce"]{--c:#A8741F;--soft:#FFF4E0}
 .acard[data-stream="any"]{--c:#5B4FC9;--soft:#EEEBFF}
+.ce-search{max-width:560px;margin:24px auto 0;position:relative}
+.ce-search[hidden]{display:none}
+.ce-search input{width:100%;box-sizing:border-box;padding:15px 20px;border-radius:999px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.96);font:inherit;font-size:1rem;color:#0d1b40;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+.ce-search input:focus{outline:3px solid var(--gold2);outline-offset:2px}
+.ce-count{display:block;text-align:center;margin-top:10px;font-size:.82rem;color:rgba(255,255,255,.75);min-height:1.2em}
+.ce-empty{text-align:center;padding:40px 10px;color:#555}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
 .ce-filter{position:relative;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:26px auto 0}
 .ce-filter[hidden]{display:none}
 .ce-filter button{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;font:inherit;font-size:.82rem;font-weight:800;color:#fff;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);cursor:pointer;transition:background .2s,border-color .2s,color .2s}
@@ -99,7 +106,8 @@ main .acard[hidden]{display:none}
   <span class="eyebrow">Career Explorer</span>
   <h1>&ldquo;How do I become a…?&rdquo; &mdash; honest career guides for India</h1>
   <p>For each career: the stream to choose after Class 10, the exams and degrees after Class 12, top colleges, real salary ranges, and &mdash; most importantly &mdash; who the career actually suits. No hype, no pressure.</p>
-  <div class="ce-filter" role="group" aria-label="Filter careers by stream" hidden><button type="button" aria-pressed="true" data-f="all">All careers <b>11</b></button><button type="button" aria-pressed="false" data-f="pcm">PCM <b>4</b></button><button type="button" aria-pressed="false" data-f="pcb">PCB <b>1</b></button><button type="button" aria-pressed="false" data-f="commerce">Commerce <b>1</b></button><button type="button" aria-pressed="false" data-f="any">Any stream <b>5</b></button></div>
+  <div class="ce-search" hidden><label for="ceQ" class="sr-only">Search careers</label><input id="ceQ" type="search" placeholder="Search 181+ careers — e.g. pilot, doctor, CA, design" autocomplete="off" enterkeyhint="search"><span class="ce-count" aria-live="polite"></span></div>
+  <div class="ce-filter" role="group" aria-label="Filter careers by stream" hidden><button type="button" aria-pressed="true" data-f="all">All careers <b>181</b></button><button type="button" aria-pressed="false" data-f="pcm">PCM <b>42</b></button><button type="button" aria-pressed="false" data-f="pcb">PCB <b>34</b></button><button type="button" aria-pressed="false" data-f="commerce">Commerce <b>12</b></button><button type="button" aria-pressed="false" data-f="any">Any stream <b>93</b></button></div>
 </div></section>
 
 <main class="wrap-wide">
@@ -1216,19 +1224,47 @@ main .acard[hidden]{display:none}
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-1CZ93P4P3V');</script>
 <script src="lume-pixel.js" defer></script>
 <script>
-/* Stream filter: the chips stay hidden without JavaScript, so every card
-   still shows. Filtering only hides cards; links and order are unchanged. */
+/* Stream filter + search: hidden without JavaScript, so every card still
+   shows. Filtering only hides cards; links and order are unchanged.
+   Deep links: career-explorer.html?stream=pcb and ?q=pilot both work. */
 (function(){
   var bar=document.querySelector('.ce-filter'); if(!bar) return;
-  var cards=document.querySelectorAll('main .acard[data-stream]');
-  bar.hidden=false;
+  var box=document.querySelector('.ce-search'), q=document.getElementById('ceQ'), out=document.querySelector('.ce-count');
+  var cards=Array.prototype.slice.call(document.querySelectorAll('main .acard[data-stream]'));
+  var text=cards.map(function(c){return c.textContent.toLowerCase().replace(/\s+/g,' ');});
+  var cur='all';
+  // counts always match the real cards
+  Array.prototype.forEach.call(bar.querySelectorAll('button'),function(b){
+    var f=b.getAttribute('data-f'), n=cards.filter(function(c){return f==='all'||c.getAttribute('data-stream')===f;}).length;
+    var el=b.querySelector('b'); if(el) el.textContent=n;
+  });
+  var empty=document.createElement('p'); empty.className='ce-empty'; empty.hidden=true;
+  empty.innerHTML='No career matches that yet. <a href="career-library.html">Search the full guide library</a> or <a href="index.html#contact">ask a counsellor</a>.';
+  var grid=document.querySelector('main .cards'); if(grid) grid.parentNode.insertBefore(empty,grid.nextSibling);
+  function apply(){
+    var words=(q&&q.value||'').toLowerCase().trim().split(/\s+/).filter(Boolean), shown=0;
+    cards.forEach(function(c,i){
+      var ok=(cur==='all'||c.getAttribute('data-stream')===cur)&&words.every(function(w){return text[i].indexOf(w)>-1;});
+      c.hidden=!ok; if(ok) shown++;
+    });
+    empty.hidden=shown>0;
+    if(out) out.textContent=(words.length||cur!=='all')?(shown+' of '+cards.length+' careers'):'';
+  }
+  function setStream(f){
+    cur=f;
+    Array.prototype.forEach.call(bar.querySelectorAll('button'),function(x){x.setAttribute('aria-pressed',x.getAttribute('data-f')===f?'true':'false');});
+    apply();
+  }
+  bar.hidden=false; if(box) box.hidden=false;
   bar.addEventListener('click',function(e){
     var b=e.target.closest('button'); if(!b) return;
-    var f=b.getAttribute('data-f');
-    Array.prototype.forEach.call(bar.querySelectorAll('button'),function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});
-    Array.prototype.forEach.call(cards,function(c){c.hidden=!(f==='all'||c.getAttribute('data-stream')===f);});
-    if(window.gtag) gtag('event','career_filter',{event_label:f});
+    setStream(b.getAttribute('data-f'));
+    if(window.gtag) gtag('event','career_filter',{event_label:cur});
   });
+  var t; if(q) q.addEventListener('input',function(){apply();clearTimeout(t);t=setTimeout(function(){if(window.gtag&&q.value.trim()) gtag('event','career_search',{event_label:q.value.trim().slice(0,60)});},1200);});
+  var P=new URLSearchParams(location.search), s=P.get('stream'), qq=P.get('q');
+  if(qq&&q) q.value=qq.slice(0,80);
+  if(s&&bar.querySelector('[data-f="'+s.replace(/[^a-z]/g,'')+'"]')) setStream(s.replace(/[^a-z]/g,'')); else apply();
 })();
 </script>
 <script src="site-anim.js" defer></script>
