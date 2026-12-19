@@ -23,17 +23,26 @@ a{text-decoration:none;color:inherit}
 .brand img{width:36px;height:36px;border-radius:50%;object-fit:cover;border:2px solid var(--gold)}
 main{flex:1;display:flex;align-items:center;justify-content:center;padding:24px}
 .card{max-width:560px;text-align:center}
-.code{font-family:Georgia,serif;font-size:5rem;font-weight:700;color:var(--navy);line-height:1;margin-bottom:8px}
 h1{font-family:Georgia,serif;font-size:1.6rem;color:var(--navy);margin-bottom:12px}
 p{color:var(--mid);margin-bottom:28px;font-size:1rem}
 .hi{color:var(--teal);font-weight:700}
 .links{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px}
-.links a{background:var(--gray);border:1px solid #E2E9E8;border-radius:12px;padding:16px;font-weight:800;color:var(--navy);font-size:.9rem;transition:background .2s}
+.links a{background:var(--gray);border:1px solid #E2E9E8;border-radius:12px;padding:16px;font-weight:800;color:var(--navy);font-size:.9rem;transition:background .2s,transform .2s,box-shadow .2s}
 .links a:hover{background:#EDF2F2}
 .btn{display:inline-flex;align-items:center;gap:8px;background:var(--gold);color:var(--navy);border-radius:10px;padding:13px 24px;font-weight:800}
 .btn:hover{background:#b5832e}
+.lost{display:block;width:100%;max-width:340px;height:auto;margin:0 auto 10px}
+.lost .needle{transform-box:view-box;transform-origin:160px 74px;animation:seek 5s ease-in-out infinite}
+.lost .spark{transform-box:fill-box;transform-origin:center;animation:tw 2.6s ease-in-out infinite}.lost .s2{animation-delay:-1.3s}
+.lost .trail{animation:walk 14s linear infinite}
+@keyframes seek{0%{transform:rotate(-35deg)}22%{transform:rotate(50deg)}38%{transform:rotate(10deg)}55%{transform:rotate(120deg)}72%{transform:rotate(-20deg)}100%{transform:rotate(-35deg)}}
+@keyframes tw{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.3;transform:scale(.6)}}
+@keyframes walk{to{stroke-dashoffset:-220}}
+@media(prefers-reduced-motion:reduce){.lost *{animation:none!important}}
+.links a{display:flex;align-items:center;justify-content:center;gap:8px}
+.links a:hover{background:#EDF2F2;transform:translateY(-2px);box-shadow:0 8px 18px rgba(32,32,90,.08)}
 footer{padding:20px;text-align:center;color:var(--mid);font-size:.8rem}
-@media(max-width:480px){.links{grid-template-columns:1fr}.code{font-size:3.5rem}}
+@media(max-width:480px){.links{grid-template-columns:1fr}.lost{max-width:260px}}
 </style>
 <link rel="stylesheet" href="site-anim.css">
 <meta property="og:type" content="website">
@@ -50,7 +59,17 @@ footer{padding:20px;text-align:center;color:var(--mid);font-size:.8rem}
 <nav class="nav"><a class="brand" href="index.html"><img src="logo.png" alt="Lume Live logo" decoding="async"><span>LUME LIVE</span></a></nav>
 <main>
   <div class="card">
-    <div class="code">404</div>
+    <svg class="lost" viewBox="0 0 320 150" role="img" aria-label="404: a compass standing in for the zero, needle searching for the way" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="34" cy="34" r="28" fill="#E0A838" opacity=".16"/><circle cx="288" cy="116" r="28" fill="#4B4FC4" opacity=".12"/>
+      <path class="trail" d="M14 140 C 70 118, 110 148, 160 134 S 250 116, 306 138" fill="none" stroke="#4B4FC4" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 9" opacity=".55"/>
+      <path class="spark" d="M276 20 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z" fill="#E0A838"/><path class="spark s2" d="M46 98 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2z" fill="#4B4FC4"/>
+      <text x="74" y="112" text-anchor="middle" font-family="Georgia,serif" font-size="112" font-weight="700" fill="#20205A">4</text>
+      <text x="246" y="112" text-anchor="middle" font-family="Georgia,serif" font-size="112" font-weight="700" fill="#20205A">4</text>
+      <circle cx="160" cy="74" r="47" fill="#fff" stroke="#20205A" stroke-width="8"/>
+      <circle cx="160" cy="74" r="35" fill="none" stroke="#E0A838" stroke-width="2" stroke-dasharray="3 6"/>
+      <g fill="#20205A" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="900" text-anchor="middle"><text x="160" y="40">N</text><text x="160" y="115">S</text><text x="124" y="78">W</text><text x="196" y="78">E</text></g>
+      <g class="needle"><path d="M160 46 L168 74 L152 74 Z" fill="#E0A838"/><path d="M160 102 L168 74 L152 74 Z" fill="#20205A"/><circle cx="160" cy="74" r="4.5" fill="#fff" stroke="#20205A" stroke-width="2"/></g>
+    </svg>
     <h1>This page has wandered off — like an undecided stream choice.</h1>
     <p>The page you're looking for doesn't exist or has moved. <span class="hi">Koi baat nahi</span> — here's how to get back on track:</p>
     <div class="links">
