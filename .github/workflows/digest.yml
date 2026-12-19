@@ -1,0 +1,56 @@
+name: Weekly business digest
+
+# Every Monday morning: last week's sales, coupons, referrals and partner
+# numbers, with a few lines from Claude on what changed, sent to Telegram
+# and/or email. Read-only: it never writes to Firestore or touches money.
+# Setup and secrets: docs/business-digest.md.
+#
+# To try it by hand: Actions → "Weekly business digest" → Run workflow,
+# with dry_run ticked to print it in the log without sending it.
+
+on:
+  schedule:
+    # 02:43 UTC Monday = 08:13 IST Monday.
+    - cron: '43 2 * * 1'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Print the digest in the log only — send nothing'
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+jobs:
+  digest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      # firebase-admin to read the numbers, @anthropic-ai/sdk for the summary.
+      - run: npm ci --no-audit --no-fund
+
+      - name: Build and send the digest
+        env:
+          FIREBASE_PROJECT_ID: ${{ secrets.FIREBASE_PROJECT_ID }}
+          FIREBASE_CLIENT_EMAIL: ${{ secrets.FIREBASE_CLIENT_EMAIL }}
+          FIREBASE_PRIVATE_KEY: ${{ secrets.FIREBASE_PRIVATE_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          DIGEST_EMAIL_TO: ${{ secrets.DIGEST_EMAIL_TO }}
+          OWNER_WEBHOOK_URL: ${{ secrets.OWNER_WEBHOOK_URL }}
+          OWNER_WEBHOOK_TOKEN: ${{ secrets.OWNER_WEBHOOK_TOKEN }}
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
+        run: |
+          if [ "$DRY_RUN" = "true" ]; then
+            node tools/digest/digest.mjs --dry-run
+          else
+            node tools/digest/digest.mjs
+          fi

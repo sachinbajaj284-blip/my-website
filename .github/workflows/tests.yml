@@ -79,6 +79,11 @@ jobs:
       - name: Listening tool
         run: npm run listen:test
 
+      # Revenue counts gateway sales only, and nothing that names a
+      # person is ever sent to Claude for the weekly summary.
+      - name: Weekly business digest
+        run: npm run digest:test
+
       # Nothing reaches Meta before consent, nothing from the wellbeing
       # self-checks reaches it at all, and no mental-health page loads it.
       #   Fix placement with: npm run pixel:pages

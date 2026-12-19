@@ -20,7 +20,7 @@
     "career:check": "node tools/build-career-pages.mjs --check",
     "photos:fetch": "node tools/fetch-profession-photos.mjs",
     "og:images": "node tools/og-images.mjs",
-    "test": "npm run checkout:test && npm run account:test && npm run auth:test && npm run authcodes:test && npm run sendmail:test && npm run coupons:test && npm run admin:test && npm run referrals:test && npm run partners:test && npm run referrals:client:test && npm run refer:test && npm run dispatch:test && npm run entitlements:test && npm run webhook:test && npm run quiz:test && npm run josaa:test && npm run listen:test && npm run pixel:test && npm run redirects:test && npm run cls:test && npm run downloads:test",
+    "test": "npm run checkout:test && npm run account:test && npm run auth:test && npm run authcodes:test && npm run sendmail:test && npm run coupons:test && npm run admin:test && npm run referrals:test && npm run partners:test && npm run referrals:client:test && npm run refer:test && npm run dispatch:test && npm run entitlements:test && npm run webhook:test && npm run quiz:test && npm run josaa:test && npm run listen:test && npm run pixel:test && npm run redirects:test && npm run cls:test && npm run downloads:test && npm run digest:test",
     "checkout:test": "node tools/checkout.test.mjs",
     "account:test": "node tools/account.test.mjs",
     "auth:test": "node tools/auth.test.mjs",
@@ -47,7 +47,9 @@
     "coupons:issue": "node tools/issue-coupon.mjs",
     "referrals:payouts": "node tools/referral-payouts.mjs",
     "partners:test": "node tools/partners.test.mjs",
-    "partners": "node tools/partners.mjs"
+    "partners": "node tools/partners.mjs",
+    "digest": "node tools/digest/digest.mjs --dry-run",
+    "digest:test": "node tools/digest/digest.test.mjs"
   },
   "engines": {
     "node": ">=18"
@@ -59,6 +61,7 @@
     "uuid": "^11.1.1"
   },
   "devDependencies": {
+    "@anthropic-ai/sdk": "^1.23.0",
     "playwright": "1.63.0"
   }
 }
