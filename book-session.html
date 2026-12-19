@@ -334,7 +334,10 @@ input[type=text]:focus{outline:2px solid var(--teal);outline-offset:1px;border-c
     {key:'career',   name:'Career Counselling Session',  mins:45, priceLabel:'₹699', desc:'Stream, course and career direction — work out your right next step with a counsellor.', aud:'', pay:{sku:'career-session',amount:699,label:'Career Counselling Session'}},
     {key:'parent',   name:'Parent / Joint Session',      mins:45, priceLabel:'₹499 · first ₹249', desc:'Parent guidance or a joint parent-child conversation. First session ₹249 with FIRST50.', aud:'a parent enquiry', pay:{sku:'wellness-session',amount:499,label:'Parent / Joint Session'}}
   ];
-  var state={session:SESSIONS[0],name:'',forWhom:''}, started=false, nameEntered=false;
+  // Start on the session a guide page linked to (?session=…), so booking_view
+  // below is labelled with the session the visitor actually came for.
+  var initialSession=(function(){ var k=new URLSearchParams(location.search).get('session'); for(var i=0;i<SESSIONS.length;i++){ if(SESSIONS[i].key===k) return SESSIONS[i]; } return SESSIONS[0]; })();
+  var state={session:initialSession,name:'',forWhom:''}, started=false, nameEntered=false;
 
   // The shared coupon widget, mounted below. Kept at this scope so the
   // session picker can reset it when the chosen SKU changes.
@@ -515,6 +518,24 @@ input[type=text]:focus{outline:2px solid var(--teal);outline-offset:1px;border-c
     window.lumeCashfreePay(opts);
   });
   updatePay();
+
+  // Guide pages link here with ?session=career|counsel|parent so the visitor
+  // lands on the session the page offered (a career guide shouldn't open on the
+  // mental-health session), and ?src=<page type> so GA4 shows which guides sell.
+  // No markStarted(): arriving isn't starting. The coupon widget mounts later
+  // and reads state.session lazily, so FIRST50 still follows the chosen SKU.
+  (function applySessionParam(){
+    var params=new URLSearchParams(location.search);
+    var key=params.get('session'), src=params.get('src'), s=null;
+    SESSIONS.forEach(function(x){ if(x.key===key) s=x; });
+    if(s){
+      state.session=s;
+      Array.prototype.forEach.call(sessGrid.querySelectorAll('.sess'),function(c){ c.classList.toggle('sel',c.getAttribute('data-key')===s.key); });
+      applyAudience(s);
+      update();
+    }
+    if(src && window.gtag) gtag('event','booking_source_guide',{event_category:'booking',event_label:src+(s?':'+s.key:'')});
+  })();
 })();
 </script>
 <script src="site-anim.js" defer></script>
