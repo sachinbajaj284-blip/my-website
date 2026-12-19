@@ -190,6 +190,7 @@
 ".lcp-msg.ok{color:#0B8F62}",
 ".lcp-msg.hint{color:#7587a0;font-weight:600}",
 /* applied state */
+".lcp-applied[hidden],.lcp-panel[hidden],.lcp-toggle-hint[hidden]{display:none!important}",
 ".lcp-applied{display:flex;align-items:center;gap:10px;background:#ECFAF3;border:1.5px solid #A9E3C8;border-radius:13px;padding:11px 13px;animation:lcp-pop .26s ease;box-sizing:border-box}",
 "@keyframes lcp-pop{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:none}}",
 ".lcp-applied-tick{flex:0 0 auto;width:22px;height:22px;border-radius:50%;background:#0B8F62;color:#fff;display:flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:900}",
