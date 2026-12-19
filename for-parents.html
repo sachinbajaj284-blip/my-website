@@ -126,6 +126,16 @@ h2{font-family:Georgia,serif;font-size:clamp(1.8rem,3.4vw,2.8rem);line-height:1.
 .ec-title{font-family:Georgia,serif;font-size:clamp(1.65rem,3.4vw,2.35rem);line-height:1.12;font-weight:850;letter-spacing:0;margin-bottom:12px;color:#fff;}
 .ec-title em{color:#F6C85A;font-style:italic;}
 .ec-sub{font-size:.94rem;line-height:1.75;color:rgba(255,255,255,.76);margin-bottom:22px;}
+.step-ic{position:absolute;top:14px;right:14px;width:30px;height:30px;color:var(--c);opacity:.55}
+.pg-book{display:block;width:120px;height:auto;margin:0 0 18px;filter:drop-shadow(0 14px 24px rgba(0,0,0,.3));animation:pgFloat 6s ease-in-out infinite}
+@keyframes pgFloat{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-8px) rotate(-1deg)}}
+.cta-family{display:block;width:100%;max-width:260px;height:auto;margin:0 auto 14px}
+.cta-family .cf-sun{transform-box:fill-box;transform-origin:center;animation:cfSpin 24s linear infinite}
+.cta-family .cf-path{animation:cfWalk 3s linear infinite}
+@keyframes cfSpin{to{transform:rotate(360deg)}}
+@keyframes cfWalk{to{stroke-dashoffset:-40}}
+@media(max-width:700px){.pg-book{width:96px}}
+@media(prefers-reduced-motion:reduce){.pg-book,.cta-family *{animation:none!important}}
 .ec-paths{display:block;width:100%;height:auto;margin:4px 0 22px;}.ec-paths .ec-right{stroke-dasharray:420;stroke-dashoffset:420;animation:ecDraw 2.2s ease-out .4s forwards;}@keyframes ecDraw{to{stroke-dashoffset:0}}@media(prefers-reduced-motion:reduce){.ec-paths .ec-right{animation:none;stroke-dashoffset:0}}
 .ec-note{border-top:1px solid rgba(255,255,255,.12);padding-top:18px;font-size:.82rem;line-height:1.65;color:rgba(255,255,255,.66);}
 .ec-panel{background:#fff;border:1px solid rgba(75,79,196,.12);border-radius:20px;padding:26px;box-shadow:none;}
@@ -344,10 +354,10 @@ h2{font-family:Georgia,serif;font-size:clamp(1.8rem,3.4vw,2.8rem);line-height:1.
         </div>
       </div>
       <div class="timeline">
-        <div class="step"><b>1</b><h3>Share the concern</h3><p>Tell us what is confusing or tense right now.</p></div>
-        <div class="step"><b>2</b><h3>Book the session</h3><p>Pick WhatsApp, video, or call-based support.</p></div>
-        <div class="step"><b>3</b><h3>Discuss calmly</h3><p>We structure the conversation and reduce pressure.</p></div>
-        <div class="step"><b>4</b><h3>Leave with direction</h3><p>Get a practical next-step plan for the family.</p></div>
+        <div class="step"><svg class="step-ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3h-7l-5 4v-4.3A3 3 0 0 1 5 13z"/><path d="M9 9h8M9 12h5"/></svg><b>1</b><h3>Share the concern</h3><p>Tell us what is confusing or tense right now.</p></div>
+        <div class="step"><svg class="step-ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18M9 15l2 2 4-4"/></svg><b>2</b><h3>Book the session</h3><p>Pick WhatsApp, video, or call-based support.</p></div>
+        <div class="step"><svg class="step-ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="3"/><circle cx="17" cy="9" r="2.4"/><path d="M2.5 20c0-3.2 2.4-5.5 5.5-5.5s5.5 2.3 5.5 5.5M14 20c0-2.6 1.4-4.4 3.4-4.4S21 17.4 21 20"/></svg><b>3</b><h3>Discuss calmly</h3><p>We structure the conversation and reduce pressure.</p></div>
+        <div class="step"><svg class="step-ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M12 5h7l2 2.5-2 2.5h-7z"/><path d="M12 12H5l-2 2.5L5 17h7"/></svg><b>4</b><h3>Leave with direction</h3><p>Get a practical next-step plan for the family.</p></div>
       </div>
     </div>
   </section>
@@ -421,7 +431,16 @@ h2{font-family:Georgia,serif;font-size:clamp(1.8rem,3.4vw,2.8rem);line-height:1.
   </section>
   <section id="parents-handbook" class="section parent-guide-pdf" aria-labelledby="pgTitle">
     <div class="pg-shell">
-      <div>
+      <div class="pg-copycol">
+        <svg class="pg-book" viewBox="0 0 150 170" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+          <rect x="30" y="14" width="104" height="142" rx="8" fill="#fff" opacity=".18" transform="rotate(7 82 85)"/>
+          <rect x="18" y="10" width="104" height="142" rx="8" fill="#fff"/><rect x="18" y="10" width="12" height="142" rx="4" fill="#E0A838"/>
+          <text x="76" y="40" text-anchor="middle" font-family="Georgia,serif" font-size="30" font-weight="700" fill="#20205A">5</text>
+          <text x="76" y="56" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="800" fill="#20205A" letter-spacing=".6">MISTAKES</text>
+          <text x="76" y="67" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="7" font-weight="700" fill="#6B7194">TO AVOID AFTER 10TH</text>
+          <g stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" fill="none"><path d="M44 84l3 3 6-6M44 102l3 3 6-6M44 120l3 3 6-6" stroke="#1B8A5A"/><path d="M60 84h44M60 102h38M60 120h42" stroke="#D5D9EC"/></g>
+          <circle cx="124" cy="22" r="17" fill="#E0A838"/><text x="124" y="26.5" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="900" fill="#20205A">PDF</text>
+        </svg>
         <span class="pg-kicker">₹199 parent PDF</span>
         <h2 class="pg-title" id="pgTitle">The Parents' Guide to Stream Selection: <em>5 Mistakes to Avoid After 10th</em></h2>
         <p class="pg-copy">Most families make at least two stream-selection mistakes and realise it only after Class 11 pressure begins. This guide gives parents a calm checklist before choosing Science, Commerce, Humanities, or applied pathways.</p>
@@ -457,6 +476,15 @@ h2{font-family:Georgia,serif;font-size:clamp(1.8rem,3.4vw,2.8rem);line-height:1.
   <section class="section">
     <div class="inner">
       <div class="cta">
+        <svg class="cta-family" viewBox="0 0 260 120" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+          <path d="M10 112h240" stroke="rgba(255,255,255,.25)" stroke-width="2" stroke-linecap="round"/>
+          <path class="cf-path" d="M40 112 C 90 100, 120 112, 150 100 S 210 78, 236 60" fill="none" stroke="#F6C85A" stroke-width="2.5" stroke-dasharray="3 7" stroke-linecap="round"/>
+          <g class="cf-sun"><circle cx="214" cy="30" r="14" fill="#F6C85A"/><g stroke="#F6C85A" stroke-width="2.5" stroke-linecap="round"><path d="M214 8v-4M214 56v-4M192 30h-4M240 30h-4M198.5 14.5l-3-3M232.5 48.5l-3-3M198.5 45.5l-3 3M232.5 11.5l-3 3"/></g></g>
+          <circle cx="96" cy="34" r="12" fill="#fff"/><path d="M80 112V68a16 16 0 0 1 32 0v44" fill="#fff"/><path d="M86 112V92M106 112V92" stroke="#20205A" stroke-width="2" opacity=".25"/>
+          <circle cx="140" cy="62" r="9" fill="#F6C85A"/><path d="M128 112V86a12 12 0 0 1 24 0v26" fill="#F6C85A"/>
+          <path d="M110 80 Q 120 90 130 88" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+          <path d="M60 52l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#fff" opacity=".7"/>
+        </svg>
         <h2>Every parent wants the <em>best</em> for their child</h2>
         <p>Book a parent guidance session or a joint parent-child session. Get clarity, reduce conflict, and move forward with confidence.</p>
         <div class="cta-actions">
