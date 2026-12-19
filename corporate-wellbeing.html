@@ -199,7 +199,7 @@ h2{font-family:Georgia,serif;font-size:clamp(1.8rem,3.4vw,2.8rem);line-height:1.
         <h2>Stressed, stuck employees quietly cost you the most</h2>
         <p class="sub">Burnout, anxiety and career confusion show up long before someone resigns — as lost focus, sick days, disengagement and attrition. A little structured support, offered early, protects both your people and your business.</p>
       </div>
-      <div class="stats" style="--navy:#20205A;grid-template-columns:repeat(4,1fr)">
+      <div class="stats" style="--navy:#20205A">
         <div class="stat" style="background:#F7FAF9;border-color:#E2E9E8"><b style="color:var(--teal)">1 in 2</b><span style="color:var(--mid)">Indian employees report work stress</span></div>
         <div class="stat" style="background:#F7FAF9;border-color:#E2E9E8"><b style="color:var(--teal)">Early</b><span style="color:var(--mid)">Support beats late intervention</span></div>
         <div class="stat" style="background:#F7FAF9;border-color:#E2E9E8"><b style="color:var(--teal)">Confidential</b><span style="color:var(--mid)">Employees open up when it's private</span></div>
@@ -307,10 +307,10 @@ h2{font-family:Georgia,serif;font-size:clamp(1.8rem,3.4vw,2.8rem);line-height:1.
           </div>
         </div>
         <form class="form" onsubmit="sendCorporateRequest(event)">
-          <input id="companyName" type="text" placeholder="Company / organisation name *" required>
-          <input id="contactName" type="text" placeholder="Your name *" required>
-          <input id="phone" type="tel" placeholder="WhatsApp / phone *" required>
-          <input id="email" type="email" placeholder="Work email">
+          <input id="companyName" type="text" placeholder="Company / organisation name *" required aria-label="Company / organisation name">
+          <input id="contactName" type="text" placeholder="Your name *" required aria-label="Your name">
+          <input id="phone" type="tel" placeholder="WhatsApp / phone *" required aria-label="WhatsApp / phone">
+          <input id="email" type="email" placeholder="Work email" aria-label="Work email">
           <select id="teamSize" aria-label="Team size">
             <option value="">Team size (optional)</option>
             <option>1–20</option>
@@ -318,7 +318,7 @@ h2{font-family:Georgia,serif;font-size:clamp(1.8rem,3.4vw,2.8rem);line-height:1.
             <option>51–200</option>
             <option>200+</option>
           </select>
-          <textarea id="notes" placeholder="What are you looking for? (e.g. 1:1 counselling, a burnout webinar, manager training)"></textarea>
+          <textarea id="notes" placeholder="What are you looking for? (e.g. 1:1 counselling, a burnout webinar, manager training)" aria-label="What are you looking for?"></textarea>
           <button class="btn" type="submit">Send Proposal Request</button>
           <p class="note">By sending, you agree to be contacted about your enquiry. See our <a href="privacy-policy.html" style="color:var(--teal)">Privacy Policy</a>.</p>
         </form>

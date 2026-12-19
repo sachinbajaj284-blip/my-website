@@ -7,3 +7,6 @@ h2.sa-line::after{content:'';position:absolute;left:0;right:0;margin:0 auto;bott
 h2.sa-line.sa-in::after{transform:scaleX(1);}
 h2.sa-line.sa-line-left::after{margin:0;right:auto;transform-origin:left;}
 @media(prefers-reduced-motion:reduce){.sa-reveal{opacity:1;transform:none;transition:none;}.sa-progress{display:none;}}
+/* Printing or saving as PDF never scrolls, so anything below the fold would
+   still be waiting to fade in and come out blank on paper. */
+@media print{.sa-reveal{opacity:1!important;transform:none!important;transition:none!important;}h2.sa-line::after,.sa-progress{display:none!important;}}

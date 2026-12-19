@@ -1147,7 +1147,7 @@ footer::before{content:'';position:absolute;top:-50px;left:50%;transform:transla
 
 /* ── SCROLL ANIMATIONS ── */
 .anim{opacity:1;transform:none;transition:opacity .75s cubic-bezier(.25,.46,.45,.94),transform .75s cubic-bezier(.25,.46,.45,.94);}
-body.js-ready .anim{opacity:0;transform:translateY(32px);}
+body.js-ready .anim{opacity:0;transform:translateY(32px);}@media print{.js-ready .anim{opacity:1!important;transform:none!important;}}
 body.js-ready .anim.left{transform:translateX(-32px);}
 body.js-ready .anim.right{transform:translateX(32px);}
 body.js-ready .anim.scale{transform:scale(.9);}
@@ -1558,7 +1558,7 @@ section::after{content:'';position:absolute;bottom:0;left:50%;transform:translat
       <li><a href="#" id="navAccountLink" class="nav-auth-link" onclick="openAuth('signin');return false;">Sign In / Sign Up</a></li>
       <li><a href="index.html#questionnaire" class="nav-cta" style="background:linear-gradient(135deg,#E0A838,#e8b84e);color:#20205A;font-weight:800;padding:8px 18px;border-radius:20px;box-shadow:0 4px 12px rgba(224,168,56,.3);transition:all .3s;">Need Help?</a></li>
     </ul>
-    <button class="hamburger" id="ham" onclick="toggleMenu()" aria-label="Menu">
+    <button class="hamburger" id="ham" onclick="toggleMenu()" aria-label="Menu" aria-expanded="false" aria-controls="mobMenu">
       <span></span><span></span><span></span>
     </button>
   </div>
@@ -1576,7 +1576,7 @@ section::after{content:'';position:absolute;bottom:0;left:50%;transform:translat
   <a href="dashboard.html" class="auth-signed-in" onclick="closeMob()" hidden>📊 My Dashboard</a>
   <a href="#" class="highlight auth-signed-in" id="mobileAccountLink" onclick="closeMob();openAuth('signin');return false;" hidden>My Account</a>
   <a href="index.html#questionnaire" onclick="closeMob()" style="background:linear-gradient(135deg,#E0A838,#e8b84e);color:#20205A;font-weight:800;padding:12px 20px;border-radius:12px;margin:8px 0;display:block;text-align:center;box-shadow:0 4px 12px rgba(224,168,56,.3);text-decoration:none;">Need Help? Send Enquiry</a>
-  <a href="https://wa.me/917015671280" target="_blank" style="color:#25D366;font-weight:700;">💬 WhatsApp Us Now</a>
+  <a href="https://wa.me/917015671280" target="_blank" style="color:#25D366;font-weight:700;" rel="noopener">💬 WhatsApp Us Now</a>
 </div>
 
 <section class="assessment-landing" id="assessment-start">
@@ -4483,8 +4483,8 @@ if(new URLSearchParams(window.location.search).has("sample-report")){window.saSh
         <div style="font-size:3rem;margin-bottom:10px;animation:float 2s ease-in-out infinite;">🚀</div>
         <p style="font-size:.87rem;color:var(--mid);line-height:1.72;margin-bottom:18px;">We are preparing this service now. Leave your name and WhatsApp number if you would like an availability update.</p>
       </div>
-      <input class="q-inp" type="text" id="csName" placeholder="Your Name *" style="background:var(--gray);border-color:var(--grayM);color:var(--dark);">
-      <input class="q-inp" type="tel" id="csPhone" placeholder="WhatsApp Number *" style="background:var(--gray);border-color:var(--grayM);color:var(--dark);">
+      <input class="q-inp" type="text" id="csName" placeholder="Your Name *" style="background:var(--gray);border-color:var(--grayM);color:var(--dark);" aria-label="Your Name">
+      <input class="q-inp" type="tel" id="csPhone" placeholder="WhatsApp Number *" style="background:var(--gray);border-color:var(--grayM);color:var(--dark);" aria-label="WhatsApp Number">
       <button class="m-confirm" onclick="submitNotify()" style="margin-top:10px;">Notify Me When Available</button>
     </div>
   </div>
@@ -4628,7 +4628,7 @@ if(new URLSearchParams(window.location.search).has("sample-report")){window.saSh
         </div>
         <!-- CTA -->
         <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:28px;padding-top:24px;border-top:1px solid var(--grayM);">
-          <a href="https://wa.me/917015671280?text=Hello%20Lume%20Live!%20I%20would%20like%20to%20know%20more%20about%20Lume%20Live%20counselling." target="_blank" class="wa-btn" style="font-size:.85rem;padding:12px 22px;">
+          <a href="https://wa.me/917015671280?text=Hello%20Lume%20Live!%20I%20would%20like%20to%20know%20more%20about%20Lume%20Live%20counselling." target="_blank" class="wa-btn" style="font-size:.85rem;padding:12px 22px;" rel="noopener">
             <svg viewBox="0 0 24 24" width="17" height="17" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.556 4.121 1.528 5.856L.057 23.215a.75.75 0 00.922.921l5.344-1.47A11.943 11.943 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.89 0-3.663-.523-5.183-1.432l-.37-.219-3.171.871.884-3.175-.237-.386A9.96 9.96 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
             Chat on WhatsApp
           </a>
@@ -4747,14 +4747,8 @@ setInterval(updateOfferCountdown,1000);
 window.addEventListener('resize',updateOfferCountdown);
 
 // ── MENU ──
-function toggleMenu(){
-  document.getElementById('ham').classList.toggle('open');
-  document.getElementById('mobMenu').classList.toggle('open');
-}
-function closeMob(){
-  document.getElementById('ham').classList.remove('open');
-  document.getElementById('mobMenu').classList.remove('open');
-}
+function toggleMenu(){var h=document.getElementById("ham"),m=document.getElementById("mobMenu"),o=m.classList.toggle("open");h.classList.toggle("open",o);h.setAttribute("aria-expanded",o?"true":"false")}
+function closeMob(){var h=document.getElementById("ham");h.classList.remove("open"),h.setAttribute("aria-expanded","false"),document.getElementById("mobMenu").classList.remove("open")}document.addEventListener("keydown",function(e){var m=document.getElementById("mobMenu");if(e.key==="Escape"&&m&&m.classList.contains("open")){closeMob();document.getElementById("ham").focus()}});
 
 // Account access UI; Firebase actions are provided by the module at the bottom of the page.
 let authView='signin';
