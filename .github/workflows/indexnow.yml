@@ -1,0 +1,40 @@
+# After pages change on main, ask IndexNow engines (Bing and others) to
+# recrawl them. ChatGPT search and Microsoft Copilot answer from Bing's index,
+# so this gets new and updated guides in front of them within minutes.
+# It only reports: a failed submission never blocks anything.
+name: indexnow
+
+on:
+  push:
+    branches: [main]
+    paths: ["*.html", "sitemap.xml"]
+  workflow_dispatch:
+    inputs:
+      all:
+        description: "Submit every URL in sitemap.xml"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      # Give Vercel time to finish deploying so engines fetch the new version.
+      - run: sleep 120
+      - name: Submit changed pages
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.all }}" = "true" ]; then
+            node tools/indexnow.mjs --all || true
+          else
+            files=$(git diff --name-only --diff-filter=AM HEAD~1 HEAD -- '*.html' | grep -v / || true)
+            node tools/indexnow.mjs $files || true
+          fi
