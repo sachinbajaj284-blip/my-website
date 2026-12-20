@@ -11,6 +11,10 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { page, faqNode, crumbNode, toolNode, esc, CRISIS, ROOT, SITE } from './mh-pages.mjs';
+
+/* A generic city skyline drawn above each city's "what the pressure looks like
+   here" section. Decorative only; the same drawing serves every city. */
+const SKYLINE = `<svg class="skyline" viewBox="0 0 640 120" aria-hidden="true" preserveAspectRatio="xMidYMax meet" xmlns="http://www.w3.org/2000/svg"><circle cx="520" cy="34" r="20" fill="#F6C85A" opacity=".85"/><g fill="#C9CDF0"><rect x="10" y="62" width="44" height="58" rx="3"/><rect x="60" y="40" width="34" height="80" rx="3"/><rect x="100" y="70" width="52" height="50" rx="3"/><rect x="230" y="50" width="40" height="70" rx="3"/><rect x="410" y="58" width="46" height="62" rx="3"/><rect x="560" y="66" width="70" height="54" rx="3"/></g><g fill="#8E94DE"><rect x="150" y="30" width="38" height="90" rx="3"/><rect x="190" y="74" width="40" height="46" rx="3"/><rect x="330" y="20" width="30" height="100" rx="3"/><path d="M345 6l9 14h-18z"/><rect x="362" y="64" width="46" height="56" rx="3"/><rect x="458" y="44" width="40" height="76" rx="3"/><rect x="500" y="80" width="58" height="40" rx="3"/></g><path d="M272 120V84a22 22 0 0 1 44 0v36z" fill="#4B4FC4"/><path d="M294 52v10" stroke="#4B4FC4" stroke-width="4" stroke-linecap="round"/><g fill="#fff" opacity=".8"><rect x="158" y="40" width="6" height="8" rx="1"/><rect x="172" y="40" width="6" height="8" rx="1"/><rect x="158" y="58" width="6" height="8" rx="1"/><rect x="172" y="76" width="6" height="8" rx="1"/><rect x="338" y="34" width="6" height="8" rx="1"/><rect x="338" y="54" width="6" height="8" rx="1"/><rect x="466" y="56" width="6" height="8" rx="1"/><rect x="482" y="74" width="6" height="8" rx="1"/></g><path d="M0 119h640" stroke="#4B4FC4" stroke-width="2" opacity=".35"/></svg>`;
 import { SCREENERS } from './mh-screeners.mjs';
 import { CITIES } from './mh-cities.mjs';
 import { CONDITIONS } from './mh-conditions.mjs';
@@ -102,7 +106,9 @@ function buildCity(c) {
     .join(' &middot;\n      ');
 
   const body = `<h2>Talking to someone qualified in ${c.city} &mdash; without the awkwardness</h2>
+    <div class="pressure">${SKYLINE}
     ${c.pressure}
+    </div>
 
     <div class="cta-box" id="checks">
       <h3>Not sure it’s worth a session?</h3>
@@ -129,7 +135,7 @@ ${c.why.split('\n').map(l => '    ' + l.trim()).join('\n')}
 
     <h2>Confidential means confidential</h2>
     <p>Price isn’t what stops most people in ${c.city} from booking. It’s the worry that someone will find out. So, plainly:</p>
-    <ul>
+    <ul class="promises">
       <li><strong>Nothing goes to your parents, school, college or employer.</strong> No report, no summary, not even confirmation that you turned up.</li>
       <li><strong>A first name is enough to book.</strong> You don’t owe us your full name, and you don’t have to explain yourself in advance.</li>
       <li><strong>The self-checks store nothing.</strong> Your answers sit in your browser and vanish when you close the tab.</li>
@@ -147,7 +153,7 @@ ${c.why.split('\n').map(l => '    ' + l.trim()).join('\n')}
     </div>
 
     <h2>What this is, and what it isn’t</h2>
-    <p>It’s counselling support, not treatment: confidential conversations about what you’re carrying and what might help. We don’t diagnose conditions and we don’t prescribe medication, and this isn’t an emergency service. If what you describe needs a psychiatrist, your counsellor will tell you so in the first session and help you find one. You won’t be sold a package instead.</p>
+    <p class="scope">It’s counselling support, not treatment: confidential conversations about what you’re carrying and what might help. We don’t diagnose conditions and we don’t prescribe medication, and this isn’t an emergency service. If what you describe needs a psychiatrist, your counsellor will tell you so in the first session and help you find one. You won’t be sold a package instead.</p>
 
     <h2 id="book">What a session costs in ${c.city}</h2>
     <p><strong>&#8377;499 for 45 minutes</strong>, and your <strong>first one is &#8377;249</strong> with the code <strong>FIRST50</strong>. Private counselling in India usually runs &#8377;1,500 to &#8377;3,000 a session. You’re not signing up for a course of treatment here. You’re booking one conversation, and you can stop after it.</p>
@@ -394,7 +400,7 @@ ${l.steps.map(([n, b, p]) => `      <div class="concern"><div class="ic">${n}</d
 
     <h2>Confidential means confidential</h2>
     <p>Price isn&rsquo;t what stops most people booking. It&rsquo;s the worry that someone will find out. So, plainly:</p>
-    <ul>
+    <ul class="promises">
       <li><strong>Nothing goes to your parents, school, college or employer.</strong> No report, no summary, not even confirmation that you turned up.</li>
       <li><strong>A first name is enough to book.</strong> You don&rsquo;t owe us your full name, and you don&rsquo;t have to explain yourself in advance.</li>
       <li><strong>The self-checks store nothing.</strong> Your answers sit in your browser and vanish when you close the tab.</li>
@@ -411,7 +417,7 @@ ${l.steps.map(([n, b, p]) => `      <div class="concern"><div class="ic">${n}</d
     </div>
 
     <h2>What this is, and what it isn&rsquo;t</h2>
-    <p>It&rsquo;s counselling support, not treatment: confidential conversations about what you&rsquo;re carrying and what might help. We don&rsquo;t diagnose conditions and we don&rsquo;t prescribe medication, and this isn&rsquo;t an emergency service. If what you describe needs a psychiatrist, your counsellor will tell you so in the first session and help you find one. You won&rsquo;t be sold a package instead.</p>
+    <p class="scope">It&rsquo;s counselling support, not treatment: confidential conversations about what you&rsquo;re carrying and what might help. We don&rsquo;t diagnose conditions and we don&rsquo;t prescribe medication, and this isn&rsquo;t an emergency service. If what you describe needs a psychiatrist, your counsellor will tell you so in the first session and help you find one. You won&rsquo;t be sold a package instead.</p>
 
     <h2 id="book">What a session costs</h2>
     <p><strong>&#8377;499 for 45 minutes</strong>, and your <strong>first one is &#8377;249</strong> with the code <strong>FIRST50</strong>. Private counselling in India usually runs &#8377;1,500 to &#8377;3,000 a session. You&rsquo;re not signing up for a course of treatment &mdash; you&rsquo;re booking one conversation, and you can stop after it.</p>
@@ -563,7 +569,11 @@ function buildCityLanding(c, f) {
 ${src.helps.map(([ic, b, p]) => `      <div class="concern"><div class="ic">${ic}</div><b>${b}</b><p>${p}</p></div>`).join('\n')}
     </div>
 
+    <div class="pressure">${SKYLINE}
+
     ${c.pressure}
+
+    </div>
 
     <h2>How it works</h2>
     <div class="concerns steps">
@@ -576,7 +586,7 @@ ${c.why.split('\n').map(x => '    ' + x.trim()).join('\n')}
     </div>
 
     <h2>Confidential means confidential</h2>
-    <ul>
+    <ul class="promises">
       <li><strong>Nothing goes to your parents, school, college or employer.</strong> No report, no summary, not even confirmation that you turned up.</li>
       <li><strong>A first name is enough to book.</strong> You don&rsquo;t owe us your full name, and you don&rsquo;t have to explain yourself in advance.</li>
       <li><strong>The self-checks store nothing.</strong> Your answers sit in your browser and vanish when you close the tab.</li>
@@ -593,7 +603,7 @@ ${c.why.split('\n').map(x => '    ' + x.trim()).join('\n')}
     </div>
 
     <h2>What this is, and what it isn&rsquo;t</h2>
-    <p>It&rsquo;s counselling support, not treatment: confidential conversations about what you&rsquo;re carrying and what might help. We don&rsquo;t diagnose conditions and we don&rsquo;t prescribe medication, and this isn&rsquo;t an emergency service. If what you describe needs a psychiatrist, your counsellor will tell you so in the first session and help you find one. You won&rsquo;t be sold a package instead.</p>
+    <p class="scope">It&rsquo;s counselling support, not treatment: confidential conversations about what you&rsquo;re carrying and what might help. We don&rsquo;t diagnose conditions and we don&rsquo;t prescribe medication, and this isn&rsquo;t an emergency service. If what you describe needs a psychiatrist, your counsellor will tell you so in the first session and help you find one. You won&rsquo;t be sold a package instead.</p>
 
     <h2 id="book">What a session costs in ${c.city}</h2>
     <p><strong>&#8377;499 for 45 minutes</strong>, and your <strong>first one is &#8377;249</strong> with the code <strong>FIRST50</strong>. Private counselling in India usually runs &#8377;1,500 to &#8377;3,000 a session. You&rsquo;re not signing up for a course of treatment &mdash; you&rsquo;re booking one conversation, and you can stop after it.</p>

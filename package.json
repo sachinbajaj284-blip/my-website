@@ -43,6 +43,8 @@
     "lead:test": "node tools/lead.test.mjs",
     "guides:engage": "node tools/guide-engage.mjs",
     "guides:check": "node tools/guide-engage.mjs --check",
+    "library:thumbs": "node tools/build-library-thumbs.mjs",
+    "library:check": "node tools/build-library-thumbs.mjs --check",
     "cls:test": "node tools/cls-guard.test.mjs",
     "pixel:pages": "node tools/pixel-pages.mjs",
     "coupons:list": "node tools/seed-coupons.mjs --dry-run",
