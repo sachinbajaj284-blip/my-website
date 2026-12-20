@@ -19,6 +19,7 @@ import { SCREENERS } from './mh-screeners.mjs';
 import { CITIES } from './mh-cities.mjs';
 import { CONDITIONS } from './mh-conditions.mjs';
 import { LANDINGS } from './mh-landings.mjs';
+import { addGuideGraphics, HAND_GUIDES } from './mh-guide-graphics.mjs';
 
 const HUB = 'mental-health-counselling.html';
 
@@ -677,9 +678,11 @@ ${siblings}
 const out = [
   ...SCREENERS.map(s => [s.slug, buildScreener(s)]),
   ...CITIES.map(c => [c.slug, buildCity(c)]),
-  ...CONDITIONS.map(c => [c.slug, buildCondition(c)]),
+  ...CONDITIONS.map(c => [c.slug, addGuideGraphics(buildCondition(c), c.slug)]),
   ...LANDINGS.map(l => [l.slug, buildLanding(l)]),
   ...CITIES.flatMap(c => FLAVORS.map(f => [`${f.stem}-${cityKey(c)}.html`, buildCityLanding(c, f)])),
+  // Hand-authored guides: only the shared graphics are applied to them.
+  ...HAND_GUIDES.map(slug => [slug, addGuideGraphics(fs.readFileSync(path.join(ROOT, slug), 'utf8'), slug)]),
 ];
 
 let stale = 0, wrote = 0;
