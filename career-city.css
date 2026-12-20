@@ -30,3 +30,48 @@ body.city-vibe .citylist a{border:1px solid #DADCF4;background:#EEF0FF;color:#3A
 body.city-vibe .citylist a:hover{background:linear-gradient(135deg,var(--v-navy2),var(--v-ind));color:#fff;border-color:transparent}
 @media(max-width:560px){body.city-vibe .hero{padding:38px 20px 34px}}
 @media(prefers-reduced-motion:reduce){body.city-vibe .hero::before{animation:none}body.city-vibe .btn{transition:none}}
+
+/* ---- Visual pass (all career landing pages, with or without .city-vibe):
+   session strip, DMIT comparison, checklist bullets, FAQ cards, credential
+   icons, booking-box illustration. ---- */
+.cc-flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:24px 0 8px;counter-reset:none}
+.cc-step{position:relative;background:#fff;border:1px solid #E3E5F5;border-radius:18px;padding:20px 18px 18px;box-shadow:0 6px 18px rgba(32,32,90,.06)}
+.cc-step:not(:last-child)::after{content:"";position:absolute;right:-13px;top:38px;width:12px;height:12px;border-top:2.5px solid #C9CDF0;border-right:2.5px solid #C9CDF0;transform:rotate(45deg);z-index:1}
+.cc-ic{display:flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,#EEF0FF,#FFF4DD);margin-bottom:12px}
+.cc-ic svg{width:24px;height:24px;fill:none;stroke:#4B4FC4;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.cc-step b{display:flex;align-items:center;gap:8px;color:#20205A;font-size:.98rem;margin-bottom:6px}
+.cc-step b i{font-style:normal;display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:#E0A838;color:#fff;font-size:.74rem;font-weight:800;flex:none}
+.cc-step>span:last-child{display:block;font-size:.86rem;line-height:1.55;color:#4A6060}
+.cc-vs{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:20px 0 10px}
+.cc-vs-col{position:relative;border-radius:18px;padding:20px 20px 16px 92px;min-height:120px}
+.cc-vs-no{background:#FFF6F7;border:1px solid #F3D3DA}
+.cc-vs-yes{background:#F4F5FF;border:1px solid #DADCF5}
+.cc-vs-art{position:absolute;left:16px;top:18px;width:60px;height:60px}
+.cc-vs-col h3{margin:0 0 8px;font-size:1rem;color:#20205A}
+.cc-vs-col ul{list-style:none;margin:0;padding:0}
+.cc-vs-col li{position:relative;padding-left:20px;margin-bottom:6px;font-size:.88rem;line-height:1.5;color:#3A4A4A}
+.cc-vs-col li::before{position:absolute;left:0;top:0;font-weight:800}
+.cc-vs-no li::before{content:"✕";color:#B9475E}
+.cc-vs-yes li::before{content:"✓";color:#1F9D61}
+article>ul{list-style:none;padding-left:0}
+article>ul>li{position:relative;padding-left:34px;margin-bottom:12px}
+article>ul>li::before{content:"";position:absolute;left:0;top:2px;width:22px;height:22px;border-radius:50%;background:#EEF0FF url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234B4FC4' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") no-repeat center/13px 13px}
+article .faq-item{position:relative;background:#fff;border:1px solid #E3E5F5;border-radius:16px;padding:16px 18px 16px 62px;margin:12px 0;box-shadow:0 2px 10px rgba(32,32,90,.04);transition:border-color .2s,box-shadow .2s}
+article .faq-item:hover{border-color:#C9CDF0;box-shadow:0 8px 22px rgba(32,32,90,.08)}
+article .faq-item::before{content:"Q";position:absolute;left:16px;top:15px;width:32px;height:32px;border-radius:10px;background:linear-gradient(135deg,#EEF0FF,#FFF4DD);color:#4B4FC4;font-weight:900;display:flex;align-items:center;justify-content:center}
+.cred .ic{display:flex;align-items:center;justify-content:center;width:54px;height:54px;margin:0 auto 10px;border-radius:50%;background:linear-gradient(135deg,#EEF0FF,#FFF4DD);box-shadow:inset 0 0 0 2px #fff,0 4px 12px rgba(75,79,196,.15)}
+.cta-box{position:relative}
+@media (min-width:760px){
+  .cta-box{padding-right:170px!important}
+  .cta-box::after{content:"";position:absolute;right:28px;top:50%;width:120px;height:110px;transform:translateY(-50%);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 110'%3E%3Crect x='8' y='14' width='84' height='62' rx='9' fill='%23fff' stroke='%234B4FC4' stroke-width='3'/%3E%3Crect x='16' y='22' width='68' height='46' rx='5' fill='%23EEF0FF'/%3E%3Ccircle cx='50' cy='40' r='9' fill='%23C9CDF0'/%3E%3Cpath d='M36 62c3-7 8-10 14-10s11 3 14 10' fill='%23C9CDF0'/%3E%3Cpath d='M40 86h20M50 76v10' stroke='%234B4FC4' stroke-width='3' stroke-linecap='round'/%3E%3Ccircle cx='92' cy='70' r='20' fill='%23E0A838'/%3E%3Cpath d='M92 60v10l7 5' fill='none' stroke='%23fff' stroke-width='3.2' stroke-linecap='round'/%3E%3Cpath d='M78 18l6-8M86 22l9-4' stroke='%23E0A838' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat center/contain;pointer-events:none}
+}
+@media (max-width:700px){
+  .cc-flow{grid-template-columns:1fr}
+  .cc-step{display:grid;grid-template-columns:46px 1fr;column-gap:14px;padding:16px}
+  .cc-step .cc-ic{grid-row:span 2;margin:0}
+  .cc-step:not(:last-child)::after{right:auto;left:37px;top:auto;bottom:-10px;transform:rotate(135deg)}
+  .cc-vs{grid-template-columns:1fr}
+  article .faq-item{padding-left:54px}
+  article .faq-item::before{left:12px}
+}
+@media (prefers-reduced-motion:reduce){article .faq-item{transition:none}}
