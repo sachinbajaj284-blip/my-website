@@ -114,6 +114,8 @@ jobs:
       # (images/library/). Re-run npm run library:thumbs after adding cards.
       - name: Career Library thumbnails
         run: npm run library:check
+      - name: Stream selector diagram
+        run: npm run stream:check
 
       - name: Sitemap is current
         run: npm run sitemap:check

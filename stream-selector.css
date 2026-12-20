@@ -221,3 +221,22 @@ a{color:var(--teal);text-decoration:none}
 .pw-reassure{color:rgba(255,255,255,.62);font-size:.78rem;margin-top:12px;text-align:center}
 .pw-alt{display:block;text-align:center;margin-top:12px;color:rgba(255,255,255,.9);font-size:.84rem;font-weight:700;text-decoration:underline;text-underline-offset:3px}
 .pw-alt:hover{color:#fff}
+
+/* ------------------------------------------------------------------ *
+ * Explainer section: flow diagram, question cards, reading tiles      *
+ * ------------------------------------------------------------------ */
+.stream-flow{margin:18px 0 8px;background:#fff;border:1px solid #E3E5F5;border-radius:18px;padding:18px 16px 12px;box-shadow:0 8px 24px rgba(32,32,90,.06)}
+.stream-flow svg{display:block;width:100%;height:auto}
+.stream-flow figcaption{margin-top:8px;text-align:center;font-size:.8rem;color:var(--muted)}
+.seo h3{position:relative;background:#fff;border:1px solid #E3E5F5;border-bottom:0;border-radius:14px 14px 0 0;margin:14px 0 0;padding:14px 16px 4px 54px}
+.seo h3::before{content:"Q";position:absolute;left:14px;top:11px;width:28px;height:28px;border-radius:9px;background:#EEF0FF;color:#4B4FC4;font-weight:900;font-size:.85rem;display:flex;align-items:center;justify-content:center}
+.seo h3+p{background:#fff;border:1px solid #E3E5F5;border-top:0;border-radius:0 0 14px 14px;margin:0;padding:2px 16px 14px 54px}
+.seo ul{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.seo ul li{margin:0}
+.seo ul li a{display:flex;align-items:center;gap:10px;height:100%;background:#fff;border:1px solid #E3E5F5;border-radius:12px;padding:12px 14px;font-weight:700;color:var(--navy);text-decoration:none;transition:border-color .2s,transform .2s}
+.seo ul li a::before{content:"";flex:none;width:26px;height:26px;border-radius:8px;background:#EEF0FF url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234B4FC4' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z'/%3E%3Cpath d='M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5'/%3E%3C/svg%3E") no-repeat center/15px 15px}
+.seo ul li a:hover{border-color:#B9BCF0;transform:translateY(-2px)}
+.seo>p{margin:0 0 12px}
+@media(max-width:620px){.stream-flow{overflow-x:auto;-webkit-overflow-scrolling:touch;padding:12px 10px 10px}.stream-flow svg{min-width:540px}.stream-flow figcaption{position:sticky;left:0;max-width:calc(100vw - 60px)}}
+@media(max-width:520px){.seo ul{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.seo ul li a{transition:none}}

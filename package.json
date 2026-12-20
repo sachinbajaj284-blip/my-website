@@ -45,6 +45,8 @@
     "guides:check": "node tools/guide-engage.mjs --check",
     "library:thumbs": "node tools/build-library-thumbs.mjs",
     "library:check": "node tools/build-library-thumbs.mjs --check",
+    "stream:diagram": "node tools/build-stream-diagram.mjs",
+    "stream:check": "node tools/build-stream-diagram.mjs --check",
     "cls:test": "node tools/cls-guard.test.mjs",
     "pixel:pages": "node tools/pixel-pages.mjs",
     "coupons:list": "node tools/seed-coupons.mjs --dry-run",
