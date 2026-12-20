@@ -32,3 +32,24 @@ main.has-toc{display:grid;grid-template-columns:230px minmax(0,1fr);gap:22px;ali
   .toc a{white-space:nowrap;background:#F6F5FB;border:1px solid #E7E6F3}
 }
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+
+/* Internship ethics: summary tiles, labelled table cells on phones, may / may-never table */
+.summary div{position:relative;padding-left:52px!important}
+.summary div::before{content:"";position:absolute;left:12px;top:50%;width:30px;height:30px;margin-top:-15px;border-radius:9px;background:#fff no-repeat center/17px 17px;box-shadow:0 2px 6px rgba(13,27,64,.08)}
+.summary div:nth-child(1)::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234B4FC4' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='16' rx='2'/%3E%3Cpath d='M3 10h18M8 3v4M16 3v4M8 14h3'/%3E%3C/svg%3E")}
+.summary div:nth-child(2)::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234B4FC4' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='9' cy='8' r='3.2'/%3E%3Cpath d='M3 20c.6-3.6 3-5.6 6-5.6s5.4 2 6 5.6'/%3E%3Ccircle cx='17' cy='9' r='2.4'/%3E%3Cpath d='M16 14.5c2.6 0 4.4 1.8 5 5'/%3E%3C/svg%3E")}
+.summary div:nth-child(3)::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234B4FC4' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='14' rx='2'/%3E%3Cpath d='M3 7l9 6 9-6'/%3E%3C/svg%3E")}
+.may-table th:first-child,.may-table th:nth-child(2){padding-left:42px;position:relative}
+.may-table th:first-child{background:#EAF7F0;color:#0B6B4A}
+.may-table th:nth-child(2){background:#FDEEEC;color:#9A1F14}
+.may-table th:first-child::before,.may-table th:nth-child(2)::before{position:absolute;left:13px;top:50%;margin-top:-11px;width:22px;height:22px;border-radius:50%;color:#fff;font-size:.78rem;font-weight:900;display:flex;align-items:center;justify-content:center}
+.may-table th:first-child::before{content:"✓";background:#0B8F62}
+.may-table th:nth-child(2)::before{content:"✕";background:#B42318}
+.may-table td:first-child{border-left:4px solid #0B8F62}
+.may-table td:nth-child(2){border-left:4px solid #B42318}
+@media(max-width:720px){
+  td[data-label]::before{content:attr(data-label);display:block;font-size:.68rem;font-weight:900;text-transform:uppercase;letter-spacing:.08em;color:var(--teal);margin-bottom:3px}
+  .may-table td:first-child[data-label]::before{content:"✓  " attr(data-label);color:#0B6B4A}
+  .may-table td:nth-child(2)[data-label]::before{content:"✕  " attr(data-label);color:#9A1F14}
+  .may-table td:nth-child(2){background:#FFF8F7}
+}
