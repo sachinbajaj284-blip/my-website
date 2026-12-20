@@ -136,7 +136,7 @@ ${items}
     `;
 }
 
-function tileLinks(block) {
+export function tileLinks(block) {
   return block.replace(/<a href="([^"]+)">(?:<span class="ti"[^>]*>[^<]*<\/span>)?/g,
     (_, href) => `<a href="${href}"><span class="ti" aria-hidden="true">${ent(exploreIcon(href))}</span>`);
 }
