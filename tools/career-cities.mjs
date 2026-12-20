@@ -22,7 +22,7 @@ export const CAREER_CITIES = [
   {
     key: 'delhi', city: 'Delhi', alt: null, region: 'IN-DL', state: 'Delhi',
     served: ['New Delhi', 'Delhi NCR'],
-    lede: 'Delhi gives a student more options than almost anywhere in India — and more noise to go with them. DU and CUET, the coaching belts, the pull of a dozen "prestige" paths at once. Work 1:1 with a qualified M.Sc Clinical Psychologist to cut through it and find the path that actually fits, from home, in Hindi or English, starting at ₹499.',
+    lede: 'Delhi gives a student more options than almost anywhere in India — and more noise to go with them. DU and CUET, the coaching belts, the pull of a dozen "prestige" paths at once. Work 1:1 with a qualified M.Sc Clinical Psychologist to cut through it and find the path that actually fits, from home, in Hindi or English, starting at ₹699.',
     hindi: 'Options ke shor mein, ek clear aur honest disha. 🎯',
     subtitle: 'too much choice, and how to narrow it well',
     intro: [
@@ -40,7 +40,7 @@ export const CAREER_CITIES = [
     note: '<span class="hi">Ek aur coaching, ek aur package kaafi nahi</span> — the question is usually direction, not more effort. Counselling makes sure the time and the money are backing a path the student genuinely fits.',
     faq: [
       ['Is professional career counselling available in Delhi?', 'Yes. Lume Live provides online 1:1 career counselling for Delhi students and families, delivered by our own counsellors — M.Sc Clinical Psychology (Gurugram University), PGDGC (Jamia Millia Islamia). Sessions run over secure video call in Hindi and English, so the whole family can join from home anywhere in Delhi or NCR.'],
-      ['How much does career counselling cost in Delhi?', 'The first 45-minute session is ₹499. A free 60-second Career Snapshot is available with no payment, and the optional ₹999 Full Clarity Report adds a detailed psychometric profile before your session — far more affordable than the DMIT and franchise packages common across Delhi.'],
+      ['How much does career counselling cost in Delhi?', 'The first 45-minute session is ₹699. A free 60-second Career Snapshot is available with no payment, and the optional ₹999 Full Clarity Report adds a detailed psychometric profile before your session — far more affordable than the DMIT and franchise packages common across Delhi.'],
       ['How is this different from the expensive career packages in Delhi?', 'Delhi is full of franchises and aggregators, some charging tens of thousands and some using unscientific DMIT fingerprint tests. Lume Live is different — every session is taken by our own qualified M.Sc Clinical Psychologist, using validated tools, at a fraction of the cost.'],
       ['Does Lume Live use DMIT fingerprint testing?', 'No, never. DMIT is not recognised by mainstream psychology and cannot measure interests or aptitude. Lume Live uses validated frameworks — Holland RIASEC for career interests, VARK for learning style, and a Career Values inventory — each explained clearly before use.'],
       ['Can Delhi students take counselling for CUET and stream selection?', 'Yes — stream selection after Class 10 and the CUET subject-combination decision are two of the most common reasons families book. A psychometric snapshot plus a guided 1:1 conversation separates genuine interest from result pressure and the pull of whatever course sounds most prestigious.'],
@@ -51,7 +51,7 @@ export const CAREER_CITIES = [
   {
     key: 'mumbai', city: 'Mumbai', alt: null, region: 'IN-MH', state: 'Maharashtra',
     served: ['Navi Mumbai', 'Thane', 'Mumbai Metropolitan Region'],
-    lede: 'Mumbai runs on ambition and moves fast — commerce, CA and finance for some, media and creative lines for others, and a handful of colleges everyone is chasing. In the hustle it’s easy to pick the default rather than the fit. Work 1:1 with a qualified M.Sc Clinical Psychologist to choose deliberately, online, in Hindi or English, from ₹499.',
+    lede: 'Mumbai runs on ambition and moves fast — commerce, CA and finance for some, media and creative lines for others, and a handful of colleges everyone is chasing. In the hustle it’s easy to pick the default rather than the fit. Work 1:1 with a qualified M.Sc Clinical Psychologist to choose deliberately, online, in Hindi or English, from ₹699.',
     hindi: 'Bhaagti Mumbai mein, ek soch-samajh kar liya gaya faisla. 🎯',
     subtitle: 'choosing deliberately in a city that rewards speed',
     intro: [
@@ -69,7 +69,7 @@ export const CAREER_CITIES = [
     note: '<span class="hi">Tezi galat nahi hai</span> — a fast city is an advantage when the effort points the right way. Counselling simply makes sure the direction was chosen, not defaulted into.',
     faq: [
       ['Is professional career counselling available in Mumbai?', 'Yes. Lume Live provides online 1:1 career counselling for Mumbai students and families, delivered by our own counsellors — M.Sc Clinical Psychology (Gurugram University), PGDGC (Jamia Millia Islamia). Sessions run over secure video call in Hindi and English, so the family can join from home anywhere across Mumbai, Navi Mumbai and Thane.'],
-      ['How much does career counselling cost in Mumbai?', 'The first 45-minute session is ₹499. A free 60-second Career Snapshot is available with no payment, and the optional ₹999 Full Clarity Report adds a detailed psychometric profile — far more affordable than the DMIT and franchise packages common in Mumbai.'],
+      ['How much does career counselling cost in Mumbai?', 'The first 45-minute session is ₹699. A free 60-second Career Snapshot is available with no payment, and the optional ₹999 Full Clarity Report adds a detailed psychometric profile — far more affordable than the DMIT and franchise packages common in Mumbai.'],
       ['Is this useful if my child is set on commerce and CA?', 'Yes — often especially then. Commerce and CA are excellent paths for the right student, and a poor fit for others who chose them by default. A psychometric profile and a guided conversation confirm whether the route suits this student, or whether a related path (finance, design, management, law) fits better.'],
       ['Does Lume Live use DMIT fingerprint testing?', 'No, never. DMIT is not recognised by mainstream psychology and cannot measure interests or aptitude. Lume Live uses validated frameworks — Holland RIASEC, VARK and a Career Values inventory — each explained clearly before use.'],
       ['Can Mumbai students take counselling for stream selection after Class 10?', 'Yes — it is the single most common reason families book. A psychometric snapshot plus a guided 1:1 conversation separates genuine interest from the commerce-versus-science default and from peer comparison, which runs high in Mumbai’s competitive colleges.'],
@@ -80,7 +80,7 @@ export const CAREER_CITIES = [
   {
     key: 'bangalore', city: 'Bangalore', alt: 'Bengaluru', region: 'IN-KA', state: 'Karnataka',
     served: ['Bengaluru'],
-    lede: 'In Bengaluru it can feel as though everyone is an engineer or building a startup, and anything else is falling behind. That’s a narrow story. Work 1:1 with a qualified M.Sc Clinical Psychologist to look honestly at what fits this student — tech or not — online, in Hindi or English, from ₹499.',
+    lede: 'In Bengaluru it can feel as though everyone is an engineer or building a startup, and anything else is falling behind. That’s a narrow story. Work 1:1 with a qualified M.Sc Clinical Psychologist to look honestly at what fits this student — tech or not — online, in Hindi or English, from ₹699.',
     hindi: 'Bheed se alag, apni sateek raah. 🎯',
     subtitle: 'beyond “everyone’s an engineer”',
     intro: [
@@ -98,7 +98,7 @@ export const CAREER_CITIES = [
     note: '<span class="hi">Engineer banna galat nahi</span> — for the right student it’s a great fit. The point of counselling is to confirm it’s a choice, not a default picked because the whole city seemed to make it.',
     faq: [
       ['Is professional career counselling available in Bengaluru?', 'Yes. Lume Live provides online 1:1 career counselling for Bengaluru students and families, delivered by our own counsellors — M.Sc Clinical Psychology (Gurugram University), PGDGC (Jamia Millia Islamia). Sessions run over secure video call in Hindi and English, so the family can join from home anywhere in Bengaluru.'],
-      ['How much does career counselling cost in Bengaluru?', 'The first 45-minute session is ₹499. A free 60-second Career Snapshot is available with no payment, and the optional ₹999 Full Clarity Report adds a detailed psychometric profile — far more affordable than the premium packages common in Bengaluru.'],
+      ['How much does career counselling cost in Bengaluru?', 'The first 45-minute session is ₹699. A free 60-second Career Snapshot is available with no payment, and the optional ₹999 Full Clarity Report adds a detailed psychometric profile — far more affordable than the premium packages common in Bengaluru.'],
       ['My child is good at studies but unsure about engineering. Can counselling help?', 'Yes, and it is one of the most common situations here. Being capable of engineering is not the same as being suited to it. A psychometric profile and a guided conversation separate genuine aptitude and interest from the city’s default, and name the strong alternatives — design, research, management, law — where they fit better.'],
       ['Does Lume Live use DMIT fingerprint testing?', 'No, never. DMIT is not recognised by mainstream psychology and cannot measure interests or aptitude. Lume Live uses validated frameworks — Holland RIASEC, VARK and a Career Values inventory — each explained clearly before use.'],
       ['Can Bengaluru students take counselling for stream selection after Class 10?', 'Yes — it is the single most common reason families book. A psychometric snapshot plus a guided 1:1 conversation separates the student’s real interest from peer comparison, which runs especially high in a city where so many families assume the same path.'],
@@ -109,7 +109,7 @@ export const CAREER_CITIES = [
   {
     key: 'hyderabad', city: 'Hyderabad', alt: null, region: 'IN-TG', state: 'Telangana',
     served: ['Secunderabad'],
-    lede: 'Hyderabad runs one of the most intense Intermediate and coaching systems in the country, where a rank can feel like the only measure of a student’s worth. Work 1:1 with a qualified M.Sc Clinical Psychologist to widen that lens and choose a real fit, online, in Hindi or English, from ₹499.',
+    lede: 'Hyderabad runs one of the most intense Intermediate and coaching systems in the country, where a rank can feel like the only measure of a student’s worth. Work 1:1 with a qualified M.Sc Clinical Psychologist to widen that lens and choose a real fit, online, in Hindi or English, from ₹699.',
     hindi: 'Rank se zyada, sahi raah maayne rakhti hai. 🎯',
     subtitle: 'past the rank, to the right fit',
     intro: [
@@ -127,7 +127,7 @@ export const CAREER_CITIES = [
     note: '<span class="hi">Rank aapki keemat nahi hai</span> — a number measures one exam on one day, not a student’s worth or their future. Counselling builds the decision on a much wider base than that.',
     faq: [
       ['Is professional career counselling available in Hyderabad?', 'Yes. Lume Live provides online 1:1 career counselling for Hyderabad and Secunderabad students and families, delivered by our own counsellors — M.Sc Clinical Psychology (Gurugram University), PGDGC (Jamia Millia Islamia). Sessions run over secure video call in Hindi and English, from home.'],
-      ['How much does career counselling cost in Hyderabad?', 'The first 45-minute session is ₹499. A free 60-second Career Snapshot is available with no payment, and the optional ₹999 Full Clarity Report adds a detailed psychometric profile — far more affordable than the packages sold around the coaching ecosystem here.'],
+      ['How much does career counselling cost in Hyderabad?', 'The first 45-minute session is ₹699. A free 60-second Career Snapshot is available with no payment, and the optional ₹999 Full Clarity Report adds a detailed psychometric profile — far more affordable than the packages sold around the coaching ecosystem here.'],
       ['Is this useful for a student in an Intermediate corporate college?', 'Yes, and often badly needed. The Intermediate system is built around rank, not fit, and a short psychometric profile plus a conversation outside that system helps a student — and their parents — see whether the track suits them before another year is committed to it.'],
       ['Does Lume Live use DMIT fingerprint testing?', 'No, never. DMIT is not recognised by mainstream psychology and cannot measure interests or aptitude. Lume Live uses validated frameworks — Holland RIASEC, VARK and a Career Values inventory — each explained clearly before use.'],
       ['Can you help with the MPC versus BiPC decision after Class 10?', 'Yes — it is one of the most common reasons Hyderabad families book. The choice sets up years of study, and a psychometric snapshot plus a guided conversation grounds it in the student’s genuine interests and aptitude rather than in which batch is easiest to join.'],
@@ -138,7 +138,7 @@ export const CAREER_CITIES = [
   {
     key: 'pune', city: 'Pune', alt: null, region: 'IN-MH', state: 'Maharashtra',
     served: ['Pimpri-Chinchwad'],
-    lede: 'Pune pulls in students from across India and the world, with a huge spread of colleges and courses. That choice is a gift and a trap — it’s easy to land on the wrong course and realise too late. Work 1:1 with a qualified M.Sc Clinical Psychologist to choose well the first time, online, in Hindi or English, from ₹499.',
+    lede: 'Pune pulls in students from across India and the world, with a huge spread of colleges and courses. That choice is a gift and a trap — it’s easy to land on the wrong course and realise too late. Work 1:1 with a qualified M.Sc Clinical Psychologist to choose well the first time, online, in Hindi or English, from ₹699.',
     hindi: 'Itne saare raaste — sahi wala pehli baar mein. 🎯',
     subtitle: 'choosing well in a city built for students',
     intro: [
@@ -156,7 +156,7 @@ export const CAREER_CITIES = [
     note: '<span class="hi">Itne options ka faida</span> — a wide menu only helps if the choice is made deliberately. Counselling makes sure the breadth works for the student instead of overwhelming them.',
     faq: [
       ['Is professional career counselling available in Pune?', 'Yes. Lume Live provides online 1:1 career counselling for Pune students and families, delivered by our own counsellors — M.Sc Clinical Psychology (Gurugram University), PGDGC (Jamia Millia Islamia). Sessions run over secure video call in Hindi and English, from home.'],
-      ['How much does career counselling cost in Pune?', 'The first 45-minute session is ₹499. A free 60-second Career Snapshot is available with no payment, and the optional ₹999 Full Clarity Report adds a detailed psychometric profile — far more affordable than the packages common in Pune.'],
+      ['How much does career counselling cost in Pune?', 'The first 45-minute session is ₹699. A free 60-second Career Snapshot is available with no payment, and the optional ₹999 Full Clarity Report adds a detailed psychometric profile — far more affordable than the packages common in Pune.'],
       ['My child has started a course and thinks it’s wrong. Can you help?', 'Yes — this is one of the most common things Pune families bring, and the city’s huge course menu makes it more common here than most places. A structured session separates a passing dip from a genuine mismatch, and maps the realistic options — switching, continuing, or a planned change — calmly rather than in a panic.'],
       ['Does Lume Live use DMIT fingerprint testing?', 'No, never. DMIT is not recognised by mainstream psychology and cannot measure interests or aptitude. Lume Live uses validated frameworks — Holland RIASEC, VARK and a Career Values inventory — each explained clearly before use.'],
       ['Can Pune students take counselling for stream selection after Class 10?', 'Yes — it is the single most common reason families book. A psychometric snapshot plus a guided 1:1 conversation grounds the first big choice in the student’s genuine interest and aptitude, so the wide menu of courses later becomes an advantage, not a source of regret.'],
@@ -167,7 +167,7 @@ export const CAREER_CITIES = [
   {
     key: 'jaipur', city: 'Jaipur', alt: null, region: 'IN-RJ', state: 'Rajasthan',
     served: ['Rajasthan'],
-    lede: 'Rajasthan’s coaching culture casts a long shadow over Jaipur — JEE and NEET preparation, the Kota route, and a steady stream of droppers weighing another attempt. Work 1:1 with a qualified M.Sc Clinical Psychologist to decide with evidence, not momentum, online, in Hindi or English, from ₹499.',
+    lede: 'Rajasthan’s coaching culture casts a long shadow over Jaipur — JEE and NEET preparation, the Kota route, and a steady stream of droppers weighing another attempt. Work 1:1 with a qualified M.Sc Clinical Psychologist to decide with evidence, not momentum, online, in Hindi or English, from ₹699.',
     hindi: 'Bhaagte raho nahi — soch kar aage badho. 🎯',
     subtitle: 'deciding with evidence, not momentum',
     intro: [
@@ -185,7 +185,7 @@ export const CAREER_CITIES = [
     note: '<span class="hi">Ek aur attempt se pehle</span> — the question is whether the target is right, not only whether to try again. Counselling answers that on evidence before another year is committed.',
     faq: [
       ['Is professional career counselling available in Jaipur?', 'Yes. Lume Live provides online 1:1 career counselling for Jaipur students and families, delivered by our own counsellors — M.Sc Clinical Psychology (Gurugram University), PGDGC (Jamia Millia Islamia). Sessions run over secure video call in Hindi and English, from home.'],
-      ['How much does career counselling cost in Jaipur?', 'The first 45-minute session is ₹499. A free 60-second Career Snapshot is available with no payment, and the optional ₹999 Full Clarity Report adds a detailed psychometric profile — far more affordable than the packages sold around Jaipur’s coaching ecosystem.'],
+      ['How much does career counselling cost in Jaipur?', 'The first 45-minute session is ₹699. A free 60-second Career Snapshot is available with no payment, and the optional ₹999 Full Clarity Report adds a detailed psychometric profile — far more affordable than the packages sold around Jaipur’s coaching ecosystem.'],
       ['Should my child take a drop year for JEE or NEET?', 'That is exactly the kind of decision a session is for. Rather than carrying on by momentum, we look at the evidence — aptitude, the realistic gain from another attempt, the student’s own motivation, and the strong alternatives — so the choice to repeat or move on is made deliberately. Our <a href="career-counselling-for-neet-jee-droppers.html">guide for droppers</a> covers this in depth.'],
       ['Does Lume Live use DMIT fingerprint testing?', 'No, never. DMIT is not recognised by mainstream psychology and cannot measure interests or aptitude. Lume Live uses validated frameworks — Holland RIASEC, VARK and a Career Values inventory — each explained clearly before use.'],
       ['Can Jaipur students take counselling for stream selection after Class 10?', 'Yes — it is the single most common reason families book, and doing it early matters here, before the coaching track narrows every option down to JEE or NEET. A psychometric snapshot plus a guided conversation keeps the full range of paths on the table.'],
@@ -196,7 +196,7 @@ export const CAREER_CITIES = [
   {
     key: 'lucknow', city: 'Lucknow', alt: null, region: 'IN-UP', state: 'Uttar Pradesh',
     served: ['Uttar Pradesh'],
-    lede: 'In Lucknow a government job is still treated as the one safe destination, and modern careers rarely get a fair hearing. Work 1:1 with a qualified M.Sc Clinical Psychologist to weigh every real option — sarkari and otherwise — on the evidence, online, in Hindi or English, from ₹499.',
+    lede: 'In Lucknow a government job is still treated as the one safe destination, and modern careers rarely get a fair hearing. Work 1:1 with a qualified M.Sc Clinical Psychologist to weigh every real option — sarkari and otherwise — on the evidence, online, in Hindi or English, from ₹699.',
     hindi: 'Sarkari naukri ke aage bhi raaste hain. 🎯',
     subtitle: 'beyond the sarkari-naukri default',
     intro: [
@@ -214,7 +214,7 @@ export const CAREER_CITIES = [
     note: '<span class="hi">Sarkari naukri galat nahi hai</span> — for the right student it’s a genuinely good fit. The point of counselling is to make sure it was chosen on the evidence, not reached for by default.',
     faq: [
       ['Is professional career counselling available in Lucknow?', 'Yes. Lume Live provides online 1:1 career counselling for Lucknow students and families, delivered by our own counsellors — M.Sc Clinical Psychology (Gurugram University), PGDGC (Jamia Millia Islamia). Sessions run over secure video call in Hindi and English, from home.'],
-      ['How much does career counselling cost in Lucknow?', 'The first 45-minute session is ₹499. A free 60-second Career Snapshot is available with no payment, and the optional ₹999 Full Clarity Report adds a detailed psychometric profile — far more affordable than the packages common in Lucknow.'],
+      ['How much does career counselling cost in Lucknow?', 'The first 45-minute session is ₹699. A free 60-second Career Snapshot is available with no payment, and the optional ₹999 Full Clarity Report adds a detailed psychometric profile — far more affordable than the packages common in Lucknow.'],
       ['Is a government job really the safest option for my child?', 'For some students it is a genuinely good fit; for others it means years of preparation for a path that never suited them. A session weighs the sarkari route honestly against the modern alternatives — on the student’s aptitude, interests and the realistic odds — so the choice is made on evidence rather than by assumption.'],
       ['Does Lume Live use DMIT fingerprint testing?', 'No, never. DMIT is not recognised by mainstream psychology and cannot measure interests or aptitude. Lume Live uses validated frameworks — Holland RIASEC, VARK and a Career Values inventory — each explained clearly before use.'],
       ['Can Lucknow students take counselling for CUET and stream selection?', 'Yes — stream selection after Class 10 and the CUET decision are two of the most common reasons families book. A psychometric snapshot plus a guided conversation keeps the full range of paths — central universities, modern careers and government routes — genuinely on the table.'],
@@ -225,7 +225,7 @@ export const CAREER_CITIES = [
   {
     key: 'chandigarh', city: 'Chandigarh', alt: null, region: 'IN-CH', state: 'Chandigarh',
     served: ['Mohali', 'Panchkula', 'Tricity'],
-    lede: 'Chandigarh’s schools are strong and its families ambitious, with the tricity’s colleges, Panjab University and the pull of the services all in the mix. Work 1:1 with a qualified M.Sc Clinical Psychologist to turn that ambition toward the right target, online, in Hindi or English, from ₹499.',
+    lede: 'Chandigarh’s schools are strong and its families ambitious, with the tricity’s colleges, Panjab University and the pull of the services all in the mix. Work 1:1 with a qualified M.Sc Clinical Psychologist to turn that ambition toward the right target, online, in Hindi or English, from ₹699.',
     hindi: 'Mehnat ko sahi disha milni chahiye. 🎯',
     subtitle: 'ambition, pointed at the right target',
     intro: [
@@ -243,7 +243,7 @@ export const CAREER_CITIES = [
     note: '<span class="hi">Ambition galat nahi hai</span> — high expectations are a strength when they are pointed at the right target. Counselling makes sure the effort and the money back a direction the student genuinely fits.',
     faq: [
       ['Is professional career counselling available in Chandigarh?', 'Yes. Lume Live provides online 1:1 career counselling for Chandigarh, Mohali and Panchkula students and families, delivered by our own counsellors — M.Sc Clinical Psychology (Gurugram University), PGDGC (Jamia Millia Islamia). Sessions run over secure video call in Hindi and English, from home.'],
-      ['How much does career counselling cost in Chandigarh?', 'The first 45-minute session is ₹499. A free 60-second Career Snapshot is available with no payment, and the optional ₹999 Full Clarity Report adds a detailed psychometric profile — far more affordable than the packages common across the tricity.'],
+      ['How much does career counselling cost in Chandigarh?', 'The first 45-minute session is ₹699. A free 60-second Career Snapshot is available with no payment, and the optional ₹999 Full Clarity Report adds a detailed psychometric profile — far more affordable than the packages common across the tricity.'],
       ['My child is considering the NDA or the services. Can counselling help?', 'Yes. The services are a strong fit for some students and a poor one for others, and a psychometric profile plus a structured conversation help a family judge which — and plan honest backups alongside, so the decision carries less risk whichever way it goes.'],
       ['Does Lume Live use DMIT fingerprint testing?', 'No, never. DMIT is not recognised by mainstream psychology and cannot measure interests or aptitude. Lume Live uses validated frameworks — Holland RIASEC, VARK and a Career Values inventory — each explained clearly before use.'],
       ['Can tricity students take counselling for stream selection after Class 10?', 'Yes — it is the single most common reason families book. A psychometric snapshot plus a guided 1:1 conversation separates the student’s genuine interest from result pressure and from the choice a strong school cohort is all expected to make.'],
