@@ -20,6 +20,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { CAREER_CITIES } from './career-cities.mjs';
+import { SESSION_FLOW, DMIT_VS } from './career-graphics.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = 'https://lumelive.co.in';
@@ -307,7 +308,7 @@ ${jsonLd(c, slug)}
     <a href="index.html">Home</a>
     <a href="${NATIONAL}">All-India</a>
     <a href="assessment.html#free-test">Free Career Snapshot</a>
-    <a class="btn wa" href="${waUrl(`Hello Lume Live! I am from ${c.city} and want career counselling.`)}" target="_blank">WhatsApp</a>
+    <a class="btn wa" href="${waUrl(`Hello Lume Live! I am from ${c.city} and want career counselling.`)}" target="_blank" rel="noopener">WhatsApp</a>
   </div>
 </div></nav>
 
@@ -347,17 +348,20 @@ ${c.covers.map(li => `      <li>${li}</li>`).join('\n')}
     </ul>
     <p><span class="hi">Format seedha hai:</span> pehle validated psychometric assessment, phir 45 minute ki 1:1 baat-cheet, aur end mein likha hua roadmap.</p>
 
+    ${SESSION_FLOW}
+
     <div class="cta-box" id="book">
       <h3>Book your ₹699 session from ${c.city}</h3>
       <p>45 minutes, 1:1 with your Lume Live counsellor over video call — both parents welcome to join from home.</p>
       <div class="cta-row">
-        <a class="btn wa" href="${waUrl(`Hello Lume Live! I am from ${c.city} and want to pay for and book the ₹699 session.`)}" target="_blank">💬 Pay &amp; book on WhatsApp — ₹699</a>
+        <a class="btn wa" href="${waUrl(`Hello Lume Live! I am from ${c.city} and want to pay for and book the ₹699 session.`)}" target="_blank" rel="noopener">💬 Pay &amp; book on WhatsApp — ₹699</a>
         <a class="btn secondary" href="tel:+917015671280">Call +91 70156 71280</a>
       </div>
     </div>
 
     <h2>Validated psychometric testing — not an expensive DMIT package</h2>
     <p>${c.dmit} Start free with the <a href="assessment.html#free-test" style="color:var(--teal);font-weight:700">60-second Career Snapshot</a>, or go deeper with the ₹999 Full Clarity Report. The full comparison is in our guide: <a href="is-dmit-test-scientific.html" style="color:var(--teal);font-weight:700">is DMIT scientific?</a></p>
+    ${DMIT_VS}
 
     <h2>Who takes your session</h2>
     <div class="credentials">
@@ -401,7 +405,7 @@ ${relatedExtra}      <a href="career-explorer.html">Career Explorer — how to b
 
 <div class="sticky-cta">
   <a class="btn" href="#book">Book ₹699 Session</a>
-  <a class="btn wa" href="https://wa.me/${WA}" target="_blank">💬 WhatsApp</a>
+  <a class="btn wa" href="https://wa.me/${WA}" target="_blank" rel="noopener">💬 WhatsApp</a>
 </div>
 
 ${SCRIPTS}
