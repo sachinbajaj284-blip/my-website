@@ -110,5 +110,10 @@ jobs:
       - name: Guide engagement placement
         run: npm run guides:check
 
+      # Each Career Library card shows its guide's banner as a thumbnail
+      # (images/library/). Re-run npm run library:thumbs after adding cards.
+      - name: Career Library thumbnails
+        run: npm run library:check
+
       - name: Sitemap is current
         run: npm run sitemap:check
