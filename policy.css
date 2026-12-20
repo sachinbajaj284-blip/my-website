@@ -1,0 +1,34 @@
+/* Lume Live: shared layer for the policy pages (privacy, terms). Loaded after
+   each page's inline styles. Adds a contents sidebar, numbered section badges,
+   a hero illustration and icons on the summary tiles; the policy text is not
+   touched. */
+.hero{position:relative}
+.hero-art{position:absolute;right:20px;top:50%;width:230px;height:auto;transform:translateY(-50%)}
+.hero h1,.hero p{max-width:640px}
+main.has-toc{display:grid;grid-template-columns:230px minmax(0,1fr);gap:22px;align-items:start}
+.toc{position:sticky;top:16px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 14px;box-shadow:0 18px 50px rgba(13,27,64,.08)}
+.toc-h{font-size:.7rem!important;font-weight:900;text-transform:uppercase;letter-spacing:.12em;color:var(--teal)!important;margin:0 0 10px 6px}
+.toc ol{list-style:none;padding:0;margin:0}
+.toc a{display:flex;gap:9px;align-items:flex-start;padding:7px 8px;border-radius:10px;font-size:.8rem;font-weight:600;line-height:1.35;color:#39475B}
+.toc a:hover,.toc a:focus-visible{background:#F2F1FB;color:var(--navy)}
+.toc .n,h2 .n{flex:none;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;font-weight:900;color:#fff;background:linear-gradient(135deg,var(--navy),var(--teal))}
+.toc .n{width:22px;height:22px;font-size:.68rem}
+.panel h2{display:flex;align-items:center;gap:12px;padding-top:22px;border-top:1px solid var(--line);scroll-margin-top:16px}
+.panel h2 .n{width:30px;height:30px;font-size:.82rem;border-radius:9px}
+.meta div{position:relative;padding-left:52px!important}
+.meta div::before{content:"";position:absolute;left:12px;top:50%;width:30px;height:30px;margin-top:-15px;border-radius:9px;background:#fff no-repeat center/17px 17px;box-shadow:0 2px 6px rgba(13,27,64,.08)}
+.meta div:nth-child(1)::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234B4FC4' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 21V8l8-5 8 5v13'/%3E%3Cpath d='M9 21v-6h6v6M4 21h16'/%3E%3C/svg%3E")}
+.meta div:nth-child(2)::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234B4FC4' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='16' rx='2'/%3E%3Cpath d='M3 10h18M8 3v4M16 3v4M8 14h3'/%3E%3C/svg%3E")}
+.meta div:nth-child(3)::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234B4FC4' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='14' rx='2'/%3E%3Cpath d='M3 7l9 6 9-6'/%3E%3C/svg%3E")}
+.notice{position:relative;padding-left:58px!important}
+.notice::before{content:"";position:absolute;left:16px;top:16px;width:28px;height:28px;border-radius:50%;background:#E0A838 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round'%3E%3Cpath d='M12 7v6'/%3E%3Ccircle cx='12' cy='17' r='1.2' fill='%23fff' stroke='none'/%3E%3C/svg%3E") no-repeat center/18px 18px}
+@media(max-width:1000px){.hero-art{display:none}.hero h1,.hero p{max-width:none}}
+@media(max-width:900px){
+  main.has-toc{display:block}
+  .toc{position:static;margin-bottom:14px;padding:12px 10px}
+  .toc-h{margin:0 0 8px 4px}
+  .toc ol{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+  .toc li{flex:none}
+  .toc a{white-space:nowrap;background:#F6F5FB;border:1px solid #E7E6F3}
+}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
