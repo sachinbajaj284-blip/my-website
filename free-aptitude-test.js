@@ -2,9 +2,10 @@
    Lume Live — Free Aptitude Test
    ------------------------------------------------------------------
    Twenty questions with right answers: five each of numerical, logical,
-   verbal and spatial, drawn from a bank of 25 per area. Every paper has the
-   same mix of easy, medium and hard, and this browser remembers which
-   questions it has shown, so five tests in a row share none.
+   verbal and spatial, drawn from a bank of 30 per area. There are two levels,
+   by class, each with its own time limit and mix of easy, medium and hard.
+   This browser remembers which questions it has shown, so at least three
+   tests in a row share none.
 
    It is a practice test, not a normed one. The result reports raw scores
    and never a percentile, an IQ or a "you should become X", because no
@@ -17,10 +18,13 @@
 (function () {
   "use strict";
 
-  var MIX = { 1: 2, 2: 2, 3: 1 }; // easy, medium and hard questions per area
+  // mix: how many easy (1), medium (2) and hard (3) questions per area
+  var LEVELS = {
+    junior: { name: "Class 9–10", minutes: 20, mix: { 1: 3, 2: 2, 3: 0 } },
+    senior: { name: "Class 11–12 or above", minutes: 15, mix: { 1: 1, 2: 2, 3: 2 } }
+  };
   var PER_AREA = 5;
   var SEEN_KEY = "lumeAptitudeSeen";
-  var MINUTES = 15;
   var TEST_URL = "https://lumelive.co.in/free-aptitude-test.html";
 
   /* ---- figures for the spatial questions ---- */
@@ -37,6 +41,9 @@
   var S_SHAPE = [[0, 0], [1, 0], [1, 1], [1, 2], [2, 2], [1, 3]];
   var Z_SHAPE = [[0, 0], [1, 0], [1, 1], [2, 1], [2, 2], [2, 3], [3, 3]];
   var H_SHAPE = [[0, 0], [0, 1], [1, 1], [2, 1], [2, 0], [2, 2], [2, 3]];
+
+  var E_SHAPE = [[0, 0], [1, 0], [2, 0], [3, 0], [0, 1], [2, 1], [2, 2]];
+  var T_SHAPE = [[1, 0], [2, 0], [3, 0], [0, 1], [1, 1], [1, 2], [1, 3]];
 
   function normal(cells) {
     var mx = Math.min.apply(null, cells.map(function (c) { return c[0]; }));
@@ -126,7 +133,7 @@
     return { q: "This net folds into a cube. Which face ends up opposite " + ask + "?", kind: "net", faces: faces, ask: ask, o: o, why: why };
   }
 
-  /* ---- the bank: per area, 10 easy (1), 10 medium (2) and 5 hard (3).
+  /* ---- the bank: per area, 10 easy (1), 10 medium (2) and 10 hard (3).
           The FIRST option is always the right one; options are shuffled on
           screen, or sorted when `num` is set. ---- */
   function level(n, list) { list.forEach(function (q) { q.lv = n; }); return list; }
@@ -188,7 +195,17 @@
         { q: "Asha can finish a job in 12 days and Bala in 18 days. They work together for 6 days. What fraction of the job is left?", o: ["1/6", "5/6", "1/4", "1/3"],
           why: "Each day they do 1/12 + 1/18 = 5/36 of the job. In 6 days they do 30/36, so 6/36 = 1/6 is left." },
         { q: "A shopkeeper marks goods 40% above cost and then gives a 15% discount. What is the profit percentage?", o: ["19%", "12.5%", "15%", "25%"], num: true,
-          why: "If the cost is ₹100, the marked price is ₹140. 15% off ₹140 leaves ₹119, a profit of 19%." }
+          why: "If the cost is ₹100, the marked price is ₹140. 15% off ₹140 leaves ₹119, a profit of 19%." },
+        { q: "In a group of 40 students, 25 play cricket, 20 play football and 5 play neither. How many play both?", o: ["10", "5", "15", "20"], num: true,
+          why: "35 students play at least one game. 25 + 20 = 45 counts the ones who play both twice, so 45 − 35 = 10." },
+        { q: "Asha earns 20% less than Bala. By what percentage is Bala’s salary more than Asha’s?", o: ["25%", "20%", "22.5%", "30%"], num: true,
+          why: "If Bala earns ₹100, Asha earns ₹80. The ₹20 difference is 25% of ₹80." },
+        { q: "In how many ways can 5 people stand in a row if two of them must stand next to each other?", o: ["48", "24", "60", "120"], num: true,
+          why: "Treat the pair as one person: 4 units can be arranged in 24 ways, and the pair can swap places. 24 × 2 = 48." },
+        { q: "A boat travels 24 km downstream in 2 hours and the same distance back upstream in 3 hours. What is the speed of the stream?", o: ["2 km/h", "1 km/h", "3 km/h", "4 km/h"], num: true,
+          why: "The speeds are 12 km/h down and 8 km/h up. The stream is half the difference: 4 ÷ 2 = 2 km/h." },
+        { q: "What is the last digit of 7 to the power 2026?", o: ["9", "1", "3", "7"], num: true,
+          why: "The last digits repeat every four: 7, 9, 3, 1. 2026 leaves a remainder of 2 when divided by 4, so the last digit is 9." }
       ]))
     },
     logical: {
@@ -248,7 +265,17 @@
         { q: "What comes next?  4, 6, 12, 14, 28, 30, …", o: ["60", "32", "58", "62"], num: true,
           why: "The steps alternate: add 2, then double. After 28 + 2 = 30 comes 30 × 2 = 60." },
         { q: "In a club, no engineer is a painter. Some painters are musicians. Which statement must be true?", o: ["Some musicians are not engineers", "Some engineers are musicians", "No musician is an engineer", "All musicians are painters"],
-          why: "The musicians who paint cannot be engineers. We know nothing about the other musicians." }
+          why: "The musicians who paint cannot be engineers. We know nothing about the other musicians." },
+        { q: "Six friends A, B, C, D, E and F sit evenly around a round table. A is opposite D. B sits between A and C. E sits next to D. Who is opposite B?", o: ["E", "F", "C", "D"],
+          why: "Going round the table the order is A, B, C, D, E, F. Three places on from B is E." },
+        { q: "A building’s alarm sounds only if a door is open. The alarm is sounding. What must be true?", o: ["At least one door is open", "All the doors are open", "Exactly one door is open", "The alarm is faulty"],
+          why: "“Only if” means the alarm cannot sound unless a door is open. It does not tell us how many are open." },
+        { q: "If RIVER is written as SKYIW, how is LAKE written in the same code?", o: ["MCNI", "MBLF", "MCNJ", "NCNI"],
+          why: "The first letter moves 1 place forward, the second 2, the third 3 and so on: L to M, A to C, K to N, E to I." },
+        { q: "Today is Saturday. What day will it be 100 days from today?", o: ["Monday", "Sunday", "Tuesday", "Friday"],
+          why: "100 days is 14 weeks and 2 days. Two days after Saturday is Monday." },
+        { q: "You have 9 coins that look the same, but one is slightly heavier. Using a balance scale, what is the fewest weighings that will always find it?", o: ["2", "1", "3", "4"], num: true,
+          why: "Weigh 3 against 3 to find which group of three holds the heavy coin. Then weigh 1 against 1 from that group." }
       ]))
     },
     verbal: {
@@ -308,7 +335,17 @@
         { q: "Choose the best word: “Her speech was so ___ that even people who disagreed with her were moved.”", o: ["eloquent", "hesitant", "tedious", "predictable"],
           why: "Eloquent means expressive and persuasive, which fits a speech that moved its critics." },
         { q: "“We should hold the exam in the morning, because students concentrate better then.” What does this argument take for granted?", o: ["Better concentration helps students in an exam", "Students dislike afternoon exams", "The exam should be shorter", "All students wake up early"],
-          why: "The reason only supports the plan if concentration matters for how students do in the exam." }
+          why: "The reason only supports the plan if concentration matters for how students do in the exam." },
+        { q: "Which word is closest in meaning to “candid”?", o: ["Frank", "Secretive", "Polite", "Sweet"],
+          why: "A candid person says openly and honestly what they think." },
+        { q: "Which word is the opposite of “frugal”?", o: ["Extravagant", "Thrifty", "Hungry", "Careful"],
+          why: "A frugal person avoids waste and spends little. An extravagant person spends too much." },
+        { q: "Which of these sentences has no grammar mistake?", o: ["The list of winners is on the notice board.", "The list of winners are on the notice board.", "The lists of winners is on the notice board.", "The list of winners have gone up on the notice board."],
+          why: "The verb goes with “list”, which is singular, and not with “winners”." },
+        { q: "“The minister’s answer was long, polished and entirely beside the point.” What does the writer think of the answer?", o: ["It did not address the question", "It was too short", "It was honest and useful", "It was hard to hear"],
+          why: "“Beside the point” means not relevant to what was being asked." },
+        { q: "Drought is to rain as famine is to …", o: ["Food", "Water", "Farmer", "Disease"],
+          why: "A drought is a severe lack of rain, and a famine is a severe lack of food." }
       ]))
     },
     spatial: {
@@ -350,7 +387,14 @@
         net([[0, 0, "A"], [1, 0, "B"], [1, 1, "C"], [2, 1, "D"], [2, 2, "E"], [3, 2, "F"]], "B", ["E", "A", "C", "D"],
           "In this staircase net, each face ends up opposite the one three places further along: A and D, B and E, C and F."),
         net([[0, 0, "P"], [1, 0, "Q"], [2, 0, "R"], [2, 1, "S"], [3, 1, "T"], [4, 1, "U"]], "Q", ["T", "P", "S", "U"],
-          "P and R fold up on either side of Q, so they face each other. In the same way S and U face each other. That leaves Q opposite T.")
+          "P and R fold up on either side of Q, so they face each other. In the same way S and U face each other. That leaves Q opposite T."),
+        rotation(E_SHAPE, 1, [0, 1, 3]),
+        rotation(T_SHAPE, 2, [0, 1, 3]),
+        cubes([[4, 4, 2], [3, 2, 1], [2, 2, 1]], 21, [19, 20, 23], "Count column by column. Back row: 4 + 4 + 2 = 10. Middle row: 3 + 2 + 1 = 6. Front row: 2 + 2 + 1 = 5. Together, 21."),
+        { q: "A big cube is built from 27 small cubes, 3 along each edge. The outside is painted. How many small cubes have paint on exactly two faces?", o: ["12", "6", "8", "20"], num: true,
+          why: "Those are the cubes in the middle of each edge of the big cube. A cube has 12 edges, so there are 12." },
+        net([[2, 0, "K"], [3, 0, "L"], [1, 1, "M"], [2, 1, "N"], [0, 2, "O"], [1, 2, "P"]], "K", ["P", "L", "M", "N"],
+          "Follow the staircase: L, K, N, M, P, O. Each face ends up opposite the one three places further along, so K faces P.")
       ]))
     }
   };
@@ -363,26 +407,26 @@
   }
   // Picks the questions for one test as [{ area, q }], easiest first in each
   // area. `seen` lists the ids already shown and is updated in place.
-  function pickPaper(seen) {
+  function pickPaper(seen, mix) {
     var out = [];
     ORDER.forEach(function (area) {
       var bank = AREAS[area].bank;
       function id(q) { return area + ":" + bank.indexOf(q); }
-      Object.keys(MIX).forEach(function (lv) {
+      Object.keys(mix).forEach(function (lv) {
         var all = bank.filter(function (q) { return q.lv === +lv; });
         var fresh = all.filter(function (q) { return seen.indexOf(id(q)) < 0; });
-        if (fresh.length < MIX[lv]) { // this level is used up, so start it again
+        if (fresh.length < mix[lv]) { // this level is used up, so start it again
           all.forEach(function (q) { var i = seen.indexOf(id(q)); if (i >= 0) seen.splice(i, 1); });
           fresh = all;
         }
-        shuffle(fresh).slice(0, MIX[lv]).forEach(function (q) { seen.push(id(q)); out.push({ area: area, q: q }); });
+        shuffle(fresh).slice(0, mix[lv]).forEach(function (q) { seen.push(id(q)); out.push({ area: area, q: q }); });
       });
     });
     return out;
   }
 
   if (typeof module !== "undefined" && module.exports) {
-    module.exports = { AREAS: AREAS, ORDER: ORDER, PER_AREA: PER_AREA, MIX: MIX, pickPaper: pickPaper, turn: turn, flip: flip, normal: normal };
+    module.exports = { AREAS: AREAS, ORDER: ORDER, PER_AREA: PER_AREA, LEVELS: LEVELS, pickPaper: pickPaper, turn: turn, flip: flip, normal: normal };
     return;
   }
 
@@ -393,7 +437,7 @@
   function tint(node, area) { node.style.setProperty("--ac", AREAS[area].color); node.style.setProperty("--ai", AREAS[area].ink); return node; }
   var still = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
   function button(cls, text, fn) { var b = el("button", cls, text); b.type = "button"; b.addEventListener("click", fn); return b; }
-  function track(name) { try { if (window.gtag) gtag("event", name, { event_category: "aptitude_test" }); } catch (e) {} }
+  function track(name) { try { if (window.gtag) gtag("event", name, { event_category: "aptitude_test", event_label: state.level }); } catch (e) {} }
   function figureFor(q) {
     return q.shape ? drawShape(q.shape) : q.rows ? drawCubes(q.rows) : q.faces ? drawNet(q.faces) : null;
   }
@@ -406,11 +450,11 @@
 
   var root, state, ticker;
 
-  function newPaper() {
+  function newPaper(mix) {
     var seen = [];
     try { seen = JSON.parse(localStorage.getItem(SEEN_KEY)) || []; } catch (e) {}
     if (!Array.isArray(seen)) seen = [];
-    var paper = pickPaper(seen).map(function (item) {
+    var paper = pickPaper(seen, mix).map(function (item) {
       var q = item.q, order = [0, 1, 2, 3];
       if (q.num) order.sort(function (a, b) {
         return parseFloat(String(q.o[a]).replace(/[^\d.]/g, "")) - parseFloat(String(q.o[b]).replace(/[^\d.]/g, ""));
@@ -422,9 +466,10 @@
     return paper;
   }
 
-  function start(timed) {
+  function start(level, timed) {
     clearInterval(ticker);
-    state = { paper: newPaper(), i: 0, deadline: timed ? Date.now() + MINUTES * 60000 : 0, timed: timed, late: false, began: Date.now(), seen: -1 };
+    var L = LEVELS[level];
+    state = { level: level, span: L.minutes * 60000, paper: newPaper(L.mix), i: 0, deadline: timed ? Date.now() + L.minutes * 60000 : 0, timed: timed, late: false, began: Date.now(), seen: -1 };
     document.body.classList.add("apt-on", "apt-began"); // hides the booking bar mid-test, and folds the hero away
     track("aptitude_start");
     if (timed) ticker = setInterval(tick, 500);
@@ -439,7 +484,7 @@
     var c = document.getElementById("aptClock");
     if (!c) return;
     c.lastChild.textContent = clock();
-    c.style.setProperty("--left", (state.deadline - Date.now()) / (MINUTES * 60000));
+    c.style.setProperty("--left", (state.deadline - Date.now()) / state.span);
     c.classList.toggle("low", state.deadline - Date.now() < 60000);
   }
   function go(i) { state.i = i; renderQuestion(); }
@@ -473,7 +518,7 @@
     head.appendChild(step);
     if (state.timed) {
       var t = el("span", "apt-clock"); t.appendChild(fig("apt-dial", '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle class="run" cx="12" cy="12" r="9" pathLength="1"/></svg>'));
-      t.appendChild(el("span", "", clock())); t.style.setProperty("--left", (state.deadline - Date.now()) / (MINUTES * 60000)); t.id = "aptClock"; t.setAttribute("role", "timer"); t.setAttribute("aria-label", "Time left");
+      t.appendChild(el("span", "", clock())); t.style.setProperty("--left", (state.deadline - Date.now()) / state.span); t.id = "aptClock"; t.setAttribute("role", "timer"); t.setAttribute("aria-label", "Time left");
       head.appendChild(t);
     }
     card.appendChild(head);
@@ -557,6 +602,7 @@
     var card = el("div", "apt-card apt-done");
     var h = el("h2", "apt-score", state.late ? "Time’s up. Here is your result" : "Your result");
     card.appendChild(h);
+    card.insertBefore(el("p", "apt-level", LEVELS[state.level].name + " test"), h);
     var summary = !top.length
       ? "A first attempt is a starting point, not a limit. These skills improve quickly with practice, and the explanations below are the best place to begin."
       : top.length === ORDER.length
@@ -620,7 +666,13 @@
     });
 
     var end = el("div", "apt-row center");
-    end.appendChild(button("apt-ghost", "Take it again", function () { start(state.timed); }));
+    end.appendChild(button("apt-ghost", "Take it again", function () { start(state.level, state.timed); }));
+    end.appendChild(button("apt-ghost", "Change class level", function () {
+      root.hidden = true; document.body.classList.remove("apt-began");
+      var intro = document.getElementById("aptIntro"); intro.hidden = false;
+      window.scrollTo({ top: 0, behavior: "instant" });
+      intro.querySelector("[data-level]").focus({ preventScroll: true });
+    }));
     var share = button("apt-ghost", "Share this test", function () {
       var text = "A free aptitude test: numbers, logic, words and shapes. No sign-up.";
       if (navigator.share) { navigator.share({ title: "Free Aptitude Test", text: text, url: TEST_URL }).catch(function () {}); return; }
@@ -697,7 +749,7 @@
         AREAS[s.area].careers.forEach(function (c) { if (careers.indexOf(c[0]) < 0) careers.push(c[0]); });
       });
       Promise.resolve().then(function () { return window.LumeAptitudeReport.download({
-        name: input.value, total: total, of: paper.length, took: took, summary: summary, careers: careers,
+        name: input.value, level: LEVELS[state.level].name, total: total, of: paper.length, took: took, summary: summary, careers: careers,
         date: new Date().toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" }),
         areas: scores.map(function (s) {
           var a = AREAS[s.area];
@@ -719,13 +771,14 @@
 
   function init() {
     root = document.getElementById("aptApp");
-    var go = document.getElementById("aptStart");
-    if (!root || !go) return;
-    go.addEventListener("click", function () {
-      var timed = !document.getElementById("aptUntimed").checked;
-      document.getElementById("aptIntro").hidden = true;
-      root.hidden = false;
-      start(timed);
+    if (!root) return;
+    Array.prototype.forEach.call(document.querySelectorAll("[data-level]"), function (b) {
+      b.addEventListener("click", function () {
+        var timed = !document.getElementById("aptUntimed").checked;
+        document.getElementById("aptIntro").hidden = true;
+        root.hidden = false;
+        start(b.getAttribute("data-level"), timed);
+      });
     });
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();

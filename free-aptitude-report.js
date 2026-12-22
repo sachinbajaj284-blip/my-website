@@ -107,7 +107,7 @@
       var hh = 15, ww = Math.min(R - L, cv.width / cv.height * hh);
       doc.addImage(cv.toDataURL("image/png"), "PNG", L, 37, ww, hh);
     }
-    text(d.of + " questions  |  numerical, logical, verbal and spatial reasoning" + (d.took ? "  |  finished in " + d.took : ""), L, 56, 8.8, MUTED);
+    text(d.level + " test  |  " + d.of + " questions" + (d.took ? "  |  finished in " + d.took : ""), L, 56, 8.8, MUTED);
 
     box(L, 63, 88, 66, WHITE, RULE); box(108, 63, 88, 66, WHITE, RULE);
     text("Score", L + 5, 71, 9, MUTED, "bold"); text("Shape of your result", 113, 71, 9, MUTED, "bold");
