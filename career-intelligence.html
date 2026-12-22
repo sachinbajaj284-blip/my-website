@@ -510,7 +510,7 @@ button,input,select{font:inherit}
           <span class="ca-source-pill">95+ careers · 50+ govt jobs</span>
           <span class="ca-source-pill">Reviewed by counsellors · Jun 2026</span>
         </div>
-        <div class="ca-mini-price">Free forever to explore. <b>Personal counsellor roadmap: ₹1,499</b> (optional).</div>
+        <div class="ca-mini-price">Free forever to explore. <b>Personal counsellor roadmap: ₹1,499</b> (optional, Full Clarity Report included).</div>
       </div>
     </section>
 
@@ -1306,7 +1306,7 @@ function openDetail(id){
     <div class="detail-section"><h4>Future Scope And AI Impact</h4><p><strong>Scope:</strong> ${esc(c.future)}<br><strong>AI impact:</strong> ${esc(c.ai)}</p></div>
     <div class="detail-section"><h4>Risks And Parent Note</h4><p><strong>Risks:</strong> ${esc(c.risks)}</p><p style="margin-top:8px;"><strong>Parent note:</strong> ${esc(c.parentNote)}</p></div>
     ${(()=>{const rel=relatedCareers(c);return rel.length?`<div class="detail-section"><h4>Careers Like This</h4><div class="related-grid">${rel.map(r=>`<button type="button" class="related-chip" data-detail="${esc(r.id)}"><b>${esc(r.title)}</b><span>${esc(r.sector)}</span></button>`).join("")}</div></div>`:"";})()}
-    <div class="detail-section"><h4>Next Step</h4><p>The detailed Lume roadmap maps class, stream, subject choices, colleges, cost, backup routes and a first 90-day action plan for your child — reviewed by a counsellor.</p><div style="display:grid;gap:8px;margin-top:12px;"><button class="ca-btn ghost" type="button" data-save="${esc(c.id)}">${shortlist.includes(c.id)?"♥ Saved to shortlist":"♡ Add to shortlist"}</button><button class="ca-btn ghost" type="button" data-print="${esc(c.id)}">⤓ Download this plan</button><button class="ca-btn gold" type="button" data-roadmap-pay="${esc(c.id)}">Get the personal roadmap · ₹1,499</button><a class="ca-btn ghost" href="${wa(c)}" target="_blank" rel="noopener">Ask on WhatsApp first</a></div></div>
+    <div class="detail-section"><h4>Next Step</h4><p>The detailed Lume roadmap maps class, stream, subject choices, colleges, cost, backup routes and a first 90-day action plan for your child — reviewed by a counsellor. The Full Clarity Report is included.</p><div style="display:grid;gap:8px;margin-top:12px;"><button class="ca-btn ghost" type="button" data-save="${esc(c.id)}">${shortlist.includes(c.id)?"♥ Saved to shortlist":"♡ Add to shortlist"}</button><button class="ca-btn ghost" type="button" data-print="${esc(c.id)}">⤓ Download this plan</button><button class="ca-btn gold" type="button" data-roadmap-pay="${esc(c.id)}">Get the personal roadmap · ₹1,499</button><a class="ca-btn ghost" href="${wa(c)}" target="_blank" rel="noopener">Ask on WhatsApp first</a></div></div>
   </div></div>`;
   openModal("detailModal");
 }
@@ -1451,7 +1451,7 @@ function startCareerRoadmapPayment(e, careerId){
     sku:"career-intelligence-roadmap",
     amount:1499,
     label:label,
-    returnUrl:"https://lumelive.co.in/payment-return.html?order_id={order_id}&sku=career-intelligence-roadmap&continue=%2Fcareer-intelligence.html%3Faccess%3Dassessment%23career-intelligence",
+    returnUrl:"https://lumelive.co.in/payment-return.html?order_id={order_id}&sku=career-intelligence-roadmap&continue=%2Ffull-clarity-report.html",
     notes:{career:item?item.title:String(careerId||"general")},
     onFallback:fallback
   });

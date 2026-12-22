@@ -42,7 +42,9 @@
   /* SKUs that open a tool/report the student can jump straight back into. */
   var SKU_LINKS = {
     'predictor-unlock': { href: 'predictor-report.html', cta: 'Open report' },
-    'student-full-report': { href: 'book-session.html', cta: 'View' }
+    'student-full-report': { href: 'book-session.html', cta: 'View' },
+    // The roadmap includes the Full Clarity Report.
+    'career-intelligence-roadmap': { href: 'full-clarity-report.html', cta: 'Open report' }
   };
   function skuLabel(sku) {
     if (SKU_LABELS[sku]) return SKU_LABELS[sku];
