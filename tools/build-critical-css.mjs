@@ -76,6 +76,9 @@ function collectCritical() {
   const walk = (rules, media) => {
     for (const rule of rules) {
       if (rule.type === CSSRule.STYLE_RULE) {
+        /* .animating exists only while the hero counters run, so whether it matches
+           depends on when this looks. Leaving it to index.css keeps runs identical. */
+        if (/\.animating\b/.test(rule.selectorText)) continue;
         /* Match on the base selector — an element cannot be :hover during a static
            measurement, but its hover rule is still needed to avoid a restyle. */
         const probe = rule.selectorText.split(',')
