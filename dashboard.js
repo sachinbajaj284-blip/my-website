@@ -43,7 +43,8 @@
   var SKU_LINKS = {
     'predictor-unlock': { href: 'predictor-report.html', cta: 'Open report' },
     'student-full-report': { href: 'book-session.html', cta: 'View' },
-    // The roadmap includes the Full Clarity Report.
+    // These include the Full Clarity Report.
+    'career-direction-session': { href: 'full-clarity-report.html', cta: 'Open report' },
     'career-intelligence-roadmap': { href: 'full-clarity-report.html', cta: 'Open report' }
   };
   function skuLabel(sku) {
