@@ -71,6 +71,11 @@ jobs:
       - name: Cashfree webhook
         run: npm run webhook:test
 
+      # Recomputes the free aptitude test's answer key, so a student is never
+      # told a right answer is wrong.
+      - name: Aptitude test answer key
+        run: npm run aptitude:test
+
       - name: JoSAA parser
         run: npm run josaa:test
 
