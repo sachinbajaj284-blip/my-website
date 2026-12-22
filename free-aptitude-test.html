@@ -29,7 +29,7 @@
 <meta name="twitter:image" content="https://lumelive.co.in/og/free-aptitude-test.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=Playfair+Display:ital,wght@0,700;0,800;1,700&display=swap" rel="stylesheet">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -82,7 +82,7 @@
      "name": "Is this aptitude test really free?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Yes. The full test, your score in each area and the explanation for every answer are free, with no sign-up and no payment."
+      "text": "Yes. The full test, your score in each area and the explanation for every answer are free, with no sign-up and no payment. So is the PDF report you can download at the end."
      }
     },
     {
@@ -216,7 +216,6 @@ img{max-width:100%;display:block}
 .apt-dot.done{background:#DADDF7;border-color:#DADDF7;color:var(--navy)}
 .apt-dot.now{border-color:var(--navy);color:var(--navy)}
 .apt-opt:focus-visible,.apt-next:focus-visible,.apt-ghost:focus-visible,.apt-dot:focus-visible,.startbtn:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-.apt-kicker{text-align:center;color:var(--mid);font-weight:700;font-size:.94rem}
 .apt-score{text-align:center;font-size:2.3rem;font-weight:900;letter-spacing:-.02em;line-height:1.2;margin:2px 0 8px}
 .apt-sub{text-align:center;color:#3a4252;max-width:500px;margin:0 auto}
 .apt-bars{display:grid;gap:18px;margin:26px 0}
@@ -240,6 +239,105 @@ img{max-width:100%;display:block}
 .apt-rev p{color:#3a4252;font-size:.94rem}
 .seo ul{margin:0 0 12px 20px}.seo a{color:var(--teal);font-weight:800}
 @media(max-width:560px){.areas{grid-template-columns:1fr}.apt-opts.figs{grid-template-columns:1fr 1fr}.apt-card,.introcard{padding:22px 16px}}
+body.apt-began .hero{padding:0;height:110px}.apt-began .hero-in{display:none}
+.apt-step{white-space:nowrap}
+/* look: paper background, serif display, one colour per area (--ac fill, --ai text) */
+body{overflow-x:clip;background:linear-gradient(#FFF8EA,#FDF3DF 60%,#FFF8EA)}
+.hero{padding:56px 18px 84px}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:42px 42px;animation:grid 14s linear infinite}
+.hero-in{max-width:1000px;text-align:left;display:grid;grid-template-columns:1fr 340px;gap:40px;align-items:center}
+.hero h1,.introcard h2,.apt-score,.apt-h3,.apt-pdf h3,.seo h2,.related h2{font-family:'Playfair Display',Georgia,serif;letter-spacing:0}
+.hero h1{font-size:clamp(2.3rem,5.6vw,3.7rem);font-weight:800;line-height:1.08;margin-bottom:16px;animation:rise .6s both}
+.hero h1 em{color:#F6C85A;display:block}
+.hero p{margin:0;font-size:1.08rem;animation:rise .6s .1s both}
+.meta{justify-content:flex-start;gap:10px;animation:rise .6s .2s both}
+.meta span{border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.08);border-radius:999px;padding:7px 15px;color:#fff;font-size:.86rem}
+.jig{width:100%;overflow:visible;animation:float 7s 1.8s ease-in-out infinite;filter:drop-shadow(0 22px 34px rgba(0,0,0,.35))}
+.pc{animation:fit .9s cubic-bezier(.3,1.3,.5,1) both;transform-box:fill-box;transform-origin:center}
+.pc path{stroke:#20205A;stroke-width:3;stroke-linejoin:round}
+.gl{fill:none;stroke:#fff;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+.pc .gl *{stroke-width:inherit}
+.p1{--f:translate(-70px,-50px) rotate(-22deg);animation-delay:.25s}.p2{--f:translate(80px,-40px) rotate(26deg);animation-delay:.45s}
+.p3{--f:translate(60px,70px) rotate(-20deg);animation-delay:.65s}.p4{--f:translate(-80px,60px) rotate(24deg);animation-delay:.85s}
+.main{margin-top:-46px;max-width:796px}
+.introcard,.apt-card{border:0;box-shadow:0 24px 60px rgba(74,52,10,.13)}
+.introcard{padding:34px 32px;animation:rise .6s .25s both}
+.introcard h2{font-size:1.6rem;font-weight:800;margin-bottom:18px}
+.introcard p{margin:0 0 22px;max-width:none}
+.areas{gap:12px}
+.areas li{display:flex;gap:14px;align-items:center;background:color-mix(in srgb,var(--ac) 11%,#fff);border-radius:16px;padding:14px 16px;animation:rise .5s both}
+.areas li:nth-child(1){animation-delay:.4s}.areas li:nth-child(2){animation-delay:.5s}.areas li:nth-child(3){animation-delay:.6s}.areas li:nth-child(4){animation-delay:.7s}
+.areas b{color:var(--ai);font-size:1.05rem}.areas span{color:#4A5361}
+.apt-ic{flex:none;width:46px;height:46px;border-radius:13px;background:var(--ac);display:grid;place-items:center}
+.apt-ic svg{width:30px;height:30px;fill:none;stroke:#fff;stroke-width:3.6;stroke-linecap:round;stroke-linejoin:round}
+.go{display:flex;align-items:center;gap:12px 24px;flex-wrap:wrap}.untimed{margin:0}
+.apt-card{position:relative;padding:28px 30px}
+.apt-ask{animation:next .35s cubic-bezier(.2,.8,.3,1) both}.apt-ask.rev{animation-name:prev}
+.apt-prog{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:20px}
+.apt-prog span{height:8px;border-radius:9px;background:color-mix(in srgb,var(--ac) 20%,#fff);overflow:hidden}
+.apt-prog i{display:block;height:100%;background:var(--ac);transform-origin:left;transition:transform .4s;border-radius:9px}
+.apt-area{display:inline-flex;align-items:center;gap:9px;background:none;color:var(--ai);padding:0;font-size:1rem}
+.apt-area .apt-ic{width:34px;height:34px;border-radius:10px}.apt-area .apt-ic svg{width:22px;height:22px}
+.apt-clock{display:inline-flex;align-items:center;gap:8px}
+.apt-dial svg{display:block;width:26px;height:26px;fill:none;stroke-width:4;transform:rotate(-90deg)}
+.apt-dial circle{stroke:#E7E8F5}.apt-dial .run{stroke:var(--ac);stroke-dasharray:var(--left,1) 1}
+.low .apt-dial .run{stroke:#B3261E}.low .apt-dial{animation:beat 1s infinite}
+.apt-q{font-size:1.28rem}
+.apt-fig{background:color-mix(in srgb,var(--ac,#2A9488) 8%,#fff)}
+.apt-ask .apt-fig svg{animation:pop .45s .08s both}
+.apt-opt{transition:border-color .15s,background .15s,transform .15s;animation:rise .35s both}
+.apt-opt:nth-child(1){animation-delay:.05s}.apt-opt:nth-child(2){animation-delay:.1s}.apt-opt:nth-child(3){animation-delay:.15s}.apt-opt:nth-child(4){animation-delay:.2s}
+.apt-opt b{background:color-mix(in srgb,var(--ac) 16%,#fff);color:var(--ai);transition:background .15s}
+@media(hover:hover){.apt-opt:hover{border-color:var(--ac);transform:translateY(-2px)}}
+.apt-opt[aria-pressed=true]{border-color:var(--ac);background:color-mix(in srgb,var(--ac) 11%,#fff);box-shadow:inset 0 0 0 1px var(--ac)}
+.apt-opt[aria-pressed=true] b{background:var(--ai);color:#fff;animation:beat .3s}
+.apt-dot{transition:background .2s}
+.apt-dot.done{background:color-mix(in srgb,var(--ac) 28%,#fff);border-color:transparent;color:var(--ai)}
+.apt-dot.now{border-color:var(--navy);color:var(--navy)}
+.apt-done{overflow:hidden;animation:rise .5s both}
+.apt-score{font-size:2.6rem;color:var(--navy)}
+.apt-charts{display:grid;grid-template-columns:1fr 1.35fr;gap:16px;align-items:center;margin:22px 0 4px}
+.apt-charts svg{display:block;width:100%;max-height:230px}
+.apt-ring circle{fill:none;stroke-width:22}.apt-ring .base{stroke:#F0EADB}
+.apt-ring .arc{stroke-dasharray:var(--len) 2;animation:sweep .7s ease-out both}
+.apt-ring .big{font:800 52px 'Playfair Display',Georgia,serif;fill:#20205A}.apt-ring .of{font:600 15px Inter,Arial,sans-serif;fill:#5A6472}
+.apt-radar .web{fill:none;stroke:#E3DAC4}.apt-radar .you{fill:rgba(75,79,196,.2);stroke:#4B4FC4;stroke-width:2.5;stroke-linejoin:round}
+.apt-radar text{font:800 14px Inter,Arial,sans-serif}
+.apt-radar .grow{transform-origin:150px 100px;animation:grow .9s .4s cubic-bezier(.3,1.3,.5,1) both}
+.apt-bars{grid-template-columns:1fr 1fr;gap:14px;margin:22px 0}
+.apt-bar{grid-template-columns:auto 1fr auto;grid-template-rows:auto auto;column-gap:12px;align-items:center;align-content:start;background:color-mix(in srgb,var(--ac) 9%,#fff);border-radius:16px;padding:16px;animation:rise .5s .3s both}
+.apt-bar .apt-ic{grid-row:1/3;width:42px;height:42px}.apt-bar b{color:var(--navy);line-height:1.3}
+.apt-bar .apt-num{color:var(--ai);font-size:1.1rem}.apt-verdict{grid-column:2/4;color:var(--ai);line-height:1.3}
+.apt-track{background:#fff;margin:12px 0 8px}.apt-track i{background:var(--ac);transform-origin:left;animation:bar .9s .5s cubic-bezier(.2,.8,.3,1) both}
+.apt-bar small{color:#4A5361;line-height:1.5}
+.apt-pdf{display:grid;grid-template-columns:130px 1fr;gap:26px;align-items:center;background:linear-gradient(135deg,#20205A,#3A3DAA);color:#fff;border-radius:20px;padding:26px 28px}
+.apt-sheet svg{display:block;width:100%;animation:float 5s ease-in-out infinite}
+.apt-pdf h3{font-size:1.4rem;margin-bottom:4px}.apt-pdf p{font-size:.95rem;color:rgba(255,255,255,.88)}
+.apt-pdf label{display:block;font-size:.88rem;font-weight:700;margin:14px 0 12px}
+.apt-pdf input{display:block;width:100%;max-width:340px;margin-top:6px;padding:12px 14px;border:0;border-radius:11px;font:600 1rem Inter,Arial,sans-serif;color:var(--ink)}
+.apt-dl{cursor:pointer;border:0;border-radius:999px;background:var(--cta);color:#3D2600;font:800 1rem Inter,Arial,sans-serif;padding:15px 26px;transition:transform .15s}
+.apt-dl:hover{transform:translateY(-2px)}.apt-dl:disabled{opacity:.7;cursor:wait}
+.apt-pdf input:focus-visible,.apt-dl:focus-visible{outline:3px solid #F6C85A;outline-offset:3px}
+.apt-msg{margin-top:10px;min-height:1.5em}
+.apt-h3{font-size:1.3rem}
+.apt-confetti{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.apt-confetti i{position:absolute;top:-20px;width:9px;height:15px;border-radius:2px;animation:fall 2.8s ease-in both}
+.seo h2{font-size:1.5rem}
+@keyframes grid{to{background-position:42px 42px}}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+@keyframes next{from{opacity:0;transform:translateX(26px)}}
+@keyframes prev{from{opacity:0;transform:translateX(-26px)}}
+@keyframes pop{from{opacity:0;transform:scale(.8)}}
+@keyframes grow{from{opacity:0;transform:scale(.1)}}
+@keyframes bar{from{transform:scaleX(0)}}
+@keyframes sweep{from{stroke-dasharray:0 2}}
+@keyframes beat{50%{transform:scale(1.14)}}
+@keyframes float{50%{transform:translateY(-10px)}}
+@keyframes fit{from{opacity:0;transform:var(--f)}}
+@keyframes fall{to{transform:translate(var(--x),900px) rotate(var(--r));opacity:0}}
+@media(max-width:820px){.hero{padding:38px 18px 76px}.hero-in{grid-template-columns:1fr;gap:26px}.jig{width:170px;margin:auto}}
+@media(max-width:560px){.apt-step span{display:none}.introcard{padding:26px 18px}.apt-card{padding:22px 18px}.apt-bars,.apt-charts,.apt-pdf{grid-template-columns:1fr}.apt-pdf{padding:24px 20px}.apt-sheet svg{width:96px}.apt-dl{width:100%}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.apt-confetti{display:none}}
 </style>
 </head>
 <body>
@@ -253,11 +351,26 @@ img{max-width:100%;display:block}
   </div>
 </div></nav>
 
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-num" viewBox="0 0 48 48"><path d="M36 11 12 37"/><circle cx="14.5" cy="14.5" r="5.5"/><circle cx="33.5" cy="33.5" r="5.5"/></symbol>
+  <symbol id="i-log" viewBox="0 0 48 48"><path d="M24 15v7m0 0H12v8m12-8h12v8"/><circle cx="24" cy="10.5" r="4.5"/><circle cx="12" cy="35" r="5"/><circle cx="36" cy="35" r="5"/></symbol>
+  <symbol id="i-ver" viewBox="0 0 48 48"><path d="M10 9h28a3 3 0 0 1 3 3v18a3 3 0 0 1-3 3H23l-9 8v-8h-4a3 3 0 0 1-3-3V12a3 3 0 0 1 3-3zM15 18h18M15 25h11"/></symbol>
+  <symbol id="i-spa" viewBox="0 0 48 48"><path d="M24 6 40 15v18l-16 9-16-9V15zM8 15l16 9 16-9M24 24v18"/></symbol>
+  <symbol id="i-report" viewBox="0 0 120 140"><rect x="24" y="16" width="84" height="116" rx="6" fill="#F6C85A" transform="rotate(5 66 74)"/><rect x="14" y="10" width="84" height="116" rx="6" fill="#fff" stroke="#20205A" stroke-width="2.5"/><circle cx="38" cy="38" r="12" fill="none" stroke="#E7E8F5" stroke-width="6"/><path d="M38 26a12 12 0 1 1-11.4 8.3" fill="none" stroke="#4B4FC4" stroke-width="6"/><path d="M60 31h26M60 41h18" stroke="#B9BBD6" stroke-width="4" stroke-linecap="round"/><path d="M26 66h54" stroke="#4B4FC4" stroke-width="6" stroke-linecap="round"/><path d="M26 80h40" stroke="#E0A838" stroke-width="6" stroke-linecap="round"/><path d="M26 94h60" stroke="#D65C87" stroke-width="6" stroke-linecap="round"/><path d="M26 108h32" stroke="#2A9488" stroke-width="6" stroke-linecap="round"/></symbol>
+</svg>
 <header class="hero">
   <div class="hero-in">
-    <h1>Free Aptitude Test</h1>
-    <p>Find out how you handle numbers, logic, words and shapes. You get a score for each area and an explanation for every answer.</p>
-    <div class="meta"><span>20 questions</span><span>15 minutes</span><span>No sign-up</span></div>
+    <div>
+      <h1>Free Aptitude Test <em>for students</em></h1>
+      <p>Find out how you handle numbers, logic, words and shapes. You get a score for each area, every answer explained, and a PDF report to keep.</p>
+      <div class="meta"><span>20 questions</span><span>15 minutes</span><span>No sign-up</span></div>
+    </div>
+    <svg class="jig" viewBox="50 50 300 300" aria-hidden="true">
+      <g class="pc p1"><path d="M92 70H200V121A20 20 0 1 1 200 149V200H149A20 20 0 1 0 121 200H70V92A22 22 0 0 1 92 70Z" fill="#6469E0"/><svg class="gl" x="94" y="92" width="60" height="60"><use href="#i-num"/></svg></g>
+      <g class="pc p2"><path d="M200 70H308A22 22 0 0 1 330 92V200H279A20 20 0 1 1 251 200H200V149A20 20 0 1 0 200 121Z" fill="#E0A838"/><svg class="gl" x="251" y="92" width="60" height="60"><use href="#i-log"/></svg></g>
+      <g class="pc p3"><path d="M200 200H251A20 20 0 1 0 279 200H330V308A22 22 0 0 1 308 330H200V279A20 20 0 1 1 200 251Z" fill="#2FA396"/><svg class="gl" x="246" y="250" width="60" height="60"><use href="#i-spa"/></svg></g>
+      <g class="pc p4"><path d="M70 200H121A20 20 0 1 1 149 200H200V251A20 20 0 1 0 200 279V330H92A22 22 0 0 1 70 308Z" fill="#D65C87"/><svg class="gl" x="89" y="250" width="60" height="60"><use href="#i-ver"/></svg></g>
+    </svg>
   </div>
 </header>
 
@@ -265,14 +378,14 @@ img{max-width:100%;display:block}
   <div id="aptIntro" class="introcard">
     <h2>Five questions in each area</h2>
     <ul class="areas">
-      <li><b>Numerical</b><span>Percentages, ratios, averages</span></li>
-      <li><b>Logical</b><span>Series, codes, deductions</span></li>
-      <li><b>Verbal</b><span>Vocabulary, grammar, meaning</span></li>
-      <li><b>Spatial</b><span>Turning shapes, folding cubes</span></li>
+      <li style="--ac:#4B4FC4;--ai:#3A3DAA"><div class="apt-ic"><svg aria-hidden="true"><use href="#i-num"/></svg></div><div><b>Numerical</b><span>Percentages, ratios, averages</span></div></li>
+      <li style="--ac:#E0A838;--ai:#845600"><div class="apt-ic"><svg aria-hidden="true"><use href="#i-log"/></svg></div><div><b>Logical</b><span>Series, codes, deductions</span></div></li>
+      <li style="--ac:#D65C87;--ai:#A8325F"><div class="apt-ic"><svg aria-hidden="true"><use href="#i-ver"/></svg></div><div><b>Verbal</b><span>Vocabulary, grammar, meaning</span></div></li>
+      <li style="--ac:#2A9488;--ai:#1B6E65"><div class="apt-ic"><svg aria-hidden="true"><use href="#i-spa"/></svg></div><div><b>Spatial</b><span>Turning shapes, folding cubes</span></div></li>
     </ul>
-    <p style="margin:0 0 22px;max-width:none">Keep a pen and paper nearby. You can skip a question and come back, and there is no negative marking.</p>
-    <button id="aptStart" class="startbtn" type="button">Start the test &rarr;</button>
-    <label class="untimed"><input type="checkbox" id="aptUntimed"> Take it without a timer</label>
+    <p>Keep a pen and paper nearby. You can skip a question and come back, and there is no negative marking.</p>
+    <div class="go"><button id="aptStart" class="startbtn" type="button">Start the test &rarr;</button>
+    <label class="untimed"><input type="checkbox" id="aptUntimed"> Take it without a timer</label></div>
     <noscript><p>This test needs JavaScript. Please turn it on in your browser and reload the page.</p></noscript>
   </div>
   <div id="aptApp" hidden></div>
@@ -290,7 +403,7 @@ img{max-width:100%;display:block}
   <p>This is a practice test. It has not been standardised on a large group of students, so it gives no percentile or IQ, and it should not decide a stream or career on its own. Your answers stay in your browser and we do not store them.</p>
 
   <h2>Questions people ask</h2>
-  <div class="faq-item"><h3>Is this aptitude test really free?</h3><p>Yes. The full test, your score in each area and the explanation for every answer are free, with no sign-up and no payment.</p></div>
+  <div class="faq-item"><h3>Is this aptitude test really free?</h3><p>Yes. The full test, your score in each area and the explanation for every answer are free, with no sign-up and no payment. So is the PDF report you can download at the end.</p></div>
   <div class="faq-item"><h3>How long does it take?</h3><p>Up to 15 minutes for 20 questions. If you would rather not race the clock, tick the option to take it without a timer.</p></div>
   <div class="faq-item"><h3>Who is it for?</h3><p>Students from Class 9 upwards, college students preparing for placements, and anyone who wants to practise. The maths stays at school level.</p></div>
   <div class="faq-item"><h3>Does the score tell me which career to choose?</h3><p>No. It shows how you did on 20 questions today. A good career decision also looks at your interests, values, marks and circumstances, which is what the free Career Snapshot and a counselling session are for.</p></div>
@@ -317,6 +430,7 @@ img{max-width:100%;display:block}
 <script>document.getElementById('yr').textContent=new Date().getFullYear();</script>
 <script src="lume-referral.js" defer></script>
 <script src="site-anim.js" defer></script>
+<script src="free-aptitude-report.js" defer></script>
 <script src="free-aptitude-test.js" defer></script>
 </body>
 </html>
