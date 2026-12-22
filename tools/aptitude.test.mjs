@@ -15,7 +15,7 @@ import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const { AREAS, ORDER, PER_AREA, turn, flip, normal } =
+const { AREAS, ORDER, PER_AREA, MIX, pickPaper, turn, flip, normal } =
   createRequire(import.meta.url)(path.join(ROOT, 'free-aptitude-test.js'));
 
 let passed = 0;
@@ -35,27 +35,87 @@ test('every question has four different options and an explanation', () => {
   }
 });
 
-test('numerical answers are right', () => {
-  const want = [
-    ['shirt marked', 800 * 0.75 * 1.05], ['12 workers', 12 * 15 / 20], ['150 m long', 150 / 9 * 3.6],
-    ['average of five', 5 * 18 - 4 * 16], ['trader', (600 - 480) / 480 * 100],
-    ['compounded', 10000 * 1.1 ** 2 - 10000], ['72, 65 and 80', 4 * 75 - 72 - 65 - 80],
-  ];
-  for (const [text, value] of want) {
-    const q = bank('numerical').find(x => x.q.includes(text));
-    assert.ok(Math.abs(num(q.o[0]) - value) < 1e-6, `${text}: ${q.o[0]} vs ${value}`);
+// "3/28" or "₹1,200" or "4.5 hours" -> a number
+const value = s => /^\d+\/\d+$/.test(s) ? s.split('/').reduce((a, b) => a / b) : num(s);
+const find = (area, text) => {
+  const hits = bank(area).filter(x => x.q.includes(text));
+  assert.equal(hits.length, 1, `${text}: ${hits.length} matches`);
+  return hits[0];
+};
+
+test('the bank has 10 easy, 10 medium and 5 hard questions per area, none repeated', () => {
+  for (const a of ORDER) {
+    assert.deepEqual([1, 2, 3].map(l => bank(a).filter(q => q.lv === l).length), [10, 10, 5], a);
+    const ids = bank(a).map(q => q.q + JSON.stringify(q.cells || q.rows || q.faces || ''));
+    assert.equal(new Set(ids).size, ids.length, a);
   }
-  const ratio = bank('numerical').find(x => x.q.includes('3 : 2'));
-  assert.equal(ratio.o[0], `${45 * 3 / 5} : ${45 * 2 / 5 + 5}`);
 });
 
-test('number series continue by their second difference', () => {
-  const series = bank('logical').filter(q => q.q.startsWith('What comes next'));
-  assert.equal(series.length, 2);
-  for (const q of series) {
-    const s = q.q.match(/\d+/g).map(Number), n = s.length;
-    assert.equal(num(q.o[0]), s[n - 1] + (s[n - 1] - s[n - 2]) + (s[2] - 2 * s[1] + s[0]));
+test('five tests in a row share no question, and every test has the same mix', () => {
+  const seen = [], shown = new Set();
+  for (let n = 0; n < 12; n++) {
+    if (n % 5 === 0) shown.clear();
+    const paper = pickPaper(seen);
+    assert.equal(paper.length, ORDER.length * PER_AREA);
+    for (const a of ORDER) for (const l of [1, 2, 3])
+      assert.equal(paper.filter(p => p.area === a && p.q.lv === l).length, MIX[l]);
+    for (const p of paper) { assert.ok(!shown.has(p.q), 'repeat: ' + p.q.q); shown.add(p.q); }
   }
+});
+
+test('numerical answers are right', () => {
+  const want = [
+    ['12 workers', 12 * 15 / 20], ['trader', (600 - 480) / 480 * 100], ['72, 65 and 80', 4 * 75 - 72 - 65 - 80],
+    ['15% of 240', .15 * 240], ['180 km', 180 / 3 * 5], ['Three-quarters', .75 * 64], ['6 notebooks', 150 / 6 * 10],
+    ['recipe', 2 / 5 * 20], ['12, 18 and 30', (12 + 18 + 30) / 3], ['jacket', (2000 - 1700) / 2000 * 100],
+    ['shirt marked', 800 * .75 * 1.05], ['150 m long', 150 / 9 * 3.6], ['average of five', 5 * 18 - 4 * 16],
+    ['compounded', 10000 * 1.1 ** 2 - 10000], ['simple interest', 5000 * .08 * 3], ['12 m long', Math.hypot(12, 5)],
+    ['₹500 item', 500 * 1.2 * .8], ['One tap', 1 / (1 / 6 + 1 / 3)], ['Two trains', 240 / ((48 + 60) / 3.6)],
+    ['red and 5 blue', 3 / 8 * 2 / 7], ['Bala', 1 - 6 * (1 / 12 + 1 / 18)], ['40% above cost', (1.4 * .85 - 1) * 100],
+    ['mother is 4 times', [...Array(99).keys()].find(d => d && 4 * d + 20 === 2 * (d + 20))],
+    ['milk and water', [...Array(99).keys()].find(x => Math.abs((4 + x) / (40 + x) - .2) < 1e-9)],
+  ];
+  for (const [text, v] of want) {
+    const q = find('numerical', text);
+    assert.ok(Math.abs(value(q.o[0]) - v) < 1e-6, `${text}: ${q.o[0]} vs ${v}`);
+    for (const o of q.o.slice(1)) assert.ok(Math.abs(value(o) - v) > 1e-6, `${text}: ${o} is right too`);
+  }
+  assert.equal(find('numerical', '3 : 2').o[0], `${45 * 3 / 5} : ${45 * 2 / 5 + 5}`);
+  assert.equal(want.length + 1, bank('numerical').length, 'a numerical question is not checked');
+});
+
+test('series, codes and dates are right', () => {
+  const next = {
+    '3, 6, 11': s => s.at(-1) + 11, '2, 6, 12': s => s.at(-1) + 12, '81, 27': s => s.at(-1) / 3,
+    '5, 11, 23': s => s.at(-1) * 2 + 1, '4, 6, 12, 14': s => s.at(-1) * 2,
+  };
+  for (const [text, f] of Object.entries(next)) {
+    const q = find('logical', text);
+    assert.equal(num(q.o[0]), f(q.q.match(/\d+/g).map(Number)));
+  }
+  const s = [4, 9, 16, 20, 25];
+  assert.equal(num(find('logical', 'does not belong').o[0]), s.find(n => !Number.isInteger(Math.sqrt(n))));
+  assert.equal(find('logical', 'as DBU').o[0], [...'DOG'].map(c => String.fromCharCode(c.charCodeAt(0) + 1)).join(''));
+  assert.equal(find('logical', 'as 214').o[0], [...'FACE'].map(c => c.charCodeAt(0) - 64).join(''));
+  assert.equal(find('logical', 'A, C, E, G').o[0], 'I');
+  assert.equal(num(find('logical', '7th from the front').o[0]), 7 + 14 - 1);
+  const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  assert.equal(find('logical', '1 March').o[0], days[(1 + 31) % 7]);
+  assert.equal(find('logical', 'yesterday was Tuesday').o[0], days[2 + 3]);
+});
+
+test('the row and truth-teller puzzles have exactly one solution', () => {
+  const orders = a => a.length < 2 ? [a] : a.flatMap((x, i) => orders(a.filter((_, j) => j !== i)).map(r => [x, ...r]));
+  const rows = orders([...'PQRST']).filter(r => r[0] === 'P' && r[2] === 'R' &&
+    Math.abs(r.indexOf('S') - r.indexOf('P')) === 1 && ![0, 4].includes(r.indexOf('T')));
+  assert.deepEqual([...new Set(rows.map(r => r[4]))], [find('logical', 'sit in a row').o[0]]);
+  const truth = [];
+  for (let n = 0; n < 8; n++) {
+    const [a, b, c] = [n & 1, n & 2, n & 4].map(Boolean);
+    if (a === !b && b === !c && c === (!a && !b)) truth.push([a && 'Anu', b && 'Biju', c && 'Chitra'].filter(Boolean).join());
+  }
+  assert.deepEqual(truth, ['Biju']);
+  assert.equal(find('logical', 'always lies').o[0], 'Only Biju');
 });
 
 test('only the first rotation option is a turn of the shape', () => {
@@ -68,6 +128,11 @@ test('only the first rotation option is a turn of the shape', () => {
 test('only the first mirror option is the left-right reflection', () => {
   for (const q of bank('spatial').filter(q => q.kind === 'mirror'))
     assert.deepEqual(q.cells.map(c => key(c) === key(flip(q.shape))), [true, false, false, false]);
+});
+
+test('only the first water option is the top-bottom reflection', () => {
+  for (const q of bank('spatial').filter(q => q.kind === 'water'))
+    assert.deepEqual(q.cells.map(c => key(c) === key(q.shape.map(([x, y]) => [x, -y]))), [true, false, false, false]);
 });
 
 test('cube stacks add up and hide nothing', () => {
