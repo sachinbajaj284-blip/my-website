@@ -405,6 +405,15 @@
     for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; }
     return a;
   }
+
+  // The message a student can choose to send to a counsellor
+  function whatsappText(name, level, scores, total, of) {
+    name = String(name || "").trim();
+    return ["Hi Lume Live! I took the free aptitude test and would like a counsellor to look at my result.", ""]
+      .concat(name ? ["Name: " + name] : [], ["Level: " + level, "Score: " + total + " out of " + of],
+        scores.map(function (s) { return AREAS[s.area].name + ": " + s.right + " out of " + s.of; })).join("\n");
+  }
+
   // Picks the questions for one test as [{ area, q }], easiest first in each
   // area. `seen` lists the ids already shown and is updated in place.
   function pickPaper(seen, mix) {
@@ -426,7 +435,7 @@
   }
 
   if (typeof module !== "undefined" && module.exports) {
-    module.exports = { AREAS: AREAS, ORDER: ORDER, PER_AREA: PER_AREA, LEVELS: LEVELS, pickPaper: pickPaper, turn: turn, flip: flip, normal: normal };
+    module.exports = { AREAS: AREAS, ORDER: ORDER, PER_AREA: PER_AREA, LEVELS: LEVELS, whatsappText: whatsappText, pickPaper: pickPaper, turn: turn, flip: flip, normal: normal };
     return;
   }
 
@@ -631,6 +640,8 @@
     card.appendChild(bars);
     card.appendChild(reportBox(scores, total, top, summary, state.late || !state.timed ? "" : took + (took === 1 ? " minute" : " minutes")));
 
+    card.appendChild(counsellorBox(scores, total));
+
     if (top.length && top.length < ORDER.length) {
       card.appendChild(el("h3", "apt-h3", top.length > 1 ? "Careers that use these skills" : "Careers that use this skill"));
       var seen = {}, chips = el("div", "apt-chips");
@@ -646,7 +657,7 @@
 
     var row = el("div", "apt-row center");
     var snap = el("a", "apt-next", "Now check your interests, free"); snap.href = "assessment.html#free-test";
-    var book = el("a", "apt-ghost", "Talk it through with a counsellor"); book.href = "book-session.html";
+    var book = el("a", "apt-ghost", "Book a counselling session"); book.href = "book-session.html";
     row.appendChild(snap); row.appendChild(book); card.appendChild(row);
 
     card.appendChild(el("h3", "apt-h3", "Check your answers"));
@@ -728,6 +739,23 @@
     }
     card.appendChild(c);
     setTimeout(function () { c.remove(); }, 4000);
+  }
+
+  /* ---- send to a counsellor ---- */
+  function counsellorBox(scores, total) {
+    var box = el("div", "apt-wa");
+    box.appendChild(el("h3", "", "Want a counsellor to look at this?"));
+    box.appendChild(el("p", "", "This opens WhatsApp with your class level, your scores and your name if you typed it above. Your scores reach us only when you press send there. You can attach your PDF report too."));
+    // A button, not a link: analytics records the address of clicked links, and this one holds scores.
+    box.appendChild(button("apt-send", "Send to a counsellor on WhatsApp", function () {
+      track("aptitude_whatsapp");
+      var name = document.querySelector(".apt-pdf input").value;
+      var url = "https://wa.me/917015671280?text=" + encodeURIComponent(whatsappText(name, LEVELS[state.level].name, scores, total, state.paper.length));
+      var w = window.open(url, "_blank");
+      if (w) w.opener = null; else window.location.href = url; // pop-up blocked
+    }));
+    box.appendChild(el("p", "apt-wa-note", "Under 18? Please check with a parent first."));
+    return box;
   }
 
   /* ---- PDF ---- */
