@@ -25,13 +25,14 @@ Contact: hello@lumelive.co.in · +91-7015671280
 - Evidence-based assessment: built on Holland's RIASEC framework; Lume Live does not offer DMIT or fingerprint-based "tests".
 - Government-job pathways (UPSC, SSC, banking, railways, defence, state services) are covered alongside private careers.
 - Bilingual: English and Hindi (Hindi homepage and Hindi stream-selector quiz).
-- Free first: 12 free tools and 1,040+ free guides, usable with no signup or payment.
+- Free first: 13 free tools and 1,040+ free guides, usable with no signup or payment.
 - Privacy: wellbeing and mental-health pages carry no advertising pixel.
 
 ## Free tools (no signup, no payment)
 
 - [Free 60-second career snapshot](https://lumelive.co.in/assessment.html)
 - [Stream selector quiz](https://lumelive.co.in/stream-selector.html) and [in Hindi](https://lumelive.co.in/stream-selector-hi.html): names the subject combination after Class 10.
+- [Free aptitude test](https://lumelive.co.in/free-aptitude-test.html): 20 numerical, logical, verbal and spatial questions, with every answer explained.
 - [Career Explorer](https://lumelive.co.in/career-explorer.html): 355+ "how to become" career guides with stream, exams, salary and fit.
 - [Compare careers](https://lumelive.co.in/compare-careers.html): any two careers side by side.
 - [JoSAA college predictor](https://lumelive.co.in/college-predictor.html) (JEE rank) · [NEET college predictor](https://lumelive.co.in/neet-college-predictor.html) · [CUET college predictor](https://lumelive.co.in/cuet-college-predictor.html)
