@@ -15,7 +15,7 @@ import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const { AREAS, ORDER, PER_AREA, LEVELS, pickPaper, turn, flip, normal } =
+const { AREAS, ORDER, PER_AREA, LEVELS, pickPaper, whatsappText, turn, flip, normal } =
   createRequire(import.meta.url)(path.join(ROOT, 'free-aptitude-test.js'));
 
 let passed = 0;
@@ -42,6 +42,14 @@ const find = (area, text) => {
   assert.equal(hits.length, 1, `${text}: ${hits.length} matches`);
   return hits[0];
 };
+
+test('the WhatsApp message holds the level and scores, and a name only if given', () => {
+  const scores = ORDER.map((area, i) => ({ area, right: i + 1, of: 5 }));
+  const msg = whatsappText('  Asha & Ravi ', 'Class 9–10', scores, 10, 20);
+  assert.match(msg, /\nName: Asha & Ravi\nLevel: Class 9–10\nScore: 10 out of 20\n/);
+  for (const s of scores) assert.ok(msg.includes(`${AREAS[s.area].name}: ${s.right} out of 5`));
+  assert.ok(!whatsappText('  ', 'Class 9–10', scores, 10, 20).includes('Name'));
+});
 
 test('the bank has 10 easy, 10 medium and 10 hard questions per area, none repeated', () => {
   for (const a of ORDER) {
