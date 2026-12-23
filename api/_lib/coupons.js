@@ -511,7 +511,7 @@ const DEFAULT_COUPONS = [
       free shop for whoever types the code.
     */
     is_active: true,
-    restricted_to_email_hashes: ["035869a740d65bea93e87c8529b858f34bec07ead4c5aee9e91edd9c16b424ad"],
+    restricted_to_email_hashes: ["ea937cc6801a056f49a27c6e9f01e1662232b977f2de7e79ba167cce8ebc809d"],
     restricted_to_emails: [],
     expiration_date: null,
     usage_limit: null,
