@@ -227,7 +227,7 @@ await test("only the intended codes are live", () => {
   // RESULTS300 is a seasonal advertised offer (retires on expiration_date);
   // SEATS100 is an advertised offer capped at 100 uses.
   // FIRST50 is the live, promoted first-session acquisition offer.
-  assert.deepEqual(live, ["FIRST50", "RESULTS300", "SEATS100", "FRIEND100"]);
+  assert.deepEqual(live, ["FIRST50", "RESULTS300", "SEATS100", "FRIEND100", "LUMEDEMO"]);
 });
 
 await test("CLARITY100 cannot go live without the account it was issued to", () => {
@@ -914,7 +914,7 @@ await test("LUMEDEMO refuses two addresses in one go", async () => {
 
   // And the code is still unissued, rather than half-issued.
   const q = await quote({ code: "LUMEDEMO", packId: "student-full-report", customer: { phone: "9833333333", email: "a@example.com" } });
-  assert.equal(q.reason, "inactive");
+  assert.equal(q.reason, "not_invited");
 });
 
 await test("a capped code still refuses before a dry run reports success", async () => {
@@ -1057,28 +1057,81 @@ await test("seeding reports which codes are live at checkout", async () => {
   // CLARITY100 is a one-use invitation code and is never promoted, and
   // FRIEND100 is gated on having been referred. RESULTS300 and SEATS100 are
   // handed out directly. FIRST50 is the live, promoted first-session offer.
-  assert.deepEqual(r.live, ["FIRST50", "RESULTS300", "SEATS100", "FRIEND100"]);
+  assert.deepEqual(r.live, ["FIRST50", "RESULTS300", "SEATS100", "FRIEND100", "LUMEDEMO"]);
 });
 
 console.log("\nthe demo account");
 
 // LUMEDEMO as it ships, and LUMEDEMO as it behaves once issued. The
 // second is built by hand here rather than written into the catalogue on
-// purpose: the recipient's address is issued onto the Firestore document
-// and must never appear in this repo, tests included.
+// purpose: the catalogue names the recipient by hash only. The address
+// must never appear in this repo, tests included.
 const demoParked = DEFAULT_COUPONS.find(c => c.code === "LUMEDEMO");
 const demoIssued = normalizeCoupon(Object.assign({}, demoParked, {
   is_active: true,
   restricted_to_emails: ["demo@example.com"]
 }));
 
-await test("LUMEDEMO ships parked, so it belongs to nobody until it is issued", () => {
-  // It is unlimited, 100% off, and applies to every SKU. The recipient
-  // list is the only thing limiting it, so an active LUMEDEMO with an
-  // empty list is a free shop for whoever types the string.
-  const restricted = Array.isArray(demoParked.restricted_to_emails) && demoParked.restricted_to_emails.length > 0;
-  assert.ok(demoParked.is_active === false || restricted,
-    "LUMEDEMO is active with an empty restricted_to_emails — every SKU would be ₹1 for anyone who types it");
+await test("LUMEDEMO is never active without a recipient lock", () => {
+  // It is unlimited, 100% off, and applies to every SKU. Active with no
+  // lock, it is a free shop for whoever types the string.
+  const c = normalizeCoupon(demoParked);
+  assert.ok(c.is_active === false || coupons.hasRecipientLock(c),
+    "LUMEDEMO is active with no recipient — every SKU would be ₹1 for anyone who types it");
+  assert.ok(c.restricted_to_email_hashes.length <= 1, "LUMEDEMO is for one account only");
+  c.restricted_to_email_hashes.forEach(h => assert.match(h, /^[0-9a-f]{64}$/));
+});
+
+await test("LUMEDEMO as shipped refuses strangers and signed-out visitors", async () => {
+  store.clear();
+  for(const customer of [undefined, { email: "" }, { phone: "9876543210", email: "stranger@example.com", email_verified: true }]){
+    const q = await quote({ code: "LUMEDEMO", packId: "student-full-report", customer });
+    assert.equal(q.ok, false);
+    assert.equal(q.reason, "not_invited");
+    assert.equal(q.final_amount, 999);
+  }
+});
+
+await test("a hash lock admits its account, only once the email is verified", async () => {
+  store.clear();
+  const c = normalizeCoupon(Object.assign({}, demoParked, {
+    restricted_to_email_hashes: [coupons.hashEmail("demo@example.com")]
+  }));
+  assert.equal(await checkCustomerRules(c, { email: "Demo@Example.com", email_verified: true }), null);
+  const v = await checkCustomerRules(c, { email: "demo@example.com", email_verified: false });
+  assert.equal(v.reason, "email_not_verified");
+});
+
+await test("a malformed hash locks everyone out rather than opening the code", async () => {
+  const c = normalizeCoupon(Object.assign({}, demoParked, { restricted_to_email_hashes: [""] }));
+  const v = await checkCustomerRules(c, { email: "a@example.com", email_verified: true });
+  assert.equal(v.reason, "not_invited");
+});
+
+await test("issuing in Firestore replaces the built-in hash, and revoking survives a re-seed", async () => {
+  store.clear();
+  await issueCoupon({ code: "LUMEDEMO", emails: ["new@example.com"] });
+  assert.deepEqual((await coupons.loadCoupon("LUMEDEMO")).restricted_to_email_hashes, []);
+  store.clear();
+  await issueCoupon({ code: "LUMEDEMO", revoke: true });
+  const r = await coupons.seedCoupons({});
+  assert.deepEqual(r.problems, []);
+  assert.equal((await coupons.loadCoupon("LUMEDEMO")).is_active, false);
+});
+
+await test("create-order says whether the account's email is verified", () => {
+  const source = fs.readFileSync(new URL("../api/_lib/routes/cashfree/create-order.js", import.meta.url), "utf8");
+  assert.ok(/email_verified:\s*Boolean\(account && account\.emailVerified\)/.test(source));
+});
+
+await test("a code for one account does not reveal coupon boxes across the site", async () => {
+  store.clear();
+  const active = (await import("../api/_lib/routes/coupons/active.js")).default;
+  let body = "";
+  await active({ method: "GET", headers: {} }, { setHeader(){}, end(b){ body = b; } });
+  const skus = JSON.parse(body).offer_skus;
+  assert.ok(skus.includes("student-full-report"));
+  assert.ok(!skus.includes("parents-handbook"), "LUMEDEMO must not count as an offer on every SKU");
 });
 
 await test("LUMEDEMO's recipient is never committed to this public repo", () => {

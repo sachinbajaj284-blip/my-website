@@ -23,8 +23,8 @@ live but never shown on the site — `RESULTS300` and `SEATS100` are handed out
 directly (the code string or a `?coupon=` link), and `FRIEND100` is gated on
 `requires_referral`, so promoting it would mostly generate refusals from people
 who never had a friend's link. See `docs/referrals.md` for how that gate is
-answered. `CLARITY100`, `FAMILY101`, `LUME50` and `LUMEDEMO` ship parked and are
-issued to named accounts from Firestore — see below. Every other SKU sells at
+answered. `CLARITY100`, `FAMILY101` and `LUME50` ship parked and are issued to
+named accounts from Firestore. `LUMEDEMO` is live for one account — see below. Every other SKU sells at
 list price.
 
 | Code | Discount | Applies to | Limits | Live | Shown on site |
@@ -35,7 +35,7 @@ list price.
 | `FAMILY101` | 100% | Full Clarity Report / student assessment (₹999 → **₹1**) | **1 per customer, issued to named accounts** | issued in Firestore | **no** |
 | `LUME50` | 50% | Full Clarity Report / student assessment (₹999 → ₹499) | **1 per customer, issued to named accounts** | issued in Firestore | **no** |
 | `CLARITY100` | 100% | Full Clarity Report (₹999 → **₹1**) | **1 use ever, locked to one account** | issued in Firestore | **no** |
-| `LUMEDEMO` | 100% | **every SKU** (all → **₹1**) | **unlimited, locked to one account** | issued in Firestore | **no** |
+| `LUMEDEMO` | 100% | **every SKU** (all → **₹1**) | **unlimited, locked to one account** | **yes, that account only** | **no** |
 | `MIND50` | 50% | 1:1 Counselling Session | 200 uses | no | no |
 | `CAREER30` | 30% | Full Clarity Report, Career Roadmap | — | no | no |
 | `PARENT200` | ₹200 flat | Full Clarity Report, Stream Clarity Session | — | no | no |
@@ -259,13 +259,17 @@ and `first_time_only` is false. Every other code here is a promotion, where a
 cap is the whole mechanism; this one is a tool used repeatedly, and a cap on it
 would mean a demo failing in front of a client.
 
-**Which makes the recipient list the only limit.** So it ships parked exactly
-like `CLARITY100` — `is_active: false`, empty `restricted_to_emails` — and is
-issued onto its Firestore document. If that document is missing or Firestore is
-unreachable, it falls back to inactive, not to an unlimited 100%-off code for
-every SKU belonging to whoever types `LUMEDEMO`. Don't set `is_active` true in
-the catalogue, don't put the address there, and don't set `promote`. Tests
-assert all three.
+**Which makes the recipient lock the only limit.** It is live in the catalogue,
+locked to one account by `restricted_to_email_hashes`: the SHA-256 of the
+lower-cased email, because this repository is public. A hash hides the address
+but lets someone who already guessed it confirm the guess. The account's email
+must also be verified. Don't put the address in the file, don't set `promote`,
+and never leave the code active without a lock. Tests assert all three.
+
+Firestore still wins over the file: issuing the code there replaces the hashed
+account, and `--revoke` switches it off. To switch it off in code, set
+`is_active: false` and remove the hash. An existing `coupons/LUMEDEMO` document
+with `is_active: false` keeps the code off whatever the file says.
 
 **It charges ₹1 per order, not ₹0** — the `MIN_CHARGE` cap, because Cashfree
 will not create a zero-value order. For a demo that is the better number
@@ -273,7 +277,7 @@ anyway: the client watches a real payment clear a real gateway and a real
 entitlement appear, which is the part they are being asked to believe. Budget
 ₹1 per step of the demo.
 
-To issue it:
+To issue it to a different account:
 
 ```bash
 node tools/issue-coupon.mjs --code LUMEDEMO --email demo-account@example.com --dry-run

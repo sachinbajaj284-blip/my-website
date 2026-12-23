@@ -26,7 +26,7 @@
 */
 
 const { json, setCors } = require("../../http");
-const { listPromotedCoupons, listUsableCoupons, discountFor } = require("../../coupons");
+const { listPromotedCoupons, listUsableCoupons, hasRecipientLock, discountFor } = require("../../coupons");
 const { getProduct, SKU_PRICES } = require("../../catalog");
 
 module.exports = async function handler(req, res){
@@ -62,6 +62,9 @@ module.exports = async function handler(req, res){
   */
   const offerSkus = [];
   usable.forEach(function(c){
+    // A code for one named account is not an offer to everyone else. Its
+    // holder uses a ?coupon= link, which reveals the field by itself.
+    if(hasRecipientLock(c)) return;
     // An empty applicable_packs means "every pack" — expand it, so the
     // widget's simple `indexOf(sku)` check stays correct.
     const packs = c.applicable_packs.length ? c.applicable_packs : Object.keys(SKU_PRICES);
