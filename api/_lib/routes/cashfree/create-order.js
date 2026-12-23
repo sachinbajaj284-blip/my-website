@@ -230,6 +230,8 @@ module.exports = async function handler(req, res){
     customer: {
       phone: phone,
       email: accountEmail,
+      // Off the token too. Codes addressed to one account need it true.
+      email_verified: Boolean(account && account.emailVerified),
       /*
         Off the verified token, for the same reason `email` is: the
         referral gate on FRIEND100 is answered by the ledger against THIS

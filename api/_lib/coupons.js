@@ -59,6 +59,7 @@
 */
 
 const { getProduct } = require("./catalog");
+const crypto = require("crypto");
 const { normalizePhone, normalizeEmail } = require("./identity");
 // Just the collection name. referrals.js keeps its Firestore handle lazy,
 // so this does not drag firebase-admin in at load time.
@@ -459,20 +460,16 @@ const DEFAULT_COUPONS = [
         list.
 
       - which makes restricted_to_emails the only thing standing between
-        this code and a free shop. It therefore ships the way CLARITY100
-        does — parked, is_active:false, recipient list empty — and is
-        issued onto its Firestore document with `npm run coupons:issue`,
-        which refuses to activate a code with no named recipient. The
-        demo account's address is personal data and this repository is
-        public, so it is not written here.
+        this code and a free shop. The demo account's address is personal
+        data and this repository is public, so it is not written here:
+        the account is named by a hash in restricted_to_email_hashes.
 
-        Read the fail-safe in that order: if the document is missing or
-        Firestore is unreachable, this falls back to inactive, not to an
-        unlimited 100%-off code for every SKU belonging to whoever types
-        "LUMEDEMO". That fallback is the reason the parked default must
-        stay exactly as it is. Do not set is_active true here, do not put
-        an address in restricted_to_emails, and do not set promote — a
-        badge advertising this code would be the same giveaway.
+        Firestore still wins. `npm run coupons:issue` moves the code to
+        another account (its list replaces the hash) and `--revoke`
+        switches it off without a deploy. If Firestore is unreachable the
+        code stays locked to the hashed account. Do not put an address in
+        restricted_to_emails here, and do not set promote — a badge
+        advertising this code would be a giveaway.
 
       It charges ₹1 per order, not ₹0, for the reason discountFor()
       caps every discount at base - MIN_CHARGE: Cashfree will not create
@@ -507,7 +504,14 @@ const DEFAULT_COUPONS = [
       allowed. It is only *adding* to it that is refused.
     */
     max_recipients: 1,
-    is_active: false,
+    /*
+      Live, and locked to one account by the SHA-256 of its lower-cased
+      email. See hasRecipientLock(). Removing the hash means setting
+      is_active back to false in the same edit: active with no lock is a
+      free shop for whoever types the code.
+    */
+    is_active: true,
+    restricted_to_email_hashes: ["ea937cc6801a056f49a27c6e9f01e1662232b977f2de7e79ba167cce8ebc809d"],
     restricted_to_emails: [],
     expiration_date: null,
     usage_limit: null,
@@ -639,8 +643,43 @@ function normalizeCoupon(raw, fallbackCode){
     */
     restricted_to_emails: Array.isArray(raw.restricted_to_emails)
       ? raw.restricted_to_emails.map(normalizeEmail).filter(Boolean)
+      : [],
+    /*
+      The same lock, for a recipient named in this public repository: the
+      SHA-256 of the lower-cased address instead of the address.
+
+      Malformed entries are kept, not filtered out. One that matches
+      nobody locks everybody out; dropping it would empty the list, and an
+      empty list means "anyone".
+    */
+    restricted_to_email_hashes: Array.isArray(raw.restricted_to_email_hashes)
+      ? raw.restricted_to_email_hashes.map(function(h){ return String(h || "").trim().toLowerCase(); })
       : []
   };
+}
+
+function hashEmail(email){
+  return crypto.createHash("sha256").update(normalizeEmail(email)).digest("hex");
+}
+
+// Whether a code is addressed to named accounts, by address or by hash.
+function hasRecipientLock(coupon){
+  return coupon.restricted_to_emails.length > 0 || coupon.restricted_to_email_hashes.length > 0;
+}
+
+/*
+  A Firestore document layered over the built-in definition.
+
+  Addresses issued in Firestore replace a built-in hash rather than adding
+  to it. Otherwise moving a one-account code to a new account would leave
+  the old one able to use it.
+*/
+function layerCoupon(code, data){
+  const merged = Object.assign({}, DEFAULTS_BY_CODE[code], data);
+  const issued = Array.isArray(data && data.restricted_to_emails) &&
+    data.restricted_to_emails.map(normalizeEmail).some(Boolean);
+  if(issued) merged.restricted_to_email_hashes = [];
+  return normalizeCoupon(merged, code);
 }
 
 const DEFAULTS_BY_CODE = DEFAULT_COUPONS.reduce(function(map, raw){
@@ -698,7 +737,7 @@ async function loadCoupon(code){
         per-customer limits — the code would silently become 0% off
         everything, unrestricted, the moment somebody used it.
       */
-      const found = normalizeCoupon(Object.assign({}, DEFAULTS_BY_CODE[key], snap.data()), key);
+      const found = layerCoupon(key, snap.data());
       if(found) return found;
     }
     // A code that exists in Firestore is authoritative; a code that
@@ -723,7 +762,7 @@ async function listUsableCoupons(){
     if(firestore){
       const snap = await firestore.collection(COLLECTION).get();
       snap.forEach(function(doc){
-        const c = normalizeCoupon(Object.assign({}, DEFAULTS_BY_CODE[normalizeCode(doc.id)], doc.data()), doc.id);
+        const c = layerCoupon(normalizeCode(doc.id), doc.data());
         if(c) byCode[c.code] = c;
       });
     }
@@ -887,12 +926,28 @@ async function checkCustomerRules(coupon, customer){
     so this cannot be satisfied by typing somebody else's address into a
     form.
   */
-  if(coupon.restricted_to_emails.length &&
-     (!email || coupon.restricted_to_emails.indexOf(email) === -1)){
+  const invited = Boolean(email) &&
+    (coupon.restricted_to_emails.indexOf(email) !== -1 ||
+     coupon.restricted_to_email_hashes.indexOf(hashEmail(email)) !== -1);
+  if(hasRecipientLock(coupon) && !invited){
     return {
       ok: false,
       reason: "not_invited",
       message: "This code was issued to a specific Lume Live account. Sign in with the email it was sent to, or continue without the code."
+    };
+  }
+
+  /*
+    An account can be created with an address nobody has proved they own,
+    so the right email alone does not make somebody the invited person.
+    create-order always says whether the token's email is verified. The
+    display-only validate endpoint may not know, and leaves it undefined.
+  */
+  if(hasRecipientLock(coupon) && c.email_verified === false){
+    return {
+      ok: false,
+      reason: "email_not_verified",
+      message: "Please verify your account email first, then use this code again."
     };
   }
 
@@ -1236,10 +1291,20 @@ async function seedCoupons({ dryRun = false } = {}){
       });
       if(dryRun) continue;
 
-      await ref.set(Object.assign({}, coupon, keep, {
+      const doc = Object.assign({}, coupon, keep, {
         times_used: timesUsed,
         updatedAt: new Date().toISOString()
-      }), { merge: true });
+      });
+      /*
+        A code locked by a hash in this file is switched on and off here,
+        so neither field is copied out. A copied is_active:true would keep
+        it live after being parked in code, and would undo a --revoke.
+      */
+      if(coupon.restricted_to_email_hashes){
+        delete doc.restricted_to_email_hashes;
+        if(!issued) delete doc.is_active;
+      }
+      await ref.set(doc, { merge: true });
     }
   }catch(err){
     return { ok: false, configured: true, dryRun: Boolean(dryRun), written: written, problems: [],
@@ -1282,6 +1347,7 @@ async function seedCoupons({ dryRun = false } = {}){
       */
       const issuedTo = Array.isArray(got.restricted_to_emails) ? got.restricted_to_emails.filter(Boolean) : [];
       for(const field of MUST_MATCH){
+        if(field === "is_active" && coupon.restricted_to_email_hashes) continue; // not seeded, see above
         const want = field === "is_active" && issuedTo.length
           ? true
           : (coupon[field] === undefined ? null : coupon[field]);
@@ -1544,6 +1610,8 @@ module.exports = {
   listPromotedCoupons,
   appliesToPack,
   listUsableCoupons,
+  hasRecipientLock,
+  hashEmail,
   checkCoupon,
   checkCustomerRules,
   identityKeys,
