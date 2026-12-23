@@ -464,10 +464,10 @@ const DEFAULT_COUPONS = [
         data and this repository is public, so it is not written here:
         the account is named by a hash in restricted_to_email_hashes.
 
-        Firestore still wins. `npm run coupons:issue` moves the code to
-        another account (its list replaces the hash) and `--revoke`
-        switches it off without a deploy. If Firestore is unreachable the
-        code stays locked to the hashed account. Do not put an address in
+        The hash is the only recipient. Addresses on the Firestore
+        document are ignored, so moving the code means changing the hash;
+        `npm run coupons:issue -- --code LUMEDEMO --revoke` still
+        switches it off without a deploy. Do not put an address in
         restricted_to_emails here, and do not set promote — a badge
         advertising this code would be a giveaway.
 
@@ -670,15 +670,18 @@ function hasRecipientLock(coupon){
 /*
   A Firestore document layered over the built-in definition.
 
-  Addresses issued in Firestore replace a built-in hash rather than adding
-  to it. Otherwise moving a one-account code to a new account would leave
-  the old one able to use it.
+  Where the built-in definition names its recipient by hash, that is the
+  whole recipient list and the document's addresses are ignored. A stale or
+  mistyped address there would otherwise lock out the real account, and
+  honouring both would give a one-account code to two.
 */
 function layerCoupon(code, data){
-  const merged = Object.assign({}, DEFAULTS_BY_CODE[code], data);
-  const issued = Array.isArray(data && data.restricted_to_emails) &&
-    data.restricted_to_emails.map(normalizeEmail).some(Boolean);
-  if(issued) merged.restricted_to_email_hashes = [];
+  const builtIn = DEFAULTS_BY_CODE[code];
+  const merged = Object.assign({}, builtIn, data);
+  if(builtIn && builtIn.restricted_to_email_hashes.length){
+    merged.restricted_to_email_hashes = builtIn.restricted_to_email_hashes;
+    merged.restricted_to_emails = [];
+  }
   return normalizeCoupon(merged, code);
 }
 
@@ -1302,7 +1305,7 @@ async function seedCoupons({ dryRun = false } = {}){
       */
       if(coupon.restricted_to_email_hashes){
         delete doc.restricted_to_email_hashes;
-        if(!issued) delete doc.is_active;
+        delete doc.is_active;
       }
       await ref.set(doc, { merge: true });
     }
@@ -1433,6 +1436,13 @@ async function issueCoupon({ code, emails, add = false, revoke = false, dryRun =
   }
   if(!DEFAULTS_BY_CODE[key]){
     return { ok: false, code: key, message: "No coupon called " + key + " exists in the catalogue." };
+  }
+
+  if(!revoke && DEFAULTS_BY_CODE[key].restricted_to_email_hashes.length){
+    return {
+      ok: false, code: key,
+      message: key + " is locked to one account by restricted_to_email_hashes in api/_lib/coupons.js, and addresses in Firestore are ignored. Change the hash there to move it. Nothing was written."
+    };
   }
 
   const list = Array.from(new Set((emails || []).map(normalizeEmail).filter(Boolean)));

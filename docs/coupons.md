@@ -266,10 +266,10 @@ but lets someone who already guessed it confirm the guess. The account's email
 must also be verified. Don't put the address in the file, don't set `promote`,
 and never leave the code active without a lock. Tests assert all three.
 
-Firestore still wins over the file: issuing the code there replaces the hashed
-account, and `--revoke` switches it off. To switch it off in code, set
-`is_active: false` and remove the hash. An existing `coupons/LUMEDEMO` document
-with `is_active: false` keeps the code off whatever the file says.
+The hash is the only recipient: addresses on the Firestore document are ignored
+and `coupons:issue` refuses to add one. `--revoke` still switches the code off,
+and a `coupons/LUMEDEMO` document with `is_active: false` keeps it off. To
+switch it off in code, set `is_active: false` and remove the hash.
 
 **It charges ₹1 per order, not ₹0** — the `MIN_CHARGE` cap, because Cashfree
 will not create a zero-value order. For a demo that is the better number
@@ -277,48 +277,16 @@ anyway: the client watches a real payment clear a real gateway and a real
 entitlement appear, which is the part they are being asked to believe. Budget
 ₹1 per step of the demo.
 
-To issue it to a different account:
+**One account only.** Anyone demoing shares the one login. To move the code to a
+replacement account, replace the hash in `api/_lib/coupons.js` and deploy:
 
 ```bash
-node tools/issue-coupon.mjs --code LUMEDEMO --email demo-account@example.com --dry-run
-node tools/issue-coupon.mjs --code LUMEDEMO --email demo-account@example.com
+printf %s 'new-account@example.com' | sha256sum
 ```
 
-**One account only, and the tool enforces it.** `max_recipients: 1` on the
-coupon makes `coupons:issue` refuse to put a second address on this code —
-whether by `--add` or by passing two `--email` flags — and nothing is written
-when it refuses:
-
-```
-LUMEDEMO is for one account only, and this would give it to 2: … Nothing was
-written. Drop --add to MOVE the code to … instead of adding to the 1 already
-on it.
-```
-
-Anyone demoing shares the one login. That is deliberate: this is an unlimited
-100%-off code on every SKU, and its whole safety rests on the recipient list
-being short and known.
-
-**Moving it to a replacement account is still one command** — the cap restrains
-widening, not swapping. Re-issue without `--add` and the list is replaced:
-
-```bash
-node tools/issue-coupon.mjs --code LUMEDEMO --email new-account@example.com --dry-run
-node tools/issue-coupon.mjs --code LUMEDEMO --email new-account@example.com
-```
-
-The output names whoever lost the code on its own line, on a `--dry-run` too,
-while it is still free to fix. Check the `issued to` and `max accounts` lines
-the command prints at the end: that is what checkout will actually see.
-
-The cap is a guard on this tool, not a security boundary — anyone who can write
-to Firestore can edit `restricted_to_emails` directly and skip `issueCoupon`
-entirely. What it prevents is the operator mistake of quietly widening the code.
-It is read from the built-in catalogue rather than the Firestore document, so
-the same write it restrains cannot raise it.
-
-`max_recipients` is `null` (no cap) for every other code, which is why
-`CLARITY100` can still be issued to more than one address if you ever need to.
+Lower-case the address first. `max_recipients: 1` still caps the issuing tool
+if the code ever goes back to being issued by address; it is `null` (no cap) for
+every other code.
 
 Use the address the demo account actually **signs in** with. The comparison is
 exact after lower-casing and knows nothing about Gmail's dots-and-plus
