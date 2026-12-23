@@ -865,22 +865,41 @@ await test("a dry run names the removal before anything is written", async () =>
   assert.equal(q.ok, true, "a dry run must not change anything");
 });
 
-await test("--add onto a code nobody holds yet just issues it", async () => {
+/*
+  The one-account cap is a rule of the issuing tool, and LUMEDEMO is the
+  only capped code. It now names its recipient by hash, which the tool
+  refuses outright, so these tests lift the hash to reach the cap.
+*/
+async function issuedByAddress(fn){
+  store.clear();
+  const builtIn = await coupons.loadCoupon("LUMEDEMO");
+  const hashes = builtIn.restricted_to_email_hashes;
+  const active = builtIn.is_active;
+  builtIn.restricted_to_email_hashes = [];
+  builtIn.is_active = false; // parked, as an address-issued code ships
+  try{ await fn(); }
+  finally{
+    builtIn.restricted_to_email_hashes = hashes;
+    builtIn.is_active = active;
+  }
+}
+
+await test("--add onto a code nobody holds yet just issues it", () => issuedByAddress(async () => {
   store.clear();
   const r = await issueCoupon({ code: "LUMEDEMO", emails: ["owner@example.com"], add: true });
   assert.equal(r.ok, true);
   assert.deepEqual(r.effective.restricted_to_emails, ["owner@example.com"]);
-});
+}));
 
-await test("--add still refuses an empty recipient list", async () => {
+await test("--add still refuses an empty recipient list", () => issuedByAddress(async () => {
   store.clear();
   await issueCoupon({ code: "LUMEDEMO", emails: ["owner@example.com"] });
   const r = await issueCoupon({ code: "LUMEDEMO", emails: [], add: true });
   assert.equal(r.ok, false);
   assert.match(r.message, /at least one account email/i);
-});
+}));
 
-await test("LUMEDEMO refuses a second account, and writes nothing", async () => {
+await test("LUMEDEMO refuses a second account, and writes nothing", () => issuedByAddress(async () => {
   /*
     The demo code is for one account. The cap is a guard on this tool
     rather than a security boundary — anyone who can write Firestore can
@@ -902,9 +921,9 @@ await test("LUMEDEMO refuses a second account, and writes nothing", async () => 
   assert.equal(owner.ok, true, "the refusal must not disturb the existing recipient");
   const other = await quote({ code: "LUMEDEMO", packId: "student-full-report", customer: { phone: "9844444444", email: "someone-else@example.com" } });
   assert.equal(other.reason, "not_invited");
-});
+}));
 
-await test("LUMEDEMO refuses two addresses in one go", async () => {
+await test("LUMEDEMO refuses two addresses in one go", () => issuedByAddress(async () => {
   // Not only the --add route into it.
   store.clear();
   const r = await issueCoupon({ code: "LUMEDEMO", emails: ["a@example.com", "b@example.com"] });
@@ -914,18 +933,18 @@ await test("LUMEDEMO refuses two addresses in one go", async () => {
 
   // And the code is still unissued, rather than half-issued.
   const q = await quote({ code: "LUMEDEMO", packId: "student-full-report", customer: { phone: "9833333333", email: "a@example.com" } });
-  assert.equal(q.reason, "not_invited");
-});
+  assert.equal(q.reason, "inactive");
+}));
 
-await test("a capped code still refuses before a dry run reports success", async () => {
+await test("a capped code still refuses before a dry run reports success", () => issuedByAddress(async () => {
   store.clear();
   await issueCoupon({ code: "LUMEDEMO", emails: ["owner@example.com"] });
   const r = await issueCoupon({ code: "LUMEDEMO", emails: ["second@example.com"], add: true, dryRun: true });
   assert.equal(r.ok, false, "a dry run must not report a widening the cap forbids");
   assert.match(r.message, /one account only/i);
-});
+}));
 
-await test("LUMEDEMO can still be MOVED to a replacement account", async () => {
+await test("LUMEDEMO can still be MOVED to a replacement account", () => issuedByAddress(async () => {
   // The cap must not trap the code on a lost or closed account: replacing
   // the list is one address in, one address out.
   store.clear();
@@ -939,7 +958,7 @@ await test("LUMEDEMO can still be MOVED to a replacement account", async () => {
   const moved = await quote({ code: "LUMEDEMO", packId: "student-full-report", customer: { phone: "9833333333", email: "new@example.com" } });
   assert.equal(moved.ok, true);
   assert.equal(moved.final_amount, 1);
-});
+}));
 
 await test("the one-account rule is on the coupon, not on its name", () => {
   /*
@@ -1108,12 +1127,24 @@ await test("a malformed hash locks everyone out rather than opening the code", a
   assert.equal(v.reason, "not_invited");
 });
 
-await test("issuing in Firestore replaces the built-in hash, and revoking survives a re-seed", async () => {
+await test("addresses in Firestore are ignored for a hash-locked code", async () => {
   store.clear();
-  await issueCoupon({ code: "LUMEDEMO", emails: ["new@example.com"] });
-  assert.deepEqual((await coupons.loadCoupon("LUMEDEMO")).restricted_to_email_hashes, []);
+  store.seed("coupons", "LUMEDEMO", { restricted_to_emails: ["mistyped@example.com"] });
+  const c = await coupons.loadCoupon("LUMEDEMO");
+  assert.equal(c.is_active, true);
+  assert.deepEqual(c.restricted_to_emails, []);
+  assert.deepEqual(c.restricted_to_email_hashes, demoParked.restricted_to_email_hashes);
+  const v = await checkCustomerRules(c, { email: "mistyped@example.com", email_verified: true });
+  assert.equal(v.reason, "not_invited");
+
+  const r = await issueCoupon({ code: "LUMEDEMO", emails: ["new@example.com"] });
+  assert.equal(r.ok, false);
+  assert.match(r.message, /Nothing was written/);
+});
+
+await test("revoking a hash-locked code works and survives a re-seed", async () => {
   store.clear();
-  await issueCoupon({ code: "LUMEDEMO", revoke: true });
+  assert.equal((await issueCoupon({ code: "LUMEDEMO", revoke: true })).ok, true);
   const r = await coupons.seedCoupons({});
   assert.deepEqual(r.problems, []);
   assert.equal((await coupons.loadCoupon("LUMEDEMO")).is_active, false);
