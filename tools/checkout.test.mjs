@@ -206,7 +206,11 @@ await test("the amount the server priced replaces the page's", async () => {
 await test("a PDF sent by hand asks for it on WhatsApp with the order id", async () => {
   const win = loadCheckoutHelper(HELPER, {
     fetch: fetchStub(Object.assign({}, ORDER, { order_status:"PAID", order_amount:399 })),
-    onScript: sdkThatWorks({})
+    // A payment window that closes with the payment made.
+    onScript: (script, w) => setTimeout(() => {
+      w.Cashfree = () => ({ checkout: () => Promise.resolve({ paymentDetails:{} }) });
+      script.dispatch("load");
+    }, 0)
   });
   win.lumeCashfreePay(Object.assign({}, PAYMENT, { sku:"class-12-psychology-notes", amount:399, label:"Class 12 Psychology Notes" }));
 
