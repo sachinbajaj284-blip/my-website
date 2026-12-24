@@ -2331,6 +2331,28 @@ a, button, [role="button"] { -webkit-tap-highlight-color: rgba(0,0,0,.06); }
 .cex-all:hover{text-decoration:underline}
 @media(max-width:900px){.cex-wrap{grid-template-columns:1fr;gap:28px}}
 @media(max-width:480px){#career-explorer-home{padding:52px 16px}.cex-search button{padding:10px 16px}}
+/* Class 12 Psychology notes band (homepage) */
+#psych-notes{padding:72px 20px;background:linear-gradient(90deg,rgba(255,254,249,0) 25%,#FFFEF9 46%),repeating-linear-gradient(transparent 0 35px,#E3E9F6 35px 36px),#FFFEF9;overflow:hidden}
+.pnh-wrap{max-width:1120px;margin:0 auto;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1fr);gap:64px;align-items:center}
+.pnh-pages{position:relative;display:block;width:100%;max-width:430px;aspect-ratio:1/.98;margin:0 auto}
+.pnh-pages img{position:absolute;width:62%;height:auto;border-radius:6px;box-shadow:0 18px 40px rgba(32,32,90,.22);transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.pnh-pages img:nth-child(1){left:0;top:8%;transform:rotate(-7deg)}
+.pnh-pages img:nth-child(2){right:0;top:9%;transform:rotate(6deg)}
+.pnh-pages img:nth-child(3){left:19%;top:0}
+.pnh-pages:hover img:nth-child(1){transform:translateX(-10px) rotate(-10deg)}
+.pnh-pages:hover img:nth-child(2){transform:translateX(10px) rotate(9deg)}
+.pnh-copy h2{font-family:'Playfair Display',Georgia,serif;font-size:clamp(1.8rem,3.6vw,2.6rem);line-height:1.18;color:#20205A;margin:0 0 14px;text-wrap:balance}
+.pnh-copy p{color:#3F4A60;font-size:1.03rem;line-height:1.7;margin:0 0 14px;max-width:520px}
+.pnh-copy .pnh-price{color:#20205A;font-weight:600}
+.pnh-price b{font-size:1.7rem;font-weight:900;margin-right:4px}
+.pnh-acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.pnh-btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:12px 24px;border-radius:12px;border:2px solid #E0A838;background:#E0A838;color:#20205A;font-weight:800;text-decoration:none;transition:background .2s}
+.pnh-btn:hover{background:#F6C85A}
+.pnh-ghost{background:#FFFEF9;border-color:#20205A}
+.pnh-ghost:hover{background:#EEF0FB}
+@media(max-width:820px){#psych-notes{padding:56px 20px;background:linear-gradient(rgba(255,254,249,0) 180px,#FFFEF9 400px),repeating-linear-gradient(transparent 0 35px,#E3E9F6 35px 36px),#FFFEF9}.pnh-wrap{grid-template-columns:1fr;gap:34px}.pnh-pages{max-width:340px}}
+@media(max-width:480px){.pnh-btn{width:100%}}
+@media(prefers-reduced-motion:reduce){.pnh-pages img{transition:none}}
 
 /* Printing never scrolls, so sections still waiting to fade in would print blank. */
 @media print{.js-ready .anim{opacity:1!important;transform:none!important;}}
