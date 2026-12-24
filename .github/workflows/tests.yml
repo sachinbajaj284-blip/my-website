@@ -122,5 +122,13 @@ jobs:
       - name: Stream selector diagram
         run: npm run stream:check
 
+      # The site search reads a generated index. Without this, a new or renamed
+      # page would be missing from search and nobody would notice.
+      #   Fix with: npm run search:index
+      - name: Search index is current
+        run: npm run search:check
+      - name: Search ranking
+        run: npm run search:test
+
       - name: Sitemap is current
         run: npm run sitemap:check
