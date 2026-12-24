@@ -27,7 +27,7 @@ const CATEGORY = [
   [/^(privacy-policy|terms|refund-policy|internship-ethics)\.html$/, 'page'],
   [/^(college-predictor|neet-college-predictor|cuet-college-predictor|choice-list|colleges|scholarship-finder|stream-selector(-hi)?|which-entrance-exam|which-career-are-you|assessment|free-aptitude-test|wellbeing-check|parents-stream-checklist|career-worksheets|class-1[12]-psychology-notes|digital-products)\.html$/, 'tool'],
   [/^(?!how-to-|psychometric-).*-test\.html$/, 'tool'],
-  [/^(career-as-|career-in-|is-.*-right-for-you|career-options-after-|government-ranks-|career-explorer|career-library|career-intelligence)/, 'career'],
+  [/^(career-as-|career-in-|is-.*-right-for-you|career-options-after-|government-ranks-|navy-air-force-capf-|career-explorer|career-library|career-intelligence)/, 'career'],
   [/-vs-|^compare-careers/, 'compare'],
   [/-exam-guide\.html$|^how-to-(prepare-for|crack)|^(what-is-cuet|upsc-preparation|nursing-entrance)/, 'exam'],
   [/^(career-counselling|online-career-counselling|online-therapy|therapy-for-|mental-health-counselling|book-session|start|services-pricing|full-clarity-report|for-|school-|corporate-|partner-with-us|psychology-tuition|internships|refer)/, 'service'],
