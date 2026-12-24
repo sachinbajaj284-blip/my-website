@@ -154,7 +154,8 @@ a:active{transform:scale(.985)}
     "career-intelligence-roadmap": { book:true, href:"full-clarity-report.html", alt:"Or start my Full Clarity Report first", label:"📅 Pick Your Slot", title:"Payment Verified — Pick Your Slot & Start Your Report" },
     "parents-handbook": { href:"for-parents.html#parents-handbook", label:"Return To Parent Guide", title:"Payment Received" },
     "stream-career-workbook": { download:true, product:"Stream & Career Clarity Workbook", noun:"workbook", label:"⬇ Download Your Workbook (PDF)", title:"Payment Received — Your Workbook Is Ready" },
-    "career-discovery-worksheets": { download:true, product:"Career Discovery Worksheets", noun:"worksheets", label:"⬇ Download Your Worksheets (PDF)", title:"Payment Received — Your Worksheets Are Ready" },
+    "career-discovery-worksheets": { download:true, product:"Career Discovery Worksheets", noun:"worksheets", plural:true, label:"⬇ Download Your Worksheets (PDF)", title:"Payment Received — Your Worksheets Are Ready" },
+    "class-12-psychology-notes": { whatsapp:true, product:"Class 12 Psychology Notes (all 7 chapters)", label:"Get My PDF on WhatsApp", title:"Payment Received — Get Your Notes" },
     "intro-session": { book:true, label:"📅 Pick Your Slot", title:"Payment Received — Now Pick Your Slot" },
     "wellness-session": { book:true, label:"📅 Pick Your Slot", title:"Payment Received — Now Pick Your Slot" },
     "career-session": { book:true, label:"📅 Pick Your Slot", title:"Payment Received — Now Pick Your Slot" },
@@ -179,6 +180,9 @@ a:active{transform:scale(.985)}
   // server-side before it hands over the file — so the bytes are never served
   // to anyone whose order isn't PAID for this product.
   var isDownload = Boolean(skuTargets[sku] && skuTargets[sku].download);
+  // whatsapp:true => a paid PDF the owner sends by hand. The primary button
+  // opens WhatsApp with the order id filled in.
+  var isWaDelivery = Boolean(skuTargets[sku] && skuTargets[sku].whatsapp);
 
   // Google builds the calendar event from its own booking form, and that form
   // has no "how do you want to meet?" field. The mode the client picked before
@@ -194,7 +198,7 @@ a:active{transform:scale(.985)}
     }
     continueLink.textContent = skuTargets[sku].label;
   }
-  if(target && !isBooking && !isDownload){
+  if(target && !isBooking && !isDownload && !isWaDelivery){
     var decoded = "";
     try{ decoded = decodeURIComponent(target); }catch(e){ decoded = ""; }
     // Only allow same-origin relative paths: must start with / then a non-slash/non-backslash char
@@ -287,6 +291,21 @@ a:active{transform:scale(.985)}
   }
   applyDownloadLink();
 
+  function applyWaDelivery(){
+    if(!isWaDelivery){ return; }
+    var generic = document.querySelector('.actions a.ghost[href*="wa.me"]');
+    if(generic){ generic.remove(); }
+    var product = skuTargets[sku].product;
+    var text = typeof window.lumePdfRequestMessage === "function"
+      ? window.lumePdfRequestMessage(product, orderId)
+      : "Hello Lume Live! I have paid for the " + product + ". Order ID: " + orderId + ". Please send me the PDF.";
+    continueLink.href = "https://wa.me/917015671280?text=" + encodeURIComponent(text);
+    continueLink.setAttribute("data-wa-upgraded","1");
+    continueLink.target = "_blank";
+    continueLink.rel = "noopener noreferrer";
+  }
+  applyWaDelivery();
+
   function copyNote(){
     var btn = document.querySelector('#pasteSlot button');
     function done(ok){ if(btn && ok){ btn.textContent = "✓ Copied"; btn.classList.add("done"); } }
@@ -366,10 +385,18 @@ a:active{transform:scale(.985)}
       return;
     }
     if(isDownload){
-      var dlT = skuTargets[sku], verb = dlT.noun === "worksheets" ? "are" : "is";
+      var dlT = skuTargets[sku], verb = dlT.plural ? "are" : "is";
       returnTitle.textContent = "Your " + dlT.noun + " " + verb + " ready" + (customerName ? ", " + customerName : "") + ".";
       returnCopy.textContent = "Your payment is confirmed. Tap the button below to download your " + dlT.product + " (PDF). You can re-download it from this page any time using your order link.";
       showStatus("ok","✓ Payment verified — your " + dlT.noun + " " + verb + " ready to download");
+      showAffirmation(customerName);
+      return;
+    }
+    // Never auto-redirect: the buyer still has to ask for their PDF.
+    if(isWaDelivery){
+      returnTitle.textContent = "Payment received" + (customerName ? ", " + customerName : "") + ".";
+      returnCopy.textContent = "Tap the button below and send the message to get your " + skuTargets[sku].product + ". Your order ID is already in it. We reply with the PDF, usually within a few hours.";
+      showStatus("ok","✓ Payment verified — now get your PDF on WhatsApp");
       showAffirmation(customerName);
       return;
     }

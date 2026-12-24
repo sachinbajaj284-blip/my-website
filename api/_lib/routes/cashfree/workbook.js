@@ -2,8 +2,8 @@
   GET /api/cashfree/workbook?order_id=...
 
   Automatic delivery for the site's paid PDF products: the Stream & Career
-  Clarity Workbook and the Career Discovery Worksheets (see DOWNLOADS
-  below). The order's own sku decides which file is served, so one paid
+  Clarity Workbook, the Career Discovery Worksheets and the Class 12
+  Psychology Notes (see DOWNLOADS below). The order's own sku decides which file is served, so one paid
   order can only ever unlock the product it paid for.
 
   The workbook PDF is NOT stored in this repository (it is public) and is
@@ -55,9 +55,15 @@ const DOWNLOADS = {
     defaultPath: "products/Lume-Live-Career-Discovery-Worksheets.pdf",
     filename: "Lume-Live-Career-Discovery-Worksheets.pdf",
     name: "worksheets"
+  },
+  "class-12-psychology-notes": {
+    envPath: "PSYCHOLOGY_NOTES_STORAGE_PATH",
+    defaultPath: "products/Lume-Live-Class-12-Psychology-Notes.pdf",
+    filename: "Lume-Live-Class-12-Psychology-Notes.pdf",
+    name: "notes"
   }
 };
-const MAX_PDF_BYTES = 25 * 1024 * 1024; // generous ceiling; the PDFs are 0.25–1.5 MB
+const MAX_PDF_BYTES = 25 * 1024 * 1024; // generous ceiling; the PDFs are 0.25–3.5 MB (Vercel caps a response at 4.5 MB)
 
 function downloadFor(sku){
   return Object.prototype.hasOwnProperty.call(DOWNLOADS, sku) ? DOWNLOADS[sku] : null;
