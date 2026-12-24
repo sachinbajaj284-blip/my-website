@@ -47,6 +47,10 @@ const SKU_PRICES = {
     and must never be added to it.
   */
   "class-12-psychology-notes": { amount: 399, label: "Class 12 Psychology Notes (All 7 Chapters)", alias: "psynotes399" },
+  // Class 11 set: all 8 NCERT chapters, 120 pages, sold from
+  // class-11-psychology-notes.html. Same delivery and same rule as above: only
+  // Chapter 1 may be in this public repo.
+  "class-11-psychology-notes": { amount: 399, label: "Class 11 Psychology Notes (All 8 Chapters)", alias: "psynotes11" },
   /*
     One-time ₹199 unlock for the NEET and CUET college predictors. A pure
     on-site entitlement — no PDF or booking to deliver — so it needs no entry
