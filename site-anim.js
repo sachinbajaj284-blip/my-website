@@ -1,3 +1,11 @@
+// Site-wide search rides along here because this file is already on nearly
+// every page. It runs before, and independently of, the animation checks below.
+(function(){
+  if(window.lumeSiteSearch||!document.currentScript)return;
+  var s=document.createElement("script");
+  s.src=new URL("site-search.js",document.currentScript.src).href;
+  document.head.appendChild(s);
+})();
 (function(){
   "use strict";
   if(!("IntersectionObserver" in window))return;
