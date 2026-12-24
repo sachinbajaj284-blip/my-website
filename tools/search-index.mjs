@@ -25,7 +25,7 @@ const OUT = path.join(ROOT, 'site-search-index.json');
 // First match wins.
 const CATEGORY = [
   [/^(privacy-policy|terms|refund-policy|internship-ethics)\.html$/, 'page'],
-  [/^(college-predictor|neet-college-predictor|cuet-college-predictor|choice-list|colleges|scholarship-finder|stream-selector(-hi)?|which-entrance-exam|which-career-are-you|assessment|free-aptitude-test|wellbeing-check|parents-stream-checklist|career-worksheets|digital-products)\.html$/, 'tool'],
+  [/^(college-predictor|neet-college-predictor|cuet-college-predictor|choice-list|colleges|scholarship-finder|stream-selector(-hi)?|which-entrance-exam|which-career-are-you|assessment|free-aptitude-test|wellbeing-check|parents-stream-checklist|career-worksheets|class-12-psychology-notes|digital-products)\.html$/, 'tool'],
   [/^(?!how-to-|psychometric-).*-test\.html$/, 'tool'],
   [/^(career-as-|career-in-|is-.*-right-for-you|career-options-after-|career-explorer|career-library|career-intelligence)/, 'career'],
   [/-vs-|^compare-careers/, 'compare'],
