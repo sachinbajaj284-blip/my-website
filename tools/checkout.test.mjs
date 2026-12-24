@@ -203,6 +203,20 @@ await test("the amount the server priced replaces the page's", async () => {
   assert.equal(options.couponCode, "FIRST50");
 });
 
+await test("a PDF sent by hand asks for it on WhatsApp with the order id", async () => {
+  const win = loadCheckoutHelper(HELPER, {
+    fetch: fetchStub(Object.assign({}, ORDER, { order_status:"PAID", order_amount:399 })),
+    onScript: sdkThatWorks({})
+  });
+  win.lumeCashfreePay(Object.assign({}, PAYMENT, { sku:"class-12-psychology-notes", amount:399, label:"Class 12 Psychology Notes" }));
+
+  await waitFor(() => /data-act="wa-deliver"/.test(modalBody(win)), "the WhatsApp delivery button");
+  const body = modalBody(win);
+  assert.match(body, /wa\.me\/917015671280\?text=[^"]*lume_test_abc123/, "the message must carry the order id");
+  assert.doesNotMatch(body, /api\/cashfree\/workbook/, "no download that cannot be served");
+  assert.doesNotMatch(body, /Confirm booking/, "only one WhatsApp button");
+});
+
 // --- the account behind the purchase -------------------------------------
 
 group("partner links");

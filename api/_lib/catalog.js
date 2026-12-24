@@ -40,10 +40,11 @@ const SKU_PRICES = {
   /*
     Class 12 Psychology notes: all 7 NCERT chapters in one 132-page PDF, sold
     from class-12-psychology-notes.html. Chapter 1 is free in
-    samples/psychology/. Delivered like the workbook: routes/cashfree/workbook.js
-    re-verifies the paid order and streams the PDF from private Firebase
-    Storage (PSYCHOLOGY_NOTES_STORAGE_PATH). Chapters 2-7 are NOT in this
-    public repo and must never be added to it.
+    samples/psychology/. The owner sends the PDF on WhatsApp for now (whatsapp:true
+    in cashfree-payments.js and payment-return.html). routes/cashfree/workbook.js
+    can already serve it once the file is in private Firebase Storage
+    (PSYCHOLOGY_NOTES_STORAGE_PATH). Chapters 2-7 are NOT in this public repo
+    and must never be added to it.
   */
   "class-12-psychology-notes": { amount: 399, label: "Class 12 Psychology Notes (All 7 Chapters)", alias: "psynotes399" },
   /*

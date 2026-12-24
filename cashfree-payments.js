@@ -184,7 +184,11 @@
     // /api/cashfree/workbook, which re-verifies the paid order before serving.
     "stream-career-workbook":     { cta:"⬇ Download Your Workbook (PDF)", download:true, href:"digital-products.html", steps:["Payment received — your Stream & Career Clarity Workbook is ready.","Tap the button below to download your 13-page PDF now.","Keep the file — you can re-download it from the payment page using your order link."] },
     "career-discovery-worksheets":{ cta:"⬇ Download Your Worksheets (PDF)", download:true, href:"career-worksheets.html", filename:"Lume-Live-Career-Discovery-Worksheets.pdf", steps:["Payment received — your Career Discovery Worksheets are ready.","Tap the button below to download your 19-page PDF now, then print it.","Keep the file — you can re-download it from the payment page using your order link."] },
-    "class-12-psychology-notes":  { cta:"⬇ Download Your Notes (PDF)", download:true, href:"class-12-psychology-notes.html", filename:"Lume-Live-Class-12-Psychology-Notes.pdf", steps:["Payment received — your Class 12 Psychology Notes are ready.","Tap the button below to download all 7 chapters in one 132-page PDF.","Keep the file — you can re-download it from the payment page using your order link."] },
+    // whatsapp:true => the owner sends the PDF by hand; renderSuccess turns the
+    // CTA into a WhatsApp message carrying the order id. To switch to automatic
+    // delivery, put the PDF in the private bucket and use download:true here
+    // and in payment-return.html (the server route already knows this sku).
+    "class-12-psychology-notes":  { cta:"Get My PDF on WhatsApp", whatsapp:true, product:"Class 12 Psychology Notes (all 7 chapters)", href:"class-12-psychology-notes.html", filename:"Lume-Live-Class-12-Psychology-Notes.pdf", steps:["Payment received for your Class 12 Psychology Notes.","Tap the button below and send the message. Your order ID is already in it.","We reply with your PDF, all 7 chapters, usually within a few hours."] },
     // Retired SKU, kept so a client returning to an older order still gets
     // the right next step rather than the generic fallback.
     "intro-session":              { cta:"Pick Your Slot",             href:"", book:true,                   steps:["Payment received for your first session.","Pick a day and time from Lume Live's calendar below — takes 20 seconds.","Google sends you the confirmation and video-call link straight away."] },
@@ -883,6 +887,13 @@
   }
   window.lumeAffirmationHtml = affirmHtml;
 
+  // The message a buyer sends to have a paid PDF delivered by hand. Shared
+  // with payment-return.html so both screens ask for it the same way.
+  window.lumePdfRequestMessage = function(product, orderId){
+    return ["Hello Lume Live!", "I have paid for the " + product + ".",
+      orderId ? "Order ID: " + orderId : "", "Please send me the PDF."].filter(Boolean).join("\n");
+  };
+
   function renderSuccess(options, orderId){
     if(window.gtag) gtag('event','payment_success',{event_category:'payment_funnel',event_label:options.sku||options.label||'',value:Number(options.amount||0),transaction_id:orderId||''});
     var flow = SKU_FLOW[options.sku] || { cta:"Continue", href:options.continueUrl || "index.html",
@@ -907,6 +918,8 @@
       // workbook before it serves the bytes, so the link is safe to expose.
       primary = '<a class="lcf-btn gold" target="_blank" rel="noopener" data-act="download" href="/api/cashfree/workbook?order_id=' + encodeURIComponent(orderId) + '">' + esc(flow.cta) + '</a>' +
         '<p class="lcf-note">Your secure download — released only for your paid order. Keep the file; you can re-download it from the payment page any time.</p>';
+    }else if(flow.whatsapp){
+      primary = '<a class="lcf-btn wa" target="_blank" rel="noopener noreferrer" data-act="wa-deliver" href="' + esc(waUrl(window.lumePdfRequestMessage(flow.product, orderId))) + '">' + waSvg() + ' ' + esc(flow.cta) + '</a>';
     }else{
       primary = '<a class="lcf-btn gold" href="' + esc(options.continueUrl || flow.href) + '">' + esc(flow.cta) + '</a>';
     }
@@ -943,7 +956,7 @@
       pasteBlock +
       primary +
       secondary +
-      '<a class="lcf-btn wa' + (booking ? ' quiet' : '') + '" target="_blank" rel="noopener noreferrer" href="' + esc(waUrl(waConfirmMessage(options, orderId))) + '">' + waSvg() + (booking ? ' Need help? Message us' : ' Confirm booking on WhatsApp') + '</a>' +
+      (flow.whatsapp ? '' : '<a class="lcf-btn wa' + (booking ? ' quiet' : '') + '" target="_blank" rel="noopener noreferrer" href="' + esc(waUrl(waConfirmMessage(options, orderId))) + '">' + waSvg() + (booking ? ' Need help? Message us' : ' Confirm booking on WhatsApp') + '</a>') +
       '<button class="lcf-back" type="button">Close</button>';
     var copyBtn = EL.body.querySelector('[data-act="copy-note"]');
     function copyNote(){
