@@ -69,6 +69,7 @@ bucketFiles.set(DOWNLOADS["stream-career-workbook"].defaultPath, pdf("workbook")
 bucketFiles.set(DOWNLOADS["career-discovery-worksheets"].defaultPath, pdf("worksheets"));
 
 bucketFiles.set(DOWNLOADS["class-12-psychology-notes"].defaultPath, pdf("psychology-notes"));
+bucketFiles.set(DOWNLOADS["class-11-psychology-notes"].defaultPath, pdf("psych-eleven"));
 
 let passed = 0, failed = 0;
 async function test(name, fn){
@@ -101,6 +102,14 @@ await test("a paid psychology notes order gets the notes, under its own filename
   assert.equal(r.status, 200);
   assert.match(String(r.body), /psychology-notes/);
   assert.match(r.headers["content-disposition"], /Class-12-Psychology-Notes\.pdf/);
+});
+
+await test("a paid Class 11 notes order gets the Class 11 notes", async () => {
+  order("pn11_paid_1", "class-11-psychology-notes");
+  const r = await call("pn11_paid_1");
+  assert.equal(r.status, 200);
+  assert.match(String(r.body), /psych-eleven/);
+  assert.match(r.headers["content-disposition"], /Class-11-Psychology-Notes\.pdf/);
 });
 
 await test("an unpaid psychology notes order is refused", async () => {

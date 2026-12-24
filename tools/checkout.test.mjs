@@ -203,7 +203,7 @@ await test("the amount the server priced replaces the page's", async () => {
   assert.equal(options.couponCode, "FIRST50");
 });
 
-await test("a PDF sent by hand asks for it on WhatsApp with the order id", async () => {
+for(const [sku, label] of [["class-12-psychology-notes","Class 12 Psychology Notes"],["class-11-psychology-notes","Class 11 Psychology Notes"]]) await test(label + ": sent by hand, so the buyer asks on WhatsApp with the order id", async () => {
   const win = loadCheckoutHelper(HELPER, {
     fetch: fetchStub(Object.assign({}, ORDER, { order_status:"PAID", order_amount:399 })),
     // A payment window that closes with the payment made.
@@ -212,11 +212,12 @@ await test("a PDF sent by hand asks for it on WhatsApp with the order id", async
       script.dispatch("load");
     }, 0)
   });
-  win.lumeCashfreePay(Object.assign({}, PAYMENT, { sku:"class-12-psychology-notes", amount:399, label:"Class 12 Psychology Notes" }));
+  win.lumeCashfreePay(Object.assign({}, PAYMENT, { sku, amount:399, label }));
 
   await waitFor(() => /data-act="wa-deliver"/.test(modalBody(win)), "the WhatsApp delivery button");
   const body = modalBody(win);
   assert.match(body, /wa\.me\/917015671280\?text=[^"]*lume_test_abc123/, "the message must carry the order id");
+  assert.ok(body.includes(encodeURIComponent(label)), "the message must name the right class");
   assert.doesNotMatch(body, /api\/cashfree\/workbook/, "no download that cannot be served");
   assert.doesNotMatch(body, /Confirm booking/, "only one WhatsApp button");
 });
