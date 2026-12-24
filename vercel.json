@@ -98,6 +98,391 @@
       "source": "/career-counselling-in-pune.html",
       "destination": "/online-career-counselling-india.html",
       "permanent": true
+    },
+    {
+      "source": "/ap-tet-exam-guide.html",
+      "destination": "/state-tet-exam-guide.html",
+      "permanent": true
+    },
+    {
+      "source": "/assam-tet-exam-guide.html",
+      "destination": "/state-tet-exam-guide.html",
+      "permanent": true
+    },
+    {
+      "source": "/bihar-stet-exam-guide.html",
+      "destination": "/state-tet-exam-guide.html",
+      "permanent": true
+    },
+    {
+      "source": "/cg-tet-exam-guide.html",
+      "destination": "/state-tet-exam-guide.html",
+      "permanent": true
+    },
+    {
+      "source": "/gujarat-tet-exam-guide.html",
+      "destination": "/state-tet-exam-guide.html",
+      "permanent": true
+    },
+    {
+      "source": "/hp-tet-exam-guide.html",
+      "destination": "/state-tet-exam-guide.html",
+      "permanent": true
+    },
+    {
+      "source": "/jtet-exam-guide.html",
+      "destination": "/state-tet-exam-guide.html",
+      "permanent": true
+    },
+    {
+      "source": "/kartet-exam-guide.html",
+      "destination": "/state-tet-exam-guide.html",
+      "permanent": true
+    },
+    {
+      "source": "/kerala-tet-exam-guide.html",
+      "destination": "/state-tet-exam-guide.html",
+      "permanent": true
+    },
+    {
+      "source": "/mahatet-exam-guide.html",
+      "destination": "/state-tet-exam-guide.html",
+      "permanent": true
+    },
+    {
+      "source": "/osstet-exam-guide.html",
+      "destination": "/state-tet-exam-guide.html",
+      "permanent": true
+    },
+    {
+      "source": "/pstet-exam-guide.html",
+      "destination": "/state-tet-exam-guide.html",
+      "permanent": true
+    },
+    {
+      "source": "/tn-tet-exam-guide.html",
+      "destination": "/state-tet-exam-guide.html",
+      "permanent": true
+    },
+    {
+      "source": "/ts-tet-exam-guide.html",
+      "destination": "/state-tet-exam-guide.html",
+      "permanent": true
+    },
+    {
+      "source": "/uptet-exam-guide.html",
+      "destination": "/state-tet-exam-guide.html",
+      "permanent": true
+    },
+    {
+      "source": "/utet-exam-guide.html",
+      "destination": "/state-tet-exam-guide.html",
+      "permanent": true
+    },
+    {
+      "source": "/wb-tet-exam-guide.html",
+      "destination": "/state-tet-exam-guide.html",
+      "permanent": true
+    },
+    {
+      "source": "/appsc-group-1-exam-guide.html",
+      "destination": "/state-psc-exam-guide.html",
+      "permanent": true
+    },
+    {
+      "source": "/appsc-group-2-exam-guide.html",
+      "destination": "/state-psc-exam-guide.html",
+      "permanent": true
+    },
+    {
+      "source": "/apsc-cce-exam-guide.html",
+      "destination": "/state-psc-exam-guide.html",
+      "permanent": true
+    },
+    {
+      "source": "/cgpsc-exam-guide.html",
+      "destination": "/state-psc-exam-guide.html",
+      "permanent": true
+    },
+    {
+      "source": "/gpsc-exam-guide.html",
+      "destination": "/state-psc-exam-guide.html",
+      "permanent": true
+    },
+    {
+      "source": "/hppsc-has-exam-guide.html",
+      "destination": "/state-psc-exam-guide.html",
+      "permanent": true
+    },
+    {
+      "source": "/hpsc-hcs-exam-guide.html",
+      "destination": "/state-psc-exam-guide.html",
+      "permanent": true
+    },
+    {
+      "source": "/jkpsc-cce-exam-guide.html",
+      "destination": "/state-psc-exam-guide.html",
+      "permanent": true
+    },
+    {
+      "source": "/jpsc-exam-guide.html",
+      "destination": "/state-psc-exam-guide.html",
+      "permanent": true
+    },
+    {
+      "source": "/kerala-psc-exam-guide.html",
+      "destination": "/state-psc-exam-guide.html",
+      "permanent": true
+    },
+    {
+      "source": "/kpsc-kas-exam-guide.html",
+      "destination": "/state-psc-exam-guide.html",
+      "permanent": true
+    },
+    {
+      "source": "/mppsc-exam-guide.html",
+      "destination": "/state-psc-exam-guide.html",
+      "permanent": true
+    },
+    {
+      "source": "/opsc-ocs-exam-guide.html",
+      "destination": "/state-psc-exam-guide.html",
+      "permanent": true
+    },
+    {
+      "source": "/ppsc-pcs-exam-guide.html",
+      "destination": "/state-psc-exam-guide.html",
+      "permanent": true
+    },
+    {
+      "source": "/rpsc-ras-exam-guide.html",
+      "destination": "/state-psc-exam-guide.html",
+      "permanent": true
+    },
+    {
+      "source": "/tspsc-group-1-exam-guide.html",
+      "destination": "/state-psc-exam-guide.html",
+      "permanent": true
+    },
+    {
+      "source": "/tspsc-group-2-exam-guide.html",
+      "destination": "/state-psc-exam-guide.html",
+      "permanent": true
+    },
+    {
+      "source": "/ukpsc-exam-guide.html",
+      "destination": "/state-psc-exam-guide.html",
+      "permanent": true
+    },
+    {
+      "source": "/wbcs-exam-guide.html",
+      "destination": "/state-psc-exam-guide.html",
+      "permanent": true
+    },
+    {
+      "source": "/bihar-bed-cet-exam-guide.html",
+      "destination": "/bed-entrance-exam-guide.html",
+      "permanent": true
+    },
+    {
+      "source": "/mah-bed-cet-exam-guide.html",
+      "destination": "/bed-entrance-exam-guide.html",
+      "permanent": true
+    },
+    {
+      "source": "/rajasthan-ptet-exam-guide.html",
+      "destination": "/bed-entrance-exam-guide.html",
+      "permanent": true
+    },
+    {
+      "source": "/up-bed-jee-exam-guide.html",
+      "destination": "/bed-entrance-exam-guide.html",
+      "permanent": true
+    },
+    {
+      "source": "/ap-set-exam-guide.html",
+      "destination": "/state-set-exam-guide.html",
+      "permanent": true
+    },
+    {
+      "source": "/cg-set-exam-guide.html",
+      "destination": "/state-set-exam-guide.html",
+      "permanent": true
+    },
+    {
+      "source": "/gset-exam-guide.html",
+      "destination": "/state-set-exam-guide.html",
+      "permanent": true
+    },
+    {
+      "source": "/hp-set-exam-guide.html",
+      "destination": "/state-set-exam-guide.html",
+      "permanent": true
+    },
+    {
+      "source": "/jkset-exam-guide.html",
+      "destination": "/state-set-exam-guide.html",
+      "permanent": true
+    },
+    {
+      "source": "/kerala-set-exam-guide.html",
+      "destination": "/state-set-exam-guide.html",
+      "permanent": true
+    },
+    {
+      "source": "/kset-exam-guide.html",
+      "destination": "/state-set-exam-guide.html",
+      "permanent": true
+    },
+    {
+      "source": "/mh-set-exam-guide.html",
+      "destination": "/state-set-exam-guide.html",
+      "permanent": true
+    },
+    {
+      "source": "/mp-set-exam-guide.html",
+      "destination": "/state-set-exam-guide.html",
+      "permanent": true
+    },
+    {
+      "source": "/rajasthan-set-exam-guide.html",
+      "destination": "/state-set-exam-guide.html",
+      "permanent": true
+    },
+    {
+      "source": "/tnset-exam-guide.html",
+      "destination": "/state-set-exam-guide.html",
+      "permanent": true
+    },
+    {
+      "source": "/ts-set-exam-guide.html",
+      "destination": "/state-set-exam-guide.html",
+      "permanent": true
+    },
+    {
+      "source": "/wb-set-exam-guide.html",
+      "destination": "/state-set-exam-guide.html",
+      "permanent": true
+    },
+    {
+      "source": "/bihar-police-si-exam-guide.html",
+      "destination": "/state-police-si-exam-guide.html",
+      "permanent": true
+    },
+    {
+      "source": "/mp-police-si-exam-guide.html",
+      "destination": "/state-police-si-exam-guide.html",
+      "permanent": true
+    },
+    {
+      "source": "/rajasthan-police-si-exam-guide.html",
+      "destination": "/state-police-si-exam-guide.html",
+      "permanent": true
+    },
+    {
+      "source": "/up-police-si-exam-guide.html",
+      "destination": "/state-police-si-exam-guide.html",
+      "permanent": true
+    },
+    {
+      "source": "/bihar-police-constable-exam-guide.html",
+      "destination": "/state-police-constable-exam-guide.html",
+      "permanent": true
+    },
+    {
+      "source": "/haryana-police-constable-exam-guide.html",
+      "destination": "/state-police-constable-exam-guide.html",
+      "permanent": true
+    },
+    {
+      "source": "/kerala-police-constable-exam-guide.html",
+      "destination": "/state-police-constable-exam-guide.html",
+      "permanent": true
+    },
+    {
+      "source": "/maharashtra-police-bharti-exam-guide.html",
+      "destination": "/state-police-constable-exam-guide.html",
+      "permanent": true
+    },
+    {
+      "source": "/mp-police-constable-exam-guide.html",
+      "destination": "/state-police-constable-exam-guide.html",
+      "permanent": true
+    },
+    {
+      "source": "/punjab-police-constable-exam-guide.html",
+      "destination": "/state-police-constable-exam-guide.html",
+      "permanent": true
+    },
+    {
+      "source": "/rajasthan-police-constable-exam-guide.html",
+      "destination": "/state-police-constable-exam-guide.html",
+      "permanent": true
+    },
+    {
+      "source": "/ecgc-po-exam-guide.html",
+      "destination": "/insurance-and-finance-officer-exam-guide.html",
+      "permanent": true
+    },
+    {
+      "source": "/exim-bank-mt-exam-guide.html",
+      "destination": "/insurance-and-finance-officer-exam-guide.html",
+      "permanent": true
+    },
+    {
+      "source": "/ippb-executive-exam-guide.html",
+      "destination": "/insurance-and-finance-officer-exam-guide.html",
+      "permanent": true
+    },
+    {
+      "source": "/lic-assistant-exam-guide.html",
+      "destination": "/insurance-and-finance-officer-exam-guide.html",
+      "permanent": true
+    },
+    {
+      "source": "/nhb-assistant-manager-exam-guide.html",
+      "destination": "/insurance-and-finance-officer-exam-guide.html",
+      "permanent": true
+    },
+    {
+      "source": "/nicl-ao-exam-guide.html",
+      "destination": "/insurance-and-finance-officer-exam-guide.html",
+      "permanent": true
+    },
+    {
+      "source": "/pfrda-grade-a-exam-guide.html",
+      "destination": "/insurance-and-finance-officer-exam-guide.html",
+      "permanent": true
+    },
+    {
+      "source": "/uiic-ao-exam-guide.html",
+      "destination": "/insurance-and-finance-officer-exam-guide.html",
+      "permanent": true
+    },
+    {
+      "source": "/dha-exam-guide.html",
+      "destination": "/gulf-medical-licensing-exam-guide.html",
+      "permanent": true
+    },
+    {
+      "source": "/haad-exam-guide.html",
+      "destination": "/gulf-medical-licensing-exam-guide.html",
+      "permanent": true
+    },
+    {
+      "source": "/moh-uae-exam-guide.html",
+      "destination": "/gulf-medical-licensing-exam-guide.html",
+      "permanent": true
+    },
+    {
+      "source": "/qchp-exam-guide.html",
+      "destination": "/gulf-medical-licensing-exam-guide.html",
+      "permanent": true
+    },
+    {
+      "source": "/saudi-prometric-exam-guide.html",
+      "destination": "/gulf-medical-licensing-exam-guide.html",
+      "permanent": true
     }
   ]
 }
