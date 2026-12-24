@@ -68,6 +68,8 @@ const pdf = (tag) => Buffer.from("%PDF-1.7 " + tag);
 bucketFiles.set(DOWNLOADS["stream-career-workbook"].defaultPath, pdf("workbook"));
 bucketFiles.set(DOWNLOADS["career-discovery-worksheets"].defaultPath, pdf("worksheets"));
 
+bucketFiles.set(DOWNLOADS["class-12-psychology-notes"].defaultPath, pdf("psychology-notes"));
+
 let passed = 0, failed = 0;
 async function test(name, fn){
   try{ await fn(); passed++; console.log("  ✓ " + name); }
@@ -91,6 +93,29 @@ await test("a paid workbook order still gets the workbook, not the worksheets", 
   assert.equal(r.status, 200);
   assert.match(String(r.body), /workbook/);
   assert.match(r.headers["content-disposition"], /Stream-Career-Clarity-Workbook\.pdf/);
+});
+
+await test("a paid psychology notes order gets the notes, under its own filename", async () => {
+  order("pn_paid_1", "class-12-psychology-notes");
+  const r = await call("pn_paid_1");
+  assert.equal(r.status, 200);
+  assert.match(String(r.body), /psychology-notes/);
+  assert.match(r.headers["content-disposition"], /Class-12-Psychology-Notes\.pdf/);
+});
+
+await test("an unpaid psychology notes order is refused", async () => {
+  order("pn_unpaid_1", "class-12-psychology-notes", "ACTIVE");
+  const r = await call("pn_unpaid_1");
+  assert.equal(r.status, 402);
+});
+
+await test("no paid PDF is committed to this public repo", async () => {
+  const { execFileSync } = await import("node:child_process");
+  const names = execFileSync("git", ["ls-files", "--cached", "--others", "--exclude-standard", "*.pdf"], { encoding: "utf8" }).split("\n").map((f) => f.split("/").pop());
+  for(const dl of Object.values(DOWNLOADS)){
+    assert.ok(!names.includes(dl.filename), dl.filename + " must live only in the private bucket");
+    assert.ok(!names.includes(dl.defaultPath.split("/").pop()), dl.defaultPath + " must live only in the private bucket");
+  }
 });
 
 await test("an unpaid worksheets order is refused", async () => {

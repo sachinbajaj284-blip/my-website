@@ -38,6 +38,15 @@ const SKU_PRICES = {
   */
   "career-discovery-worksheets": { amount: 149, label: "Career Discovery Worksheets", alias: "worksheets149" },
   /*
+    Class 12 Psychology notes: all 7 NCERT chapters in one 132-page PDF, sold
+    from class-12-psychology-notes.html. Chapter 1 is free in
+    samples/psychology/. Delivered like the workbook: routes/cashfree/workbook.js
+    re-verifies the paid order and streams the PDF from private Firebase
+    Storage (PSYCHOLOGY_NOTES_STORAGE_PATH). Chapters 2-7 are NOT in this
+    public repo and must never be added to it.
+  */
+  "class-12-psychology-notes": { amount: 399, label: "Class 12 Psychology Notes (All 7 Chapters)", alias: "psynotes399" },
+  /*
     One-time ₹199 unlock for the NEET and CUET college predictors. A pure
     on-site entitlement — no PDF or booking to deliver — so it needs no entry
     in any SKU flow map; generic fulfilment records the entitlement, and the
