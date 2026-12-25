@@ -52,11 +52,13 @@ const SKU_PRICES = {
   // Chapter 1 may be in this public repo.
   "class-11-psychology-notes": { amount: 399, label: "Class 11 Psychology Notes (All 8 Chapters)", alias: "psynotes11" },
   /*
-    Class 12 Physics notes: all 14 NCERT chapters in one 127-page PDF, sold
-    from class-12-physics-notes.html. Same delivery and same rule as the
+    Class 12 and Class 11 Physics notes: all 14 NCERT chapters of each class
+    in one PDF, sold from class-12-physics-notes.html and
+    class-11-physics-notes.html. Same delivery and same rule as the
     psychology notes: only Chapter 1 (samples/physics/) may be in this repo.
   */
   "class-12-physics-notes": { amount: 499, label: "Class 12 Physics Notes (All 14 Chapters)", alias: "phynotes499" },
+  "class-11-physics-notes": { amount: 499, label: "Class 11 Physics Notes (All 14 Chapters)", alias: "phynotes11" },
   /*
     One-time ₹199 unlock for the NEET and CUET college predictors. A pure
     on-site entitlement — no PDF or booking to deliver — so it needs no entry
