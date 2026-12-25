@@ -75,6 +75,7 @@ bucketFiles.set(DOWNLOADS["class-11-physics-notes"].defaultPath, pdf("physics-el
 bucketFiles.set(DOWNLOADS["class-12-chemistry-notes"].defaultPath, pdf("chemistry-twelve"));
 bucketFiles.set(DOWNLOADS["class-11-chemistry-notes"].defaultPath, pdf("chemistry-eleven"));
 bucketFiles.set(DOWNLOADS["class-12-biology-notes"].defaultPath, pdf("biology-twelve"));
+bucketFiles.set(DOWNLOADS["class-11-biology-notes"].defaultPath, pdf("biology-eleven"));
 
 let passed = 0, failed = 0;
 async function test(name, fn){
@@ -149,12 +150,20 @@ await test("a paid Class 11 chemistry notes order gets the Class 11 chemistry no
   assert.match(r.headers["content-disposition"], /Class-11-Chemistry-Notes\.pdf/);
 });
 
-await test("a paid biology notes order gets the biology notes", async () => {
+await test("a paid Class 12 biology notes order gets the Class 12 biology notes", async () => {
   order("bio_paid_1", "class-12-biology-notes");
   const r = await call("bio_paid_1");
   assert.equal(r.status, 200);
   assert.match(String(r.body), /biology-twelve/);
   assert.match(r.headers["content-disposition"], /Class-12-Biology-Notes\.pdf/);
+});
+
+await test("a paid Class 11 biology notes order gets the Class 11 biology notes", async () => {
+  order("bio11_paid_1", "class-11-biology-notes");
+  const r = await call("bio11_paid_1");
+  assert.equal(r.status, 200);
+  assert.match(String(r.body), /biology-eleven/);
+  assert.match(r.headers["content-disposition"], /Class-11-Biology-Notes\.pdf/);
 });
 
 await test("an unpaid psychology notes order is refused", async () => {
