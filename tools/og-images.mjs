@@ -28,6 +28,8 @@ const OUT = path.join(ROOT, 'og');
 const PAGES = {
   'class-12-biology-notes':                           { eyebrow: 'Study Notes · CBSE Class 12', title: "Class 12 Biology Notes, All 13 NCERT Chapters",
                                       foot: 'lumelive.co.in <i>· Handwritten-style PDF notes</i>', pill: '₹499 · Chapter 1 free' },
+  'class-11-biology-notes':                           { eyebrow: 'Study Notes · CBSE Class 11', title: "Class 11 Biology Notes, All 19 NCERT Chapters",
+                                      foot: 'lumelive.co.in <i>· Handwritten-style PDF notes</i>', pill: '₹499 · Chapter 1 free' },
 
   /* mental health cluster — these pages carry no photograph, so the share card is
      the only image they have. */
