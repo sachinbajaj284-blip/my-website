@@ -26,6 +26,9 @@ const OUT = path.join(ROOT, 'og');
 
 // slug -> { eyebrow, title }. slug is the og/<slug>.png filename.
 const PAGES = {
+  'class-12-biology-notes':                           { eyebrow: 'Study Notes · CBSE Class 12', title: "Class 12 Biology Notes, All 13 NCERT Chapters",
+                                      foot: 'lumelive.co.in <i>· Handwritten-style PDF notes</i>', pill: '₹499 · Chapter 1 free' },
+
   /* mental health cluster — these pages carry no photograph, so the share card is
      the only image they have. */
   'mental-health-counselling':                        { eyebrow: 'Mental Health', title: "Online Counselling You Can Actually Afford" },

@@ -25,7 +25,7 @@ const OUT = path.join(ROOT, 'site-search-index.json');
 // First match wins.
 const CATEGORY = [
   [/^(privacy-policy|terms|refund-policy|internship-ethics)\.html$/, 'page'],
-  [/^(college-predictor|neet-college-predictor|cuet-college-predictor|choice-list|colleges|scholarship-finder|stream-selector(-hi)?|which-entrance-exam|which-career-are-you|assessment|free-aptitude-test|wellbeing-check|parents-stream-checklist|career-worksheets|class-1[12]-psychology-notes|class-1[12]-physics-notes|class-12-chemistry-notes|digital-products)\.html$/, 'tool'],
+  [/^(college-predictor|neet-college-predictor|cuet-college-predictor|choice-list|colleges|scholarship-finder|stream-selector(-hi)?|which-entrance-exam|which-career-are-you|assessment|free-aptitude-test|wellbeing-check|parents-stream-checklist|career-worksheets|class-1[12]-psychology-notes|class-1[12]-physics-notes|class-12-(biology|chemistry)-notes|digital-products)\.html$/, 'tool'],
   [/^(?!how-to-|psychometric-).*-test\.html$/, 'tool'],
   [/^(career-as-|career-in-|is-.*-right-for-you|career-options-after-|government-(ranks|posts)-|navy-air-force-capf-|career-explorer|career-library|career-intelligence)/, 'career'],
   [/-vs-|^compare-careers/, 'compare'],
