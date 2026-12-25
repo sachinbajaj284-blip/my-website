@@ -3,7 +3,8 @@
 
   Automatic delivery for the site's paid PDF products: the Stream & Career
   Clarity Workbook, the Career Discovery Worksheets and the Class 11
-  and Class 12 Psychology Notes (see DOWNLOADS below). The order's own sku decides which file is served, so one paid
+  and Class 12 Psychology Notes and the Class 12 Physics Notes (see
+  DOWNLOADS below). The order's own sku decides which file is served, so one paid
   order can only ever unlock the product it paid for.
 
   The workbook PDF is NOT stored in this repository (it is public) and is
@@ -66,6 +67,14 @@ const DOWNLOADS = {
     envPath: "PSYCHOLOGY_NOTES_11_STORAGE_PATH",
     defaultPath: "products/Lume-Live-Class-11-Psychology-Notes.pdf",
     filename: "Lume-Live-Class-11-Psychology-Notes.pdf",
+    name: "notes"
+  },
+  // The physics PDF is 5.3 MB, over Vercel's 4.5 MB response cap: split or
+  // shrink it, or serve a signed URL, before switching it to download:true.
+  "class-12-physics-notes": {
+    envPath: "PHYSICS_NOTES_12_STORAGE_PATH",
+    defaultPath: "products/Lume-Live-Class-12-Physics-Notes.pdf",
+    filename: "Lume-Live-Class-12-Physics-Notes.pdf",
     name: "notes"
   }
 };
