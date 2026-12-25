@@ -64,6 +64,12 @@ const SKU_PRICES = {
   "class-12-chemistry-notes": { amount: 499, label: "Class 12 Chemistry Notes (All 10 Chapters)", alias: "chemnotes12" },
   "class-11-chemistry-notes": { amount: 499, label: "Class 11 Chemistry Notes (All 9 Chapters)", alias: "chemnotes11" },
   /*
+    Class 12 Biology notes: all 13 NCERT chapters in one 135-page PDF, sold
+    from class-12-biology-notes.html. Same delivery and same rule: only
+    Chapter 1 (samples/biology/) may be in this repo.
+  */
+  "class-12-biology-notes": { amount: 499, label: "Class 12 Biology Notes (All 13 Chapters)", alias: "bionotes499" },
+  /*
     One-time ₹199 unlock for the NEET and CUET college predictors. A pure
     on-site entitlement — no PDF or booking to deliver — so it needs no entry
     in any SKU flow map; generic fulfilment records the entitlement, and the
