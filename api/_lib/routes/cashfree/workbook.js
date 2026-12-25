@@ -69,7 +69,7 @@ const DOWNLOADS = {
     filename: "Lume-Live-Class-11-Psychology-Notes.pdf",
     name: "notes"
   },
-  // The physics PDF is 5.1 MB, over Vercel's 4.5 MB response cap: split or
+  // The physics PDF is 5.3 MB, over Vercel's 4.5 MB response cap: split or
   // shrink it, or serve a signed URL, before switching it to download:true.
   "class-12-physics-notes": {
     envPath: "PHYSICS_NOTES_12_STORAGE_PATH",
