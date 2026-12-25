@@ -203,7 +203,7 @@ await test("the amount the server priced replaces the page's", async () => {
   assert.equal(options.couponCode, "FIRST50");
 });
 
-for(const [sku, label] of [["class-12-psychology-notes","Class 12 Psychology Notes"],["class-11-psychology-notes","Class 11 Psychology Notes"],["class-12-physics-notes","Class 12 Physics Notes"],["class-11-physics-notes","Class 11 Physics Notes"],["class-12-chemistry-notes","Class 12 Chemistry Notes"]]) await test(label + ": sent by hand, so the buyer asks on WhatsApp with the order id", async () => {
+for(const [sku, label] of [["class-12-psychology-notes","Class 12 Psychology Notes"],["class-11-psychology-notes","Class 11 Psychology Notes"],["class-12-physics-notes","Class 12 Physics Notes"],["class-11-physics-notes","Class 11 Physics Notes"],["class-12-chemistry-notes","Class 12 Chemistry Notes"],["class-11-chemistry-notes","Class 11 Chemistry Notes"]]) await test(label + ": sent by hand, so the buyer asks on WhatsApp with the order id", async () => {
   const win = loadCheckoutHelper(HELPER, {
     fetch: fetchStub(Object.assign({}, ORDER, { order_status:"PAID", order_amount:399 })),
     // A payment window that closes with the payment made.
