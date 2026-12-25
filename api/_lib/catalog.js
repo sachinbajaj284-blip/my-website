@@ -59,6 +59,9 @@ const SKU_PRICES = {
   */
   "class-12-physics-notes": { amount: 499, label: "Class 12 Physics Notes (All 14 Chapters)", alias: "phynotes499" },
   "class-11-physics-notes": { amount: 499, label: "Class 11 Physics Notes (All 14 Chapters)", alias: "phynotes11" },
+  // Class 12 Chemistry notes: all 10 NCERT chapters, sold from
+  // class-12-chemistry-notes.html. Same rule: only samples/chemistry/ in this repo.
+  "class-12-chemistry-notes": { amount: 499, label: "Class 12 Chemistry Notes (All 10 Chapters)", alias: "chemnotes12" },
   /*
     One-time ₹199 unlock for the NEET and CUET college predictors. A pure
     on-site entitlement — no PDF or booking to deliver — so it needs no entry
