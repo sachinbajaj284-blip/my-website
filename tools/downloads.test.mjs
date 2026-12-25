@@ -72,6 +72,7 @@ bucketFiles.set(DOWNLOADS["class-12-psychology-notes"].defaultPath, pdf("psychol
 bucketFiles.set(DOWNLOADS["class-11-psychology-notes"].defaultPath, pdf("psych-eleven"));
 bucketFiles.set(DOWNLOADS["class-12-physics-notes"].defaultPath, pdf("physics-twelve"));
 bucketFiles.set(DOWNLOADS["class-11-physics-notes"].defaultPath, pdf("physics-eleven"));
+bucketFiles.set(DOWNLOADS["class-12-chemistry-notes"].defaultPath, pdf("chemistry-twelve"));
 bucketFiles.set(DOWNLOADS["class-12-biology-notes"].defaultPath, pdf("biology-twelve"));
 
 let passed = 0, failed = 0;
@@ -129,6 +130,14 @@ await test("a paid Class 11 physics notes order gets the Class 11 physics notes"
   assert.equal(r.status, 200);
   assert.match(String(r.body), /physics-eleven/);
   assert.match(r.headers["content-disposition"], /Class-11-Physics-Notes\.pdf/);
+});
+
+await test("a paid Class 12 chemistry notes order gets the Class 12 chemistry notes", async () => {
+  order("chem12_paid_1", "class-12-chemistry-notes");
+  const r = await call("chem12_paid_1");
+  assert.equal(r.status, 200);
+  assert.match(String(r.body), /chemistry-twelve/);
+  assert.match(r.headers["content-disposition"], /Class-12-Chemistry-Notes\.pdf/);
 });
 
 await test("a paid biology notes order gets the biology notes", async () => {

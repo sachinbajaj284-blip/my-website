@@ -59,6 +59,9 @@ const SKU_PRICES = {
   */
   "class-12-physics-notes": { amount: 499, label: "Class 12 Physics Notes (All 14 Chapters)", alias: "phynotes499" },
   "class-11-physics-notes": { amount: 499, label: "Class 11 Physics Notes (All 14 Chapters)", alias: "phynotes11" },
+  // Class 12 Chemistry notes: all 10 NCERT chapters, sold from
+  // class-12-chemistry-notes.html. Same rule: only samples/chemistry/ in this repo.
+  "class-12-chemistry-notes": { amount: 499, label: "Class 12 Chemistry Notes (All 10 Chapters)", alias: "chemnotes12" },
   /*
     Class 12 Biology notes: all 13 NCERT chapters in one 135-page PDF, sold
     from class-12-biology-notes.html. Same delivery and same rule: only
