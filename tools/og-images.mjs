@@ -30,6 +30,16 @@ const PAGES = {
                                       foot: 'lumelive.co.in <i>· Handwritten-style PDF notes</i>', pill: '₹499 · Chapter 1 free' },
   'class-11-biology-notes':                           { eyebrow: 'Study Notes · CBSE Class 11', title: "Class 11 Biology Notes, All 19 NCERT Chapters",
                                       foot: 'lumelive.co.in <i>· Handwritten-style PDF notes</i>', pill: '₹499 · Chapter 1 free' },
+  'class-10-science-notes':                           { eyebrow: 'Study Notes · CBSE Class 10', title: "Class 10 Science Notes, All 13 NCERT Chapters",
+                                      foot: 'lumelive.co.in <i>· Handwritten-style PDF notes</i>', pill: '₹499 · Chapter 1 free' },
+  'class-10-maths-notes':                             { eyebrow: 'Study Notes · CBSE Class 10', title: "Class 10 Maths Notes, All 14 NCERT Chapters",
+                                      foot: 'lumelive.co.in <i>· Handwritten-style PDF notes</i>', pill: '₹499 · Chapter 1 free' },
+  'class-10-social-science-notes':                    { eyebrow: 'Study Notes · CBSE Class 10', title: "Class 10 Social Science Notes, All 22 NCERT Chapters",
+                                      foot: 'lumelive.co.in <i>· Handwritten-style PDF notes</i>', pill: '₹499 · Chapter 1 free' },
+  'class-10-english-notes':                           { eyebrow: 'Study Notes · CBSE Class 10', title: "Class 10 English Notes, All 23 NCERT Chapters",
+                                      foot: 'lumelive.co.in <i>· Handwritten-style PDF notes</i>', pill: '₹499 · Chapter 1 free' },
+  'class-10-hindi-notes':                             { eyebrow: 'Study Notes · CBSE Class 10', title: "Class 10 Hindi Notes, All 32 NCERT Chapters",
+                                      foot: 'lumelive.co.in <i>· Handwritten-style PDF notes</i>', pill: '₹499 · Chapter 1 free' },
 
   /* mental health cluster — these pages carry no photograph, so the share card is
      the only image they have. */

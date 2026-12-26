@@ -71,6 +71,17 @@ const SKU_PRICES = {
   "class-12-biology-notes": { amount: 499, label: "Class 12 Biology Notes (All 13 Chapters)", alias: "bionotes499" },
   "class-11-biology-notes": { amount: 499, label: "Class 11 Biology Notes (All 19 Chapters)", alias: "bionotes11" },
   /*
+    Class 10 notes: Science, Maths, Social Science, English and Hindi. One PDF
+    per subject, each sold from its own class-10-<subject>-notes.html page.
+    Same delivery and same rule: only Chapter 1 (samples/<subject>/) may be in
+    this repo.
+  */
+  "class-10-science-notes": { amount: 499, label: "Class 10 Science Notes (All 13 Chapters)", alias: "scinotes10" },
+  "class-10-maths-notes": { amount: 499, label: "Class 10 Maths Notes (All 14 Chapters)", alias: "mathnotes10" },
+  "class-10-social-science-notes": { amount: 499, label: "Class 10 Social Science Notes (All 22 Chapters)", alias: "sstnotes10" },
+  "class-10-english-notes": { amount: 499, label: "Class 10 English Notes (All 23 Chapters)", alias: "engnotes10" },
+  "class-10-hindi-notes": { amount: 499, label: "Class 10 Hindi Notes (All 32 Chapters)", alias: "hinnotes10" },
+  /*
     One-time ₹199 unlock for the NEET and CUET college predictors. A pure
     on-site entitlement — no PDF or booking to deliver — so it needs no entry
     in any SKU flow map; generic fulfilment records the entitlement, and the
