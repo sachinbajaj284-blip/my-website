@@ -76,6 +76,11 @@ bucketFiles.set(DOWNLOADS["class-12-chemistry-notes"].defaultPath, pdf("chemistr
 bucketFiles.set(DOWNLOADS["class-11-chemistry-notes"].defaultPath, pdf("chemistry-eleven"));
 bucketFiles.set(DOWNLOADS["class-12-biology-notes"].defaultPath, pdf("biology-twelve"));
 bucketFiles.set(DOWNLOADS["class-11-biology-notes"].defaultPath, pdf("biology-eleven"));
+bucketFiles.set(DOWNLOADS["class-10-science-notes"].defaultPath, pdf("science-ten"));
+bucketFiles.set(DOWNLOADS["class-10-maths-notes"].defaultPath, pdf("maths-ten"));
+bucketFiles.set(DOWNLOADS["class-10-social-science-notes"].defaultPath, pdf("social-science-ten"));
+bucketFiles.set(DOWNLOADS["class-10-english-notes"].defaultPath, pdf("english-ten"));
+bucketFiles.set(DOWNLOADS["class-10-hindi-notes"].defaultPath, pdf("hindi-ten"));
 
 let passed = 0, failed = 0;
 async function test(name, fn){
@@ -165,6 +170,16 @@ await test("a paid Class 11 biology notes order gets the Class 11 biology notes"
   assert.match(String(r.body), /biology-eleven/);
   assert.match(r.headers["content-disposition"], /Class-11-Biology-Notes\.pdf/);
 });
+
+for(const [subject, file] of [["science", "Science"], ["maths", "Maths"], ["social-science", "Social-Science"], ["english", "English"], ["hindi", "Hindi"]]){
+  await test("a paid Class 10 " + subject + " notes order gets the Class 10 " + subject + " notes", async () => {
+    order("ten_" + subject, "class-10-" + subject + "-notes");
+    const r = await call("ten_" + subject);
+    assert.equal(r.status, 200);
+    assert.ok(String(r.body).endsWith(" " + subject + "-ten"));
+    assert.ok(r.headers["content-disposition"].includes("Lume-Live-Class-10-" + file + "-Notes.pdf"));
+  });
+}
 
 await test("an unpaid psychology notes order is refused", async () => {
   order("pn_unpaid_1", "class-12-psychology-notes", "ACTIVE");

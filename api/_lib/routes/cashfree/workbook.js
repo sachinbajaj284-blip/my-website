@@ -3,8 +3,8 @@
 
   Automatic delivery for the site's paid PDF products: the Stream & Career
   Clarity Workbook, the Career Discovery Worksheets, the Class 11 and 12
-  Psychology Notes, and the Class 11 and 12 Physics, Chemistry and Biology
-  Notes (see DOWNLOADS below). The order's own sku decides which file is served, so one paid
+  Psychology Notes, the Class 11 and 12 Physics, Chemistry and Biology Notes,
+  and the five Class 10 subject notes (see DOWNLOADS below). The order's own sku decides which file is served, so one paid
   order can only ever unlock the product it paid for.
 
   The workbook PDF is NOT stored in this repository (it is public) and is
@@ -105,6 +105,36 @@ const DOWNLOADS = {
     envPath: "BIOLOGY_NOTES_11_STORAGE_PATH",
     defaultPath: "products/Lume-Live-Class-11-Biology-Notes.pdf",
     filename: "Lume-Live-Class-11-Biology-Notes.pdf",
+    name: "notes"
+  },
+  "class-10-science-notes": {
+    envPath: "SCIENCE_NOTES_10_STORAGE_PATH",
+    defaultPath: "products/Lume-Live-Class-10-Science-Notes.pdf",
+    filename: "Lume-Live-Class-10-Science-Notes.pdf",
+    name: "notes"
+  },
+  "class-10-maths-notes": {
+    envPath: "MATHS_NOTES_10_STORAGE_PATH",
+    defaultPath: "products/Lume-Live-Class-10-Maths-Notes.pdf",
+    filename: "Lume-Live-Class-10-Maths-Notes.pdf",
+    name: "notes"
+  },
+  "class-10-social-science-notes": {
+    envPath: "SOCIAL_SCIENCE_NOTES_10_STORAGE_PATH",
+    defaultPath: "products/Lume-Live-Class-10-Social-Science-Notes.pdf",
+    filename: "Lume-Live-Class-10-Social-Science-Notes.pdf",
+    name: "notes"
+  },
+  "class-10-english-notes": {
+    envPath: "ENGLISH_NOTES_10_STORAGE_PATH",
+    defaultPath: "products/Lume-Live-Class-10-English-Notes.pdf",
+    filename: "Lume-Live-Class-10-English-Notes.pdf",
+    name: "notes"
+  },
+  "class-10-hindi-notes": {
+    envPath: "HINDI_NOTES_10_STORAGE_PATH",
+    defaultPath: "products/Lume-Live-Class-10-Hindi-Notes.pdf",
+    filename: "Lume-Live-Class-10-Hindi-Notes.pdf",
     name: "notes"
   }
 };
