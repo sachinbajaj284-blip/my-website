@@ -85,6 +85,11 @@ const SKU_PRICES = {
   "class-12-accountancy-notes": { amount: 499, label: "Class 12 Accountancy Notes (All 9 Chapters)", alias: "accnotes12" },
   "class-12-business-studies-notes": { amount: 499, label: "Class 12 Business Studies Notes (All 12 Chapters)", alias: "bstnotes12" },
   "class-12-economics-notes": { amount: 499, label: "Class 12 Economics Notes (All 8 Units and Project Guide)", alias: "econotes12" },
+  // Class 12 Humanities notes (History, Political Science, Geography, Sociology), one ₹499 PDF per subject, sold from class-12-humanities-notes.html.
+  "class-12-history-notes": { amount: 499, label: "Class 12 History Notes (All 12 Chapters)", alias: "histnotes12" },
+  "class-12-political-science-notes": { amount: 499, label: "Class 12 Political Science Notes (All 15 Chapters)", alias: "polnotes12" },
+  "class-12-geography-notes": { amount: 499, label: "Class 12 Geography Notes (All 21 Chapters)", alias: "geonotes12" },
+  "class-12-sociology-notes": { amount: 499, label: "Class 12 Sociology Notes (All 11 Chapters)", alias: "socnotes12" },
   /*
     One-time ₹199 unlock for the NEET and CUET college predictors. A pure
     on-site entitlement — no PDF or booking to deliver — so it needs no entry
