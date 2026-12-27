@@ -81,10 +81,6 @@ const SKU_PRICES = {
   "class-10-social-science-notes": { amount: 499, label: "Class 10 Social Science Notes (All 22 Chapters)", alias: "sstnotes10" },
   "class-10-english-notes": { amount: 499, label: "Class 10 English Notes (All 23 Chapters)", alias: "engnotes10" },
   "class-10-hindi-notes": { amount: 499, label: "Class 10 Hindi Notes (All 32 Chapters)", alias: "hinnotes10" },
-  // Class 12 Commerce notes (Accountancy, Business Studies, Economics), one ₹499 PDF per subject, sold from class-12-commerce-notes.html.
-  "class-12-accountancy-notes": { amount: 499, label: "Class 12 Accountancy Notes (All 9 Chapters)", alias: "accnotes12" },
-  "class-12-business-studies-notes": { amount: 499, label: "Class 12 Business Studies Notes (All 12 Chapters)", alias: "bstnotes12" },
-  "class-12-economics-notes": { amount: 499, label: "Class 12 Economics Notes (All 8 Units and Project Guide)", alias: "econotes12" },
   /*
     One-time ₹199 unlock for the NEET and CUET college predictors. A pure
     on-site entitlement — no PDF or booking to deliver — so it needs no entry
