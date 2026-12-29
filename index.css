@@ -134,6 +134,12 @@ nav{position:fixed;top:var(--top-bars-h);left:0;right:0;z-index:1000;background:
 .nav-more-menu a{display:block;padding:9px 18px;font-size:.78rem;transition:background .2s,color .2s;}
 .nav-more-menu a::after{display:none;}
 .nav-more-menu a:hover{background:rgba(75,79,196,.06);color:var(--teal);}
+/* Notes: one compact panel, a column per class */
+.nav-notes-menu{left:50%;right:auto;width:432px;margin-left:-216px;display:grid;grid-template-columns:repeat(3,1fr);padding:14px 10px 12px;}
+.nav-notes-col+.nav-notes-col{border-left:1px solid rgba(13,27,64,.08);}
+.nav-notes-col ul{list-style:none;margin:0;padding:0;}
+.nav-notes-head{display:block;padding:2px 16px 6px;font-size:.68rem;font-weight:800;letter-spacing:.8px;text-transform:uppercase;color:var(--teal);}
+.nav-notes-menu a{padding:7px 16px;}
 .hamburger{display:none;flex-direction:column;align-items:center;justify-content:center;gap:5px;cursor:pointer;width:44px;height:44px;padding:0;background:none;border:none;}
 .hamburger span{width:24px;height:2px;background:var(--navy);border-radius:2px;transition:.3s;display:block;}
 .hamburger.open span:nth-child(1){transform:rotate(45deg) translate(5px,5px);}
@@ -144,6 +150,14 @@ nav{position:fixed;top:var(--top-bars-h);left:0;right:0;z-index:1000;background:
 .mob-menu a{display:block;padding:14px 24px;font-weight:600;color:var(--dark);text-decoration:none;border-bottom:1px solid var(--gray);font-size:.93rem;transition:background .2s;}
 .mob-menu a:hover{background:var(--gray);}
 .mob-menu a.highlight{color:var(--gold);font-weight:700;}
+.mob-notes{border-bottom:1px solid var(--gray);}
+.mob-notes summary{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font-weight:600;color:var(--dark);font-size:.93rem;cursor:pointer;list-style:none;}
+.mob-notes summary::-webkit-details-marker{display:none;}
+.mob-notes summary::after{content:'▾';color:var(--teal);transition:transform .2s;}
+.mob-notes[open] summary::after{transform:rotate(180deg);}
+.mob-notes-head{display:block;padding:6px 24px;font-size:.72rem;font-weight:800;color:var(--teal);}
+.mob-notes-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 24px 12px;}
+.mob-menu .mob-notes-grid a{padding:11px 14px;border:1px solid var(--gray);border-radius:10px;font-size:.86rem;}
 .mob-group-label{display:block;padding:12px 24px 6px;font-size:.68rem;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:var(--teal);background:rgba(75,79,196,.05);border-bottom:1px solid var(--gray);}
 
 /* ── RIGHT GLOWING SIDEBAR ── */
