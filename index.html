@@ -457,6 +457,8 @@ section { padding: 56px 16px; }
 .hero-stat { min-height: 66px; padding: 9px 7px; text-align: center; }
 .hero-stat .num { font-size: 0.96rem; }
 .hero-stat .lbl { font-size: 0.55rem; line-height: 1.25; }
+.nav-logo { flex-shrink: 1; min-width: 0px; }
+.nav-logo-sub { line-height: 1.2; text-wrap: balance; }
 }
 @media (max-width: 400px){
 .hero-h1 { font-size: 1.76rem; }
@@ -472,6 +474,9 @@ section { padding: 56px 16px; }
 .hero-cost-link { font-size: 12.5px; }
 .hamburger { min-width: 44px; min-height: 44px; }
 .hero-cost-link, .lcp-code { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
+}
+@media (max-width: 350px){
+.nav-logo-sub { display: none; }
 }
 </style>
 <style id="cls-guard">
@@ -492,6 +497,9 @@ section { padding: 56px 16px; }
    which loads later, does not undo it. */
 #hero .hero-particles{bottom:auto;height:100vh;height:100svh}
 @media(max-width:1280px) and (min-width:961px){.nav-inner{padding:0 10px;gap:8px}.nav-logo-img{width:36px;height:36px}}
+/* Let the tagline wrap on phones so the menu button stays on screen. */
+@media(max-width:640px){.nav-logo{flex-shrink:1;min-width:0}.nav-logo-sub{line-height:1.2;text-wrap:balance}}
+@media(max-width:350px){.nav-logo-sub{display:none}}
 /* Before index.css lands, the mobile menu and the desktop links have no rules at
    all: the menu renders open in the page flow (pushing the hero ~1,500px down) and
    the desktop links overflow the screen. Both snap away when index.css applies,
