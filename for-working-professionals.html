@@ -1510,7 +1510,11 @@ section{position:relative;}
 section::after{content:'';position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:60px;height:3px;background:linear-gradient(90deg,transparent,var(--gold),transparent);border-radius:2px;opacity:.3;}
 #hero::after,#gallery::after,#questionnaire::after,#school-partnerships::after{display:none;}
 </style>
-<style>picture:has(> source[type="image/webp"]){display:contents;}</style>
+<style>picture:has(> source[type="image/webp"]){display:contents;}
+/* Let the tagline wrap on phones so the menu button stays on screen. */
+@media(max-width:640px){.nav-logo{flex-shrink:1;min-width:0}.nav-logo-sub{line-height:1.2;text-wrap:balance}.hamburger{flex-shrink:0}}
+@media(max-width:350px){.nav-logo-sub{display:none}}
+</style>
 <link rel="stylesheet" href="site-anim.css">
 </head>
 <body class="assessment-page edge-page">
