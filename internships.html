@@ -230,6 +230,105 @@ tbody tr:nth-child(even){background:#FAFCFC}
 .rubric-row b{color:var(--navy);font-size:.82rem;white-space:nowrap}
 .rubric-note{background:var(--mint);border:1px solid #CFE6E4;border-radius:12px;padding:15px 17px;font-size:.85rem;color:var(--dark);margin-top:16px}
 
+/* ---------- how you're graded (interactive) ---------- */
+.graded{background:#20205A;position:relative;overflow:hidden}
+.graded .inner{position:relative;z-index:1}
+.graded h2{color:#fff}
+.graded .sub{color:rgba(255,255,255,.8)}
+.graded .tag{color:var(--gold2)}
+.ga-glow{position:absolute;width:520px;height:520px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(124,128,230,.42),transparent 68%);top:-160px;left:-140px;animation:gaDrift 16s ease-in-out infinite alternate}
+.ga-glow.two{background:radial-gradient(circle,rgba(224,168,56,.24),transparent 68%);top:auto;left:auto;bottom:-200px;right:-140px;animation-duration:21s;animation-direction:alternate-reverse}
+.graded .rubric{align-items:stretch}
+.graded .rubric-panel{border:0;box-shadow:0 10px 18px rgba(8,10,45,.3);min-width:0}
+.ga-hint{font-size:.85rem;color:var(--mid);margin:-8px 0 14px}
+.ga-score{display:flex;align-items:center;gap:20px;margin-bottom:8px}
+.ga-ring{position:relative;flex:0 0 172px;width:172px}
+.ga-ring svg{display:block;width:100%;height:auto;overflow:visible}
+.ga-ring circle{fill:none;stroke-width:15}
+.ga-ring .track{stroke:#E8EBF5}
+.ga-ring .seg{transition:stroke-dasharray .35s ease-out,stroke-dashoffset .35s ease-out}
+.ga-ring .tick{stroke:#B3261E;stroke-width:3;stroke-linecap:round}
+.ga-ring .tick-label{font-size:10.5px;font-weight:800;fill:#B3261E}
+.ga-ring .total{font-size:38px;font-weight:900;fill:var(--navy);text-anchor:middle}
+.ga-ring .of{font-size:11px;font-weight:700;fill:var(--mid);text-anchor:middle}
+.ga-verdict{font-family:Georgia,serif;font-size:1.3rem;line-height:1.25;color:var(--navy)}
+.ga-verdict small{display:block;font-family:Arial,Helvetica,sans-serif;font-size:.84rem;line-height:1.5;color:var(--mid);margin-top:6px;min-height:3em}
+.ga-row{padding:12px 0;border-bottom:1px dashed var(--line);--c:var(--teal)}
+.ga-row:last-of-type{border-bottom:0}
+.ga-row-top{display:grid;grid-template-columns:auto 1fr auto;gap:10px;font-size:.87rem;color:var(--mid);align-items:start}
+.ga-row-top i{width:11px;height:11px;border-radius:4px;background:var(--c);margin-top:6px}
+.ga-row-top b{min-width:60px;text-align:right;color:var(--navy);font-size:.82rem;white-space:nowrap;line-height:1.7;font-variant-numeric:tabular-nums}
+.ga-row input{-webkit-appearance:none;appearance:none;display:block;width:100%;height:28px;margin-top:3px;background:transparent;cursor:pointer;--v:100%}
+.ga-row input[hidden]{display:none}
+.ga-row input::-webkit-slider-runnable-track{height:8px;border-radius:8px;background:linear-gradient(90deg,var(--c) var(--v),#E8EBF5 var(--v))}
+.ga-row input::-moz-range-track{height:8px;border-radius:8px;background:#E8EBF5}
+.ga-row input::-moz-range-progress{height:8px;border-radius:8px;background:var(--c)}
+.ga-row input::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;margin-top:-8px;border-radius:50%;background:#fff;border:5px solid var(--c);box-shadow:0 3px 9px rgba(32,32,90,.28);transition:transform .15s}
+.ga-row input::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:#fff;border:5px solid var(--c);box-shadow:0 3px 9px rgba(32,32,90,.28)}
+.ga-row input:active::-webkit-slider-thumb{transform:scale(1.18)}
+.ga-bit{position:absolute;left:50%;top:48%;width:8px;height:8px;border-radius:2px;pointer-events:none;animation:gaBurst .9s cubic-bezier(.15,.7,.3,1) forwards}
+
+.ga-debrief{display:flex;flex-direction:column}
+.ga-chat{flex:1;display:grid;grid-template-rows:auto 1fr;background:#EEF0FB;border-radius:16px;padding:16px;margin-bottom:12px}
+.ga-chat-top{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:.76rem;font-weight:800;color:var(--navy);margin-bottom:10px;min-height:30px}
+.ga-pause{border:0;border-radius:999px;background:#fff;color:var(--navy);font:inherit;padding:7px 13px;cursor:pointer}
+.ga-pause:focus-visible,.ga-crit:focus-visible,.ga-row input:focus-visible{outline:3px solid rgba(75,79,196,.55);outline-offset:2px}
+.ga-scenes{display:grid;align-items:center}
+.ga-scene{grid-area:1/1;visibility:hidden;display:flex;flex-direction:column;gap:10px}
+.ga-scene.on{visibility:visible}
+.ga-msg{max-width:88%;padding:12px 15px;border-radius:16px;font-size:.95rem;line-height:1.45}
+.ga-msg span{display:block;font-size:.71rem;font-weight:800;margin-bottom:2px}
+.ga-msg.them{align-self:flex-start;background:#fff;color:var(--dark);border-bottom-left-radius:4px}
+.ga-msg.them span{color:var(--mid)}
+.ga-msg.you{align-self:flex-end;background:var(--teal);color:#fff;border-bottom-right-radius:4px}
+.ga-crits{list-style:none;display:grid;gap:4px}
+.ga-crit{position:relative;overflow:hidden;width:100%;display:grid;grid-template-columns:auto 1fr;gap:11px;align-items:center;text-align:left;border:0;border-radius:11px;background:transparent;font:inherit;font-size:.87rem;line-height:1.4;color:var(--mid);padding:10px 12px;cursor:pointer;transition:background .2s}
+.ga-crit strong{color:var(--navy)}
+.ga-crit i{width:20px;height:20px;border-radius:50%;border:2px solid #C5C9E8;display:grid;place-items:center;font-size:.68rem;font-style:normal;font-weight:900;color:transparent;transition:background .25s,border-color .25s,transform .25s}
+.ga-crit:hover{background:#F6F7FD}
+.ga-crit[aria-pressed=true]{background:#EEF0FB}
+.ga-crit[aria-pressed=true] i{background:var(--teal);border-color:var(--teal);color:#fff;transform:scale(1.12)}
+.ga-crit::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--gold);transform:scaleX(0);transform-origin:left}
+.ga-playing .ga-crit[aria-pressed=true]::after{animation:gaFill 6s linear forwards}
+
+.ga-cert{margin-top:20px;background:#fff;border-radius:18px;padding:28px;display:grid;grid-template-columns:330px 1fr;gap:34px;align-items:center;box-shadow:0 10px 18px rgba(8,10,45,.3)}
+.ga-paper{position:relative;overflow:hidden;background:#FFFBF0;border:2px solid var(--gold);outline:1px solid var(--gold);outline-offset:-9px;border-radius:8px;padding:24px 24px 20px;transform:rotate(-2deg)}
+.ga-paper h4{font-family:Georgia,serif;color:var(--navy);font-size:1.08rem;margin-bottom:12px}
+.ga-paper dl{display:grid;gap:7px;font-size:.78rem;color:var(--mid);max-width:180px}
+.ga-paper dl div{display:flex;align-items:center;gap:9px}
+.ga-paper dt{white-space:nowrap;font-weight:700}
+.ga-paper dd{flex:1;height:6px;border-radius:6px;background:#E7DDC2;transform-origin:left}
+.ga-seal{position:absolute;right:22px;bottom:22px;width:70px;height:70px;border-radius:50%;background:var(--navy);color:var(--gold2);border:3px double var(--gold2);display:grid;place-items:center;font-size:.74rem;font-weight:900;transform:rotate(-10deg)}
+.ga-cert-text h3{font-family:Georgia,serif;font-size:1.35rem;margin-bottom:8px}
+.ga-cert-text p{font-size:.9rem;color:var(--mid);margin-bottom:16px;overflow-wrap:break-word}
+
+/* entrance: only armed by script, so the section is complete without it */
+.ga-arm{opacity:0;transform:translateY(34px)}
+.ga-arm.ga-in{opacity:1;transform:none;transition:opacity .7s ease-out,transform .7s cubic-bezier(.2,.75,.3,1)}
+.ga-motion .ga-scene.on .them{animation:gaPop .4s ease-out both}
+.ga-motion .ga-scene.on .you{animation:gaPop .4s ease-out 1.1s both}
+.ga-cert.ga-arm .ga-paper dd{transform:scaleX(0)}
+.ga-cert.ga-arm .ga-seal{opacity:0}
+.ga-cert.ga-in .ga-paper dd{transform:none;transition:transform .6s ease-out .5s}
+.ga-cert.ga-in .ga-paper div:nth-child(2) dd{transition-delay:.65s}
+.ga-cert.ga-in .ga-paper div:nth-child(3) dd{transition-delay:.8s}
+.ga-cert.ga-in .ga-paper div:nth-child(4) dd{transition-delay:.95s}
+.ga-cert.ga-in .ga-seal{animation:gaStamp .5s cubic-bezier(.3,1.5,.5,1) 1.5s both}
+@keyframes gaDrift{to{transform:translate(150px,90px) scale(1.15)}}
+@keyframes gaBurst{from{transform:translate(-50%,-50%)}to{transform:translate(var(--x),var(--y)) rotate(300deg);opacity:0}}
+@keyframes gaPop{from{opacity:0;transform:translateY(12px) scale(.94)}}
+@keyframes gaFill{to{transform:scaleX(1)}}
+@keyframes gaStamp{from{opacity:0;transform:rotate(14deg) scale(2.3)}to{opacity:1;transform:rotate(-10deg)}}
+@media(max-width:960px){.ga-cert{grid-template-columns:1fr;gap:26px}.ga-paper{width:100%;max-width:330px;margin:auto}}
+@media(max-width:560px){
+  .graded .rubric-panel,.ga-cert{padding:22px 18px}
+  .ga-score{flex-direction:column;text-align:center;gap:12px}
+  .ga-ring{flex-basis:auto}
+  .ga-cert .btn{width:100%}
+}
+@media(prefers-reduced-motion:reduce){.graded *,.graded *::after{animation:none!important;transition:none!important}}
+@media print{.ga-arm,.ga-cert.ga-arm .ga-seal{opacity:1!important;transform:none!important}}
+
 /* ---------- add-on ---------- */
 .addon{background:linear-gradient(135deg,#F7FAF9,#FFF8E8);border:1px solid #E8E2D0;border-radius:22px;padding:32px;display:grid;grid-template-columns:1.25fr .75fr;gap:30px;align-items:center}
 .addon h3{font-family:Georgia,serif;font-size:1.6rem;margin-bottom:10px}
@@ -618,7 +717,8 @@ tbody tr:nth-child(even){background:#FAFCFC}
   </section>
 
   <!-- ============ ASSESSMENT / RUBRIC ============ -->
-  <section class="section alt" id="assessment">
+  <section class="section graded" id="assessment" data-no-sa>
+    <div class="ga-glow" aria-hidden="true"></div><div class="ga-glow two" aria-hidden="true"></div>
     <div class="inner">
       <div class="head">
         <span class="tag">How you're graded</span>
@@ -626,22 +726,75 @@ tbody tr:nth-child(even){background:#FAFCFC}
         <p class="sub">Attendance alone does not earn the certificate. You pass a live practical, marked against this rubric — published here so you know exactly what you're being held to before you pay.</p>
       </div>
       <div class="rubric">
-        <div class="rubric-panel">
+        <div class="rubric-panel" id="gaExam">
           <h3>The practical exam</h3>
-          <div class="rubric-row"><span>Administer and score a real protocol, unassisted</span><b>25 marks</b></div>
-          <div class="rubric-row"><span>Conduct a structured intake and document the MSE</span><b>20 marks</b></div>
-          <div class="rubric-row"><span>Run a 20-minute debrief with the supervisor playing the parent</span><b>30 marks</b></div>
-          <div class="rubric-row"><span>Submit a client-ready report against the writing rubric</span><b>25 marks</b></div>
+          <p class="ga-hint" hidden>Drag the sliders. Where would you score today?</p>
+          <div class="ga-score">
+            <div class="ga-ring">
+              <svg viewBox="0 0 180 172" aria-hidden="true">
+                <circle class="track" cx="90" cy="82" r="66"/>
+                <circle class="seg" cx="90" cy="82" r="66" pathLength="100" stroke="#20205A" stroke-dasharray="25 100" stroke-dashoffset="-0" transform="rotate(-90 90 82)"/>
+                <circle class="seg" cx="90" cy="82" r="66" pathLength="100" stroke="#4B4FC4" stroke-dasharray="20 100" stroke-dashoffset="-25" transform="rotate(-90 90 82)"/>
+                <circle class="seg" cx="90" cy="82" r="66" pathLength="100" stroke="#E0A838" stroke-dasharray="30 100" stroke-dashoffset="-45" transform="rotate(-90 90 82)"/>
+                <circle class="seg" cx="90" cy="82" r="66" pathLength="100" stroke="#8F93EE" stroke-dasharray="25 100" stroke-dashoffset="-75" transform="rotate(-90 90 82)"/>
+                <line class="tick" x1="57.1" y1="127.3" x2="44.2" y2="145.1"/>
+                <text class="tick-label" x="6" y="160">Pass 60</text>
+                <text class="total" x="90" y="92">100</text>
+                <text class="of" x="90" y="109">out of 100</text>
+              </svg>
+            </div>
+            <p class="ga-verdict" role="status">Four tasks, 100 marks<small>Score 60 or more to pass.</small></p>
+          </div>
+          <div class="ga-row" style="--c:#20205A">
+            <div class="ga-row-top"><i></i><span>Administer and score a real protocol, unassisted</span><b>25 marks</b></div>
+            <input type="range" min="0" max="25" value="25" aria-label="Your marks: Administer and score a real protocol, unassisted" hidden>
+          </div>
+          <div class="ga-row" style="--c:#4B4FC4">
+            <div class="ga-row-top"><i></i><span>Conduct a structured intake and document the MSE</span><b>20 marks</b></div>
+            <input type="range" min="0" max="20" value="20" aria-label="Your marks: Conduct a structured intake and document the MSE" hidden>
+          </div>
+          <div class="ga-row" style="--c:#E0A838">
+            <div class="ga-row-top"><i></i><span>Run a 20-minute debrief with the supervisor playing the parent</span><b>30 marks</b></div>
+            <input type="range" min="0" max="30" value="30" aria-label="Your marks: Run a 20-minute debrief with the supervisor playing the parent" hidden>
+          </div>
+          <div class="ga-row" style="--c:#8F93EE">
+            <div class="ga-row-top"><i></i><span>Submit a client-ready report against the writing rubric</span><b>25 marks</b></div>
+            <input type="range" min="0" max="25" value="25" aria-label="Your marks: Submit a client-ready report against the writing rubric" hidden>
+          </div>
           <div class="rubric-note"><strong>Pass mark: 60.</strong> Below 60 you may resit once, free, with the next cohort. Your grade is printed on your certificate — a distinction should mean something to whoever reads it.</div>
         </div>
-        <div class="rubric-panel">
+        <div class="rubric-panel ga-debrief" id="gaDebrief">
           <h3>What the debrief is marked on</h3>
-          <div class="rubric-row"><span>Structure — opening, findings, meaning, plan, close</span><b>Weighted</b></div>
-          <div class="rubric-row"><span>Accuracy — does the interpretation match the data?</span><b>Weighted</b></div>
-          <div class="rubric-row"><span>Restraint — do you claim more than the test supports?</span><b>Weighted</b></div>
-          <div class="rubric-row"><span>Containment — handling pressure, tears, and hostility</span><b>Weighted</b></div>
-          <div class="rubric-row"><span>Referral judgement — knowing when to stop and refer</span><b>Weighted</b></div>
-          <div class="rubric-note">Every certificate carries a unique ID, your assessed hours, cohort dates and grade. Any employer or university can write to <strong>hello@lumelive.co.in</strong> with that ID and we will confirm what you were actually assessed on.</div>
+          <p class="ga-hint">Five skills, all weighted. Tap one to see it in a conversation.</p>
+          <div class="ga-chat">
+            <div class="ga-chat-top"><span>Example debrief</span><button class="ga-pause" type="button" hidden>Pause</button></div>
+            <div class="ga-scenes">
+              <div class="ga-scene on"><p class="ga-msg them"><span>Parent</span>So… where do we even start?</p><p class="ga-msg you"><span>You</span>I'll share what the assessment found, then what it means. After that, we'll plan the next steps together.</p></div>
+              <div class="ga-scene"><p class="ga-msg them"><span>Parent</span>So the report says he should be an engineer?</p><p class="ga-msg you"><span>You</span>It shows strong numerical reasoning. That's one signal, not a verdict. Let's look at his interests too.</p></div>
+              <div class="ga-scene"><p class="ga-msg them"><span>Parent</span>Just tell me. Will she clear NEET?</p><p class="ga-msg you"><span>You</span>No test can promise that, and I won't either. Here's what her results can tell us.</p></div>
+              <div class="ga-scene"><p class="ga-msg them"><span>Parent</span>We've spent lakhs on coaching. This is useless!</p><p class="ga-msg you"><span>You</span>I can hear how worried you are. Let's pause here for a moment before we go on.</p></div>
+              <div class="ga-scene"><p class="ga-msg them"><span>Parent</span>He's barely slept or eaten in weeks.</p><p class="ga-msg you"><span>You</span>Thank you for telling me. This needs more than a career session. Let's get him the right professional support.</p></div>
+            </div>
+          </div>
+          <ul class="ga-crits">
+            <li><button class="ga-crit" type="button" aria-pressed="true"><i aria-hidden="true">✓</i><span><strong>Structure</strong> — opening, findings, meaning, plan, close</span></button></li>
+            <li><button class="ga-crit" type="button" aria-pressed="false"><i aria-hidden="true">✓</i><span><strong>Accuracy</strong> — does the interpretation match the data?</span></button></li>
+            <li><button class="ga-crit" type="button" aria-pressed="false"><i aria-hidden="true">✓</i><span><strong>Restraint</strong> — do you claim more than the test supports?</span></button></li>
+            <li><button class="ga-crit" type="button" aria-pressed="false"><i aria-hidden="true">✓</i><span><strong>Containment</strong> — handling pressure, tears, and hostility</span></button></li>
+            <li><button class="ga-crit" type="button" aria-pressed="false"><i aria-hidden="true">✓</i><span><strong>Referral judgement</strong> — knowing when to stop and refer</span></button></li>
+          </ul>
+        </div>
+      </div>
+      <div class="ga-cert" id="gaCert">
+        <div class="ga-paper" aria-hidden="true">
+          <h4>Certificate of Completion</h4>
+          <dl><div><dt>Unique ID</dt><dd></dd></div><div><dt>Assessed hours</dt><dd></dd></div><div><dt>Cohort dates</dt><dd></dd></div><div><dt>Grade</dt><dd></dd></div></dl>
+          <div class="ga-seal">Graded</div>
+        </div>
+        <div class="ga-cert-text">
+          <h3>Proof anyone can check</h3>
+          <p>Every certificate carries a unique ID, your assessed hours, cohort dates and grade. Any employer or university can write to <strong>hello@lumelive.co.in</strong> with that ID and we will confirm what you were actually assessed on.</p>
+          <a class="btn" href="#programs">View Programs &amp; Hours</a>
         </div>
       </div>
     </div>
@@ -1059,6 +1212,115 @@ window.addEventListener("resize", function(){
   var open = document.querySelector(".faq-item.open .faq-a");
   if(open) open.style.maxHeight = open.scrollHeight + "px";
 });
+</script>
+<script>
+/* How you're graded: score simulator, debrief demo and entrance animation */
+(function(){
+  var root = document.getElementById("assessment");
+  if(!root) return;
+  var motion = "IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var exam = document.getElementById("gaExam"), debrief = document.getElementById("gaDebrief"), cert = document.getElementById("gaCert");
+  function all(s){ return Array.prototype.slice.call(root.querySelectorAll(s)); }
+
+  /* --- score simulator --- */
+  var PASS = 60, touched = false, passing = null;
+  var inputs = all(".ga-row input"), segs = all(".seg"), total = root.querySelector(".total"), verdict = root.querySelector(".ga-verdict");
+  function draw(vals){
+    var sum = 0;
+    vals.forEach(function(v, i){
+      segs[i].setAttribute("stroke-dasharray", v + " 100");
+      segs[i].setAttribute("stroke-dashoffset", -sum);
+      sum += v;
+    });
+    total.textContent = Math.round(sum);
+    return sum;
+  }
+  function burst(){
+    var ring = root.querySelector(".ga-ring"), colors = ["#4B4FC4","#E0A838","#8F93EE","#20205A"];
+    for(var i = 0; i < 18; i++){
+      var bit = document.createElement("span"), a = i / 18 * 6.283, d = 85 + Math.random() * 45;
+      bit.className = "ga-bit";
+      bit.style.background = colors[i % 4];
+      bit.style.setProperty("--x", Math.cos(a) * d + "px");
+      bit.style.setProperty("--y", Math.sin(a) * d + "px");
+      bit.addEventListener("animationend", function(){ this.remove(); });
+      ring.appendChild(bit);
+    }
+  }
+  function update(){
+    touched = true;
+    var sum = draw(inputs.map(function(el){
+      el.style.setProperty("--v", el.value / el.max * 100 + "%");
+      el.parentNode.querySelector("b").textContent = el.value + " / " + el.max;
+      return +el.value;
+    }));
+    var ok = sum >= PASS;
+    if(ok === passing) return;
+    /* only rewrite on a change of outcome, so screen readers aren't flooded */
+    verdict.innerHTML = ok ? "That's a pass<small>You've cleared 60. Your grade is printed on your certificate.</small>"
+                           : "Not yet<small>Below 60 you may resit once, free, with the next cohort.</small>";
+    if(ok && passing === false && motion) burst();
+    passing = ok;
+  }
+  inputs.forEach(function(el){ el.value = el.max; el.hidden = false; el.addEventListener("input", update); });
+  exam.querySelector(".ga-hint").hidden = false;
+  function countUp(){
+    var start;
+    requestAnimationFrame(function step(now){
+      if(touched) return;
+      start = start || now;
+      var left = 100 * (1 - Math.pow(1 - Math.min(1, (now - start) / 1600), 3)), done = left >= 100;
+      draw(inputs.map(function(el){ var v = Math.min(+el.max, left); left -= v; return v; }));
+      if(!done) requestAnimationFrame(step);
+    });
+  }
+
+  /* --- debrief demo --- */
+  var crits = all(".ga-crit"), scenes = all(".ga-scene"), pause = root.querySelector(".ga-pause");
+  var current = 0, timer = null, paused = !motion, visible = false;
+  function show(i){
+    current = i;
+    crits.forEach(function(c, n){ c.setAttribute("aria-pressed", n === i); });
+    scenes.forEach(function(s, n){ s.classList.toggle("on", n === i); });
+  }
+  function sync(){
+    clearInterval(timer);
+    var play = visible && !paused;
+    debrief.classList.toggle("ga-playing", play);
+    if(play) timer = setInterval(function(){ show((current + 1) % scenes.length); }, 6000);
+    pause.textContent = paused ? "Play" : "Pause";
+  }
+  crits.forEach(function(c, i){
+    c.addEventListener("click", function(){
+      paused = true; sync();
+      root.querySelector(".ga-scenes").setAttribute("aria-live", "polite");
+      show(i);
+    });
+  });
+  pause.addEventListener("click", function(){
+    paused = !paused;
+    if(!paused) root.querySelector(".ga-scenes").removeAttribute("aria-live");
+    sync();
+  });
+  if(!motion) return;
+  pause.hidden = false;
+  root.classList.add("ga-motion");
+  new IntersectionObserver(function(e){ visible = e[e.length - 1].isIntersecting; sync(); }, {threshold:.25}).observe(debrief);
+
+  /* --- entrance --- */
+  [exam, debrief, cert].forEach(function(el){ el.classList.add("ga-arm"); });
+  draw([0, 0, 0, 0]);
+  var seen = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(!e.isIntersecting) return;
+      seen.unobserve(e.target);
+      e.target.classList.add("ga-in");
+      if(e.target === exam) countUp();
+    });
+  }, {threshold:.12});
+  [exam, debrief, cert].forEach(function(el){ seen.observe(el); });
+  addEventListener("beforeprint", function(){ if(!touched) draw(inputs.map(function(el){ return +el.max; })); });
+})();
 </script>
 <script src="site-anim.js" defer></script>
   <script src="lume-capture.js" defer></script>
